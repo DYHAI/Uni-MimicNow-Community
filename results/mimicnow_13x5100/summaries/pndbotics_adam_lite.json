@@ -1,0 +1,14 @@
+{
+  "robot": "pndbotics_adam_lite",
+  "iterations": 5100,
+  "environment_steps": 55356480,
+  "evaluated_clips": 129514,
+  "n_failed": 123,
+  "norm_return": 0.8864599165117072,
+  "mean_body_position_rmse_m": 0.05719192503242654,
+  "n_margin_over_0p8": 320,
+  "n_margin_over_0p9": 183,
+  "evaluation_wall_seconds": 1270.1266386569478,
+  "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/06_pndbotics_adam_lite/final.pt",
+  "checkpoint_sha256": "f2b212747bbfb9b553183c6e0c58ba4539da812b7464849226561c36ca5d05c6"
+}

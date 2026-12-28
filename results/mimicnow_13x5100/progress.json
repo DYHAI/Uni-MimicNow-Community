@@ -3,15 +3,36 @@
   "pipeline_reference": "t1-mimicnow-community: 5100 iter, 4320 envs, 55,356,480 env steps, 129,514-clip evaluation",
   "config": "/home/ding/main/Program/Uni-MimicNow-Community/configs/mimicnow_full_budget.yaml",
   "started_at": "2026-12-28T14:57:17+0800",
-  "resumed_at": "2026-12-28T23:16:32+0800",
-  "pid": 4145691,
+  "resumed_at": "2026-12-29T00:52:03+0800",
+  "pid": 8917,
   "robots": {
+    "apptronik_apollo": {
+      "status": "queued"
+    },
     "pndbotics_adam_lite": {
-      "status": "training",
+      "status": "completed",
       "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
       "motion_source": "retargeted-from-q1",
       "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/06_pndbotics_adam_lite",
-      "started_at": "2026-12-28T23:17:10+0800"
+      "started_at": "2026-12-28T23:17:10+0800",
+      "training_wall_seconds": 4422.484,
+      "completed_at": "2026-12-29T00:52:03+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/06_pndbotics_adam_lite/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/pndbotics_adam_lite.json",
+      "norms": {
+        "robot": "pndbotics_adam_lite",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 123,
+        "norm_return": 0.8864599165117072,
+        "mean_body_position_rmse_m": 0.05719192503242654,
+        "n_margin_over_0p8": 320,
+        "n_margin_over_0p9": 183,
+        "evaluation_wall_seconds": 1270.1266386569478,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/06_pndbotics_adam_lite/final.pt",
+        "checkpoint_sha256": "f2b212747bbfb9b553183c6e0c58ba4539da812b7464849226561c36ca5d05c6"
+      }
     },
     "toddlerbot_2xc": {
       "status": "failed",
@@ -128,9 +149,6 @@
       "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/03_pal_talos",
       "started_at": "2026-12-28T21:11:34+0800",
       "failed_at": "2026-12-28T21:16:50+0800"
-    },
-    "apptronik_apollo": {
-      "status": "queued"
     },
     "berkeley_humanoid": {
       "status": "queued"
