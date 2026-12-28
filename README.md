@@ -344,6 +344,41 @@ masked_action float32 [batch, 32]
   --seed 0 --output-dir runs/unimimicnow_rl_13robot_final
 ```
 
+持续加大的长预算配置为每台 5,100 iterations，总计 **66,300 iterations**。它会从上一轮
+完整 checkpoint 继承 policy / EMA / world model / critic，但 iteration budget 从 0 开始，
+使用 cosine LR 衰减、optimizer 保存和 robot-block 断点恢复：
+
+```bash
+.venv/bin/python scripts/train_meta_rl.py \
+  --init-full-checkpoint weights/unimimicnow_rl_full.pt \
+  --num-envs 128 --block-iters 5100 --vector-steps 4 --replay-steps 8192 \
+  --wm-batch 256 --wm-length 8 --wm-updates 2 \
+  --wm-pretrain-at 8 --wm-pretrain-steps 80 --wm-warmup-iters 16 \
+  --wm-lr 5e-5 --policy-lr 3e-6 --critic-lr 5e-5 \
+  --lr-schedule cosine --lr-floor 0.1 \
+  --actor-batch 64 --actor-horizon 8 --critic-updates 1 \
+  --actor-min-survival 0.20 --ema-halflife 100 \
+  --reset-noise 0.15 --hard-share 0.4 --carry-share 0.2 \
+  --exam-every 50 --exam-clips 256 --exam-horizon 32 --exam-risk 0.6 \
+  --eval-steps 50 --checkpoint-every 1024 --log-every 100 \
+  --seed 0 --output-dir runs/unimimicnow_rl_13x5100
+```
+
+实时查看进度、吞吐与 ETA：
+
+```bash
+.venv/bin/python tools/check_rl_progress.py \
+  --run runs/unimimicnow_rl_13x5100
+```
+
+中断后从最近 snapshot 恢复：
+
+```bash
+.venv/bin/python scripts/train_meta_rl.py \
+  --resume runs/unimimicnow_rl_13x5100/checkpoints/step_XXXXXX.pt \
+  [与原始运行相同的配置参数]
+```
+
 同条件 held-out 完整动作评测：
 
 ```bash
