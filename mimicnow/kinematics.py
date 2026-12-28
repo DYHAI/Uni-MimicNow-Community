@@ -27,6 +27,11 @@ class RobotKinematics:
         self.device = device
         self.root_rotation = KINEMATICS_ROOT_ROTATION.to(device)
         jname_to_idx = {n: i for i, n in enumerate(JOINT_NAMES)}
+        # USD conversion renames a few MJCF joints to unique names.
+        if "torso_1" in jname_to_idx and "torso" not in jname_to_idx:
+            jname_to_idx["torso"] = jname_to_idx["torso_1"]
+        if "Waist_1" in jname_to_idx and "Waist" not in jname_to_idx:
+            jname_to_idx["Waist"] = jname_to_idx["Waist_1"]
         bodies, parent, joint_idx, axes, offs_p, offs_R = [], [], [], [], [], []
         mj_to_local = {}
         for b in range(1, m.nbody):

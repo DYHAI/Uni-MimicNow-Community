@@ -24,10 +24,21 @@ class ReferenceActionPrior(nn.Module):
             self.register_buffer("default_q", torch.tensor(default_joint_pos_list(), dtype=torch.float32))
             self.register_buffer("alpha", torch.tensor([action_scale(n) for n in JOINT_NAMES], dtype=torch.float32))
             self.register_buffer(
+                "active",
+                (self.alpha > 0).to(torch.float32),
+                persistent=False,
+            )
+            self.register_buffer(
                 "kd_over_kp",
                 torch.tensor([
-                    0.0 if i in TORQUE_JOINT_INDICES
-                    else (lambda d: d[1] / d[0])(joint_dynamics(n))
+                    0.0
+                    if (
+                        i in TORQUE_JOINT_INDICES
+                        or joint_dynamics(n)[0] <= 0
+                    )
+                    else (lambda d: d[1] / d[0])(
+                        joint_dynamics(n),
+                    )
                     for i, n in enumerate(JOINT_NAMES)
                 ], dtype=torch.float32),
             )
@@ -38,7 +49,13 @@ class ReferenceActionPrior(nn.Module):
             )
 
     def from_reference(self, q, qd):
-        return (q.float() - self.default_q + self.rho * self.kd_over_kp * qd.float()) / self.alpha
+        safe_alpha = self.alpha.clamp_min(1e-6)
+        prior = (
+            q.float()
+            - self.default_q
+            + self.rho * self.kd_over_kp * qd.float()
+        ) / safe_alpha
+        return prior * self.active
 
     def forward(self, residual, raw_goal):
         if self.mode == "off":

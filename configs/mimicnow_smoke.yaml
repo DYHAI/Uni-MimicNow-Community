@@ -1,0 +1,22 @@
+robot: unitree_h1
+motion_dir: data/bones_seed/unitree_h1_50hz
+
+num_envs: 256
+validation_envs: 32
+search_groups: 4
+search_variants: 8
+warmup_steps: 16
+log_every: 1
+
+wm_batch: 128
+wm_batches: 2
+wm_batches_after_warmup: 1
+wm_batch_switch_iter: 4
+wm_only_iters: 4
+
+pi_batch: 64
+actor_micro_batch: 32
+horizon: 32
+
+certify_screen_segment: 100
+certify_screen_runup: 20

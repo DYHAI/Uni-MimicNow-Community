@@ -14,7 +14,12 @@ from .actor_graph import ActorGraph
 from .actor_optimizer import actor_param_groups
 from .critic_graph import CriticGradGraph, CriticGraph
 from .ordered_target_kernel import ordered_lambda_targets
-from .self_collision import Admissibility, LegClearance, SumCost
+from .self_collision import (
+    Admissibility,
+    LegClearance,
+    SumCost,
+    UnifiedRobotClearance,
+)
 from .soap import SOAP
 from .start_memory import StartMemory
 
@@ -36,17 +41,56 @@ class ActorCriticLearner:
                                     "exp_avg": torch.zeros_like(p_, memory_format=torch.preserve_format),
                                     "exp_avg_sq": torch.zeros_like(p_, memory_format=torch.preserve_format)}
         self.critic_input_c = torch.compile(self._critic_input)
-        # self-clearance cost (actor objective only): left-right leg gaps absolute, every other body pair relative to
-        # the reference
-        legs = LegClearance(device, args.leg_clearance_margin, args.leg_clearance)
-        print(f"leg clearance cost: weight {args.leg_clearance:g}, margin {args.leg_clearance_margin:g} m", flush=True)
-        adm = Admissibility(device, motion, args.admissible_margin, args.admissible_cost, skip_leg_pairs=True,
-                            floor=args.admissible_floor)
-        print(f"admissibility cost: weight {args.admissible_cost:g}, margin {args.admissible_margin:g} m, "
-              f"{adm.pairs} body pairs (left-right leg pairs stay with the leg cost)", flush=True)
+        from .robot import GENERIC_ROBOT_NAMES, ROBOT
+
+        # G1 has the upstream MimicNow gap networks and a 5060 Ti-validated
+        # asset path in this repository; keep that proven path for G1.
+        if ROBOT in GENERIC_ROBOT_NAMES and ROBOT != "unitree_g1":
+            clearance = UnifiedRobotClearance(
+                device,
+                motion,
+                ROBOT,
+                margin=args.leg_clearance_margin,
+                floor=args.admissible_floor,
+                weight=args.leg_clearance,
+            )
+            print(
+                f"unified clearance barrier: robot {ROBOT}, "
+                f"margin {args.leg_clearance_margin:g} m, "
+                f"floor {args.admissible_floor:g} m",
+                flush=True,
+            )
+            clearance_cost = clearance
+        else:
+            legs = LegClearance(
+                device,
+                args.leg_clearance_margin,
+                args.leg_clearance,
+            )
+            print(
+                f"leg clearance cost: weight {args.leg_clearance:g}, "
+                f"margin {args.leg_clearance_margin:g} m",
+                flush=True,
+            )
+            adm = Admissibility(
+                device,
+                motion,
+                args.admissible_margin,
+                args.admissible_cost,
+                skip_leg_pairs=True,
+                floor=args.admissible_floor,
+            )
+            print(
+                f"admissibility cost: weight {args.admissible_cost:g}, "
+                f"margin {args.admissible_margin:g} m, "
+                f"{adm.pairs} body pairs (left-right leg pairs stay "
+                f"with the leg cost)",
+                flush=True,
+            )
+            clearance_cost = SumCost(legs, adm)
         self.actor_graph = ActorGraph(pi, critic, mdp, motion, torch.compile(self._imag_step),
                                       torch.compile(self._reward_term), self._critic_input,
-                                      args.horizon, args.goal_frames, args.gamma, args.adjoint_clip, SumCost(legs, adm),
+                                      args.horizon, args.goal_frames, args.gamma, args.adjoint_clip, clearance_cost,
                                       micro_batch=args.actor_micro_batch)
 
         def critic_state():

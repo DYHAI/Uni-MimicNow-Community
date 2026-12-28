@@ -12,6 +12,9 @@ is direct torque divided by ``WHEEL_TORQUE_SCALE``.
 from __future__ import annotations
 
 import os
+import json
+import math
+from pathlib import Path
 
 import torch
 
@@ -20,7 +23,29 @@ from isaaclab.actuators import ImplicitActuatorCfg
 from isaaclab.assets import ArticulationCfg
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROFILES_PATH = PROJECT_ROOT / "data" / "profiles.json"
+ASSET_CHECK_PATH = PROJECT_ROOT / "results" / "asset_checks.json"
+USD_FILES = {
+    "unitree_h1": "unitree_h1/h1.usda",
+    "robotis_op3": "robotis_op3/robotis_op3.usda",
+    "unitree_g1": "unitree_g1/g1_29dof_rev_1_0.usda",
+    "pal_talos": "pal_talos/talos.usda",
+    "booster_t1": "booster_t1/T1.usda",
+    "toddlerbot_2xc": "toddlerbot_2xc/toddlerbot_2xc.usda",
+    "pndbotics_adam_lite": "pndbotics_adam_lite/adam_lite.usda",
+    "apptronik_apollo": "apptronik_apollo/apptronik_apollo.usda",
+    "berkeley_humanoid": "berkeley_humanoid/berkeley_humanoid.usda",
+    "fourier_n1": "fourier_n1/N1.usda",
+    "toddlerbot_2xm": "toddlerbot_2xm/toddlerbot_2xm.usda",
+    "qyro_q1": "qyro_q1/q1_v3.usda",
+    "qyro_t1_pro": "qyro_t1_pro/QD1_T1-V2.usda",
+}
 ROBOT = os.environ.get("MIMICNOW_ROBOT", "t1").strip().lower()
+_PROFILES = json.loads(PROFILES_PATH.read_text())["robots"]
+_PROFILE_BY_NAME = {p["name"]: p for p in _PROFILES}
+GENERIC_ROBOT_NAMES = tuple(p["name"] for p in _PROFILES)
+ROBOT_CHOICES = ("t1", "q1", "g1", *GENERIC_ROBOT_NAMES)
 
 
 def _t1_profile():
@@ -218,14 +243,171 @@ def _g1_profile():
     }
 
 
+def _usd_joint_name(robot_name, joint_name):
+    if robot_name == "unitree_h1" and joint_name == "torso":
+        return "torso_1"
+    if robot_name == "booster_t1" and joint_name == "Waist":
+        return "Waist_1"
+    return joint_name
+
+
+def _effort_limit(item):
+    if item.get("force_limited"):
+        return max(abs(float(x)) for x in item["force_range"])
+    if item.get("joint_force_limited"):
+        return max(abs(float(x)) for x in item["joint_force_range"])
+    if (
+        item.get("ctrl_limited")
+        and "position" not in item["actuator_name"]
+    ):
+        return max(abs(float(x)) for x in item["ctrl_range"])
+    return 100.0
+
+
+def _generic_profile(robot_name):
+    """Build a MimicNow profile for any of the 13 unified robot assets."""
+    import mujoco
+
+    profile = _PROFILE_BY_NAME[robot_name]
+    asset_checks = json.loads(ASSET_CHECK_PATH.read_text())
+    usd_names = list(asset_checks[robot_name]["joints"])
+    model = mujoco.MjModel.from_xml_path(profile["model_path"])
+    qpos0 = (
+        model.key_qpos[0].copy()
+        if model.nkey else model.qpos0.copy()
+    )
+
+    special = None
+    if robot_name == "unitree_g1":
+        special = _g1_profile()
+    elif robot_name == "qyro_q1":
+        special = _q1_profile()
+    elif robot_name == "qyro_t1_pro":
+        special = _t1_profile()
+
+    item_by_usd = {
+        _usd_joint_name(robot_name, item["joint_name"]): item
+        for item in profile["actuators"]
+    }
+    if special is not None:
+        if list(special["names"]) != usd_names:
+            raise RuntimeError(
+                f"{robot_name}: MimicNow profile joint order differs from USD",
+            )
+        names = list(special["names"])
+        default = special["default"]
+        dynamics = special["dynamics"]
+        action_scales = special["action_scale"]
+        tracked = list(special["tracked"])
+        position_names = list(special["position_joint_names"])
+        torque_names = list(special["torque_joint_names"])
+        torque_scale = float(special["wheel_torque_scale"])
+        root_body = special["root_body"]
+    else:
+        names = usd_names
+        default, dynamics, action_scales = {}, {}, {}
+        active_by_control = {"position": [], "effort": []}
+        for name in names:
+            item = item_by_usd.get(name)
+            mjcf_name = name
+            if robot_name == "unitree_h1" and name == "torso_1":
+                mjcf_name = "torso"
+            if robot_name == "booster_t1" and name == "Waist_1":
+                mjcf_name = "Waist"
+            jid = model.joint(mjcf_name).id
+            qadr = int(model.jnt_qposadr[jid])
+            default[name] = (
+                float(item["default"])
+                if item is not None else float(qpos0[qadr])
+            )
+            if item is None:
+                action_scales[name] = 0.0
+                continue
+            effort = _effort_limit(item)
+            is_effort = item.get("control_mode") == "effort"
+            if is_effort:
+                kp, kd = 0.0, 0.0
+                velocity, armature = 38.7, 0.001
+                action_scales[name] = float(
+                    item.get("torque_scale", 10.5),
+                )
+            else:
+                kp = min(400.0, max(10.0, 1.5 * effort))
+                kd = min(5.0, max(0.5, 0.15 * math.sqrt(kp)))
+                velocity, armature = 30.0, 0.003
+                action_scales[name] = 0.25
+            dynamics[name] = (kp, kd, effort, velocity, armature)
+            active_by_control[
+                "effort" if is_effort else "position"
+            ].append(name)
+        position_names = active_by_control["position"]
+        torque_names = active_by_control["effort"]
+        torque_scale = (
+            float(profile.get("wheel_torque_scale", 0.0))
+            if torque_names else 0.0
+        )
+        free_joints = [
+            j for j in range(model.njnt)
+            if int(model.jnt_type[j])
+            == int(mujoco.mjtJoint.mjJNT_FREE)
+        ]
+        root_body_id = (
+            int(model.jnt_bodyid[free_joints[0]])
+            if free_joints else 1
+        )
+        root_body = model.body(root_body_id).name
+        tracked = [root_body]
+        for item in profile["actuators"]:
+            jid = model.joint(item["joint_name"]).id
+            body_name = model.body(
+                int(model.jnt_bodyid[jid]),
+            ).name
+            if body_name not in tracked:
+                tracked.append(body_name)
+
+    special_mjcf = (
+        str(special["mjcf"])
+        if special is not None and Path(special["mjcf"]).exists()
+        else profile["model_path"]
+    )
+    special_usd = (
+        str(special["usd"])
+        if special is not None and Path(special["usd"]).exists()
+        else str(
+            PROJECT_ROOT / "assets" / "usd" / USD_FILES[robot_name],
+        )
+    )
+    return {
+        "names": names,
+        "default": default,
+        "dynamics": dynamics,
+        "action_scale": action_scales,
+        "tracked": tracked,
+        "root_height": float(profile["root_height"]),
+        "mjcf": special_mjcf,
+        "usd": special_usd,
+        "variants": (
+            dict(special["variants"]) if special is not None else {}
+        ),
+        "position_joint_names": position_names,
+        "torque_joint_names": torque_names,
+        "wheel_torque_scale": torque_scale,
+        "root_body": root_body,
+    }
+
+
 PROFILE = (
     _t1_profile() if ROBOT == "t1"
     else _q1_profile() if ROBOT == "q1"
     else _g1_profile() if ROBOT == "g1"
+    else _generic_profile(ROBOT) if ROBOT in _PROFILE_BY_NAME
     else None
 )
 if PROFILE is None:
-    raise ValueError(f"Unknown MIMICNOW_ROBOT={ROBOT!r}; expected 't1', 'q1' or 'g1'")
+    raise ValueError(
+        f"Unknown MIMICNOW_ROBOT={ROBOT!r}; "
+        f"expected one of {ROBOT_CHOICES}",
+    )
 
 JOINT_NAMES = PROFILE["names"]
 NUM_JOINTS = len(JOINT_NAMES)
@@ -255,11 +437,13 @@ T1_ROOT_FRAME_ROTATION = (
         [[0.0, 0.0, 1.0], [0.0, -1.0, 0.0], [1.0, 0.0, 0.0]],
         dtype=torch.float32,
     )
-    if ROBOT == "t1"
+    if ROBOT in ("t1", "qyro_t1_pro")
     else torch.eye(3, dtype=torch.float32)
 )
 KINEMATICS_ROOT_ROTATION = T1_ROOT_FRAME_ROTATION
-CONTROL_FORWARD_LOCAL_AXIS = 2 if ROBOT == "t1" else 0
+CONTROL_FORWARD_LOCAL_AXIS = (
+    2 if ROBOT in ("t1", "qyro_t1_pro") else 0
+)
 
 
 def to_asset_root_rotation(rotation: torch.Tensor) -> torch.Tensor:
@@ -276,7 +460,7 @@ G1_JOINT_NAMES = JOINT_NAMES
 
 
 def default_joint_pos_list() -> list[float]:
-    if ROBOT in ("t1", "q1"):
+    if set(DEFAULT_JOINT_POS) == set(JOINT_NAMES):
         return [float(DEFAULT_JOINT_POS[name]) for name in JOINT_NAMES]
     import re
 
@@ -295,12 +479,20 @@ def action_scale(joint_name: str) -> float:
 
 
 def joint_dynamics(joint_name: str) -> tuple[float, float, float, float, float]:
-    return JOINT_DYNAMICS[joint_name]
+    # Some Menagerie robots expose passive/finger joints in the USD
+    # articulation even though BONES-SEED cannot drive them.  They remain in
+    # the observation/action layout with action_scale=0 and no actuator.
+    return JOINT_DYNAMICS.get(
+        joint_name,
+        (0.0, 0.0, 0.0, 0.0, 0.0),
+    )
 
 
 def _actuators() -> dict[str, ImplicitActuatorCfg]:
     actuators = {}
     for name in JOINT_NAMES:
+        if name not in JOINT_DYNAMICS:
+            continue
         stiffness, damping, effort, velocity, armature = joint_dynamics(name)
         actuators[name] = ImplicitActuatorCfg(
             joint_names_expr=[name], effort_limit_sim=effort, velocity_limit_sim=velocity,
@@ -311,7 +503,8 @@ def _actuators() -> dict[str, ImplicitActuatorCfg]:
 
 init_joint_pos = (
     {name: DEFAULT_JOINT_POS[name] for name in JOINT_NAMES}
-    if ROBOT in ("t1", "q1") else DEFAULT_JOINT_POS
+    if set(DEFAULT_JOINT_POS) == set(JOINT_NAMES)
+    else DEFAULT_JOINT_POS
 )
 
 ACTION_SCALE_VECTOR = torch.tensor(

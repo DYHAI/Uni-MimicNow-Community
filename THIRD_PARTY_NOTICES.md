@@ -11,6 +11,12 @@ listed below. Converted USD copies for exact local evaluation are included
 under `assets/usd/`; the corresponding Menagerie license texts are copied to
 `assets/licenses/`.
 
+Robot thumbnails under `docs/robots/` are copied from the public Menagerie
+`assets/` directory for the 11 Menagerie robots. The Q1 and T1 Pro thumbnails
+are cropped from the public Q1-MimicNow-Community and
+T1-MimicNow-Community web-render screenshots; they are used only to identify
+the corresponding robots in the catalog and comparison pages.
+
 | Robot | Source | License |
 |---|---|---|
 | Unitree H1 | `google-deepmind/mujoco_menagerie/unitree_h1` | BSD-3-Clause |

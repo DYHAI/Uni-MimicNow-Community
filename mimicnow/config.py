@@ -2,12 +2,20 @@
 ones); scripts/train.py turns a YAML config into these flags."""
 import argparse
 
+ROBOT_CHOICES = (
+    "t1", "q1", "g1",
+    "unitree_h1", "robotis_op3", "unitree_g1", "pal_talos",
+    "booster_t1", "toddlerbot_2xc", "pndbotics_adam_lite",
+    "apptronik_apollo", "berkeley_humanoid", "fourier_n1",
+    "toddlerbot_2xm", "qyro_q1", "qyro_t1_pro",
+)
+
 
 def build_parser():
     p = argparse.ArgumentParser(description=__doc__)
     # Run
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--robot", choices=("t1", "q1", "g1"), default="t1")
+    p.add_argument("--robot", choices=ROBOT_CHOICES, default="t1")
     p.add_argument("--log_dir", default='runs/run', help='Run directory')
     p.add_argument("--max_wall_seconds", type=float, default=900.0, help='Budget [s] from process start to the hand-in checkpoint')
     p.add_argument("--schedule_wall_seconds", type=float, default=None,

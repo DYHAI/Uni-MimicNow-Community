@@ -1,0 +1,15 @@
+{
+  "robot": "qyro_q1",
+  "iterations": 5100,
+  "environment_steps": 55356480,
+  "evaluated_clips": 129514,
+  "n_failed": 1494,
+  "norm_return": 0.8523870247436635,
+  "mean_body_position_rmse_m": 0.0339758683105286,
+  "n_margin_over_0p8": 3685,
+  "n_margin_over_0p9": 2197,
+  "evaluation_wall_seconds": 1147.993063551141,
+  "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/11_qyro_q1/final.pt",
+  "checkpoint_sha256": "e67f862335bed47655b77152059e0babfa45fe63288bc0147b2266c6f658a9cf",
+  "reused_from": "/home/ding/main/Program/Q1-MimicNow-Community"
+}

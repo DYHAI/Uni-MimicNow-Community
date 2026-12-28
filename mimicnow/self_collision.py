@@ -16,7 +16,16 @@ import torch
 def _load_gap_net(name):
     """Checkpoint of a fitted gap network of the robot's collision geometry (data/g1_description)."""
     from .robot import DATA_DIR, ROBOT
-    return torch.load(os.path.join(DATA_DIR, f"{ROBOT}_description", name), map_location="cpu", weights_only=False)
+    directory = (
+        "g1_description"
+        if ROBOT == "unitree_g1"
+        else f"{ROBOT}_description"
+    )
+    return torch.load(
+        os.path.join(DATA_DIR, directory, name),
+        map_location="cpu",
+        weights_only=False,
+    )
 
 
 class LegClearance:
@@ -149,3 +158,124 @@ class SumCost:
 
     def cost(self, S, f=None):
         return sum(p.cost(S, f) for p in self.parts)
+
+
+class UnifiedRobotClearance:
+    """Adapter from MimicNow's robot joint order to the 13-robot clearance barrier."""
+
+    def __init__(
+        self,
+        device,
+        motion,
+        robot_name,
+        margin=0.05,
+        floor=0.01,
+        weight=1.0,
+    ):
+        import json
+        from pathlib import Path
+
+        from metarobot.collision import load_collision_barrier
+
+        from .mdp import MAX_STEP_REWARD
+        from .robot import JOINT_NAMES
+
+        root = Path(__file__).resolve().parents[1]
+        profiles = json.loads(
+            (root / "data/profiles.json").read_text(),
+        )["robots"]
+        profile = next(p for p in profiles if p["name"] == robot_name)
+        self.barrier = load_collision_barrier(
+            root / "weights/collision_barrier.pt",
+            profiles,
+            device,
+        )
+        self.motion = motion
+        self.robot_id = int(profile["id"])
+        self.margin = float(margin)
+        self.floor = float(floor)
+        self.scale = float(weight) * MAX_STEP_REWARD
+
+        alias = {"torso": "torso_1", "Waist": "Waist_1"}
+        item_by_usd = {
+            alias.get(item["joint_name"], item["joint_name"]): item
+            for item in profile["actuators"]
+        }
+        slots, signs, source_default = [], [], []
+        for name in JOINT_NAMES:
+            item = item_by_usd.get(name)
+            if item is None:
+                slots.append(-1)
+                signs.append(0.0)
+                source_default.append(0.0)
+            else:
+                slots.append(int(item["canonical_slot"]))
+                signs.append(float(item["sign"]))
+                source_default.append(float(item["default"]))
+        self.joint_slots = torch.tensor(
+            slots,
+            dtype=torch.long,
+            device=device,
+        )
+        self.joint_signs = torch.tensor(
+            signs,
+            dtype=torch.float32,
+            device=device,
+        )
+        self.source_default = torch.tensor(
+            source_default,
+            dtype=torch.float32,
+            device=device,
+        )
+        self.canonical_default = torch.tensor(
+            profile["default_q"],
+            dtype=torch.float32,
+            device=device,
+        )
+        self.active = self.joint_slots >= 0
+        self.active_indices = self.active.nonzero().flatten()
+        self.active_slots = self.joint_slots[self.active_indices]
+        self.active_signs = self.joint_signs[self.active_indices]
+        self.active_source_default = self.source_default[self.active_indices]
+
+    def _to_canonical(self, q):
+        canonical = self.canonical_default.to(q).expand(
+            q.shape[0],
+            -1,
+        ).clone()
+        canonical[:, self.active_slots] = (
+            self.canonical_default[self.active_slots]
+            + self.active_signs
+            * (
+                q[:, self.active_indices]
+                - self.active_source_default
+            )
+        )
+        return canonical
+
+    def cost(self, S, f):
+        q = self._to_canonical(S[4])
+        q_ref = self._to_canonical(self.motion.q[f])
+        state = (S[0], S[1], S[2], S[3], q, S[5])
+        reference = (
+            None,
+            None,
+            None,
+            None,
+            q_ref,
+            None,
+        )
+        rid = torch.full(
+            (q.shape[0],),
+            self.robot_id,
+            dtype=torch.long,
+            device=q.device,
+        )
+        return self.barrier.cost(
+            state,
+            rid,
+            reference,
+            margin=self.margin,
+            floor=self.floor,
+            scale=self.scale,
+        )

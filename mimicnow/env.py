@@ -57,9 +57,12 @@ def make_sim(device: str) -> SimulationContext:
         # smaller collision set in any observed state.
         solver_cfg=MJWarpSolverCfg(njmax=njmax, nconmax=nconmax, cone="pyramidal", integrator="implicitfast",
                                   use_mujoco_contacts=True),
-        # T1's official 500 Hz controller uses ten 2 ms physics substeps at
-        # 50 Hz; Q1 uses the same stable budget and G1 keeps its upstream four.
-        num_substeps=10 if ROBOT in ("t1", "q1") else 4,
+        # T1/Q1's 500 Hz controllers use ten 2 ms substeps at 50 Hz;
+        # Menagerie robots keep MimicNow's upstream four substeps.
+        num_substeps=(
+            10 if ROBOT in ("t1", "q1", "qyro_t1_pro", "qyro_q1")
+            else 4
+        ),
         # The full 4,320-environment physics graph needs memory outside this card's 16 GiB when
         # the complete BONES-SEED reference is resident. Eager execution changes no physics or
         # training arithmetic; set MIMICNOW_NEWTON_CUDA_GRAPH=1 on a larger GPU.

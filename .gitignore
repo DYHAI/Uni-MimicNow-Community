@@ -7,7 +7,11 @@ data/bones_seed/
 data/robots/
 *.pt
 !weights/*.pt
+!data/g1_description/*.pt
 *.onnx.data
 !weights/*.onnx.data
 configs/curricula/*.json
 !configs/curricula/bones_seed_categories.json
+results/mimicnow_13x5100/logs/
+results/mimicnow_13x5100/*.log
+results/mimicnow_13x5100/*.pid

@@ -1,27 +1,96 @@
 # Uni-MimicNow-Community
 
-Uni-MimicNow 把 **13 台异构人形机器人** 放进同一个神经策略：11 台 MuJoCo Menagerie 人形机器人，
-再加启元 Q1 和启元 T1 Pro。所有机器人共享一套 32 槽语义关节空间，通过
-`robot_id` embedding 条件化，并用 joint/actuator mask 屏蔽不存在或不适用的自由度。
+本仓库当前主线是为 **13 台异构机器人分别特训独立权重**：11 台 MuJoCo Menagerie
+人形机器人，加上启元 Q1 和启元 T1 Pro。每台机器人分别训练自己的 policy、
+world model、twin critic 和 replay，**不共享网络参数、优化器状态或最终权重**。
 
-数据来自 MimicNow 的 **129,514 段 BONES-SEED 动作**。同一段动作会按各机器人语义关节
-映射重定向，因此训练数据包含 `129,514 × 13 = 1,683,682` 个 robot-motion pair。
+所有型号都使用同一套 MimicNow 训练流程与预算：129,514 段 BONES-SEED 动作、
+5,100 iterations、55,356,480 环境步（默认 4,320 并行环境，高接触型号使用等总步数
+显存分块，见机器人目录），并在本型号物理模型上完成
+129,514 段全库评测。各型号只在官方资产、关节顺序、PD/力矩动力学、自碰撞代理和
+动作重定向映射上适配。
 
-项目已经完成两个阶段：
+**核心文档**
 
-1. **13 机器人统一动作先验 warm-start**：30,000 steps，独立验证 joint MAE `0.00666 rad`；
-2. **真实物理闭环 MimicNow-RL**：共享 robot-conditioned world model、twin critic 和
-   masked actor，完成 1,040 次更新、532,480 个 Newton / MuJoCo-Warp 环境步，并在
-   13 × 128 个 held-out 完整动作上完成 warm-start / live / EMA 对比。
+- [13 台机器人资产、图片与源文档](docs/ROBOT_CATALOG.md)
+- [13 台机器人独立权重性能比较](docs/PER_ROBOT_COMPARISON.md)
+- [实时训练进度](results/mimicnow_13x5100/progress.json)
+- [逐机器人完整 MimicNow 训练配置](configs/mimicnow_full_budget.yaml)
+- [逐机器人训练与评测队列](scripts/train_13robots.py)
+- [旧共享模型研究原型](#共享模型研究原型legacy)
 
 **交互展示网站：**
 [https://dyhai.github.io/Uni-MimicNow-Community/](https://dyhai.github.io/Uni-MimicNow-Community/)
-—— 可用下拉框选择 13 台机器人、切换 warm-start / RL live / RL EMA，并查看每台机器人
-的 32 槽 mask、闭环回报和 true-physics 评测结果。
+。网站当前展示的是早期共享模型中每个机器人的 mask、warm-start / live / EMA 对照；
+独立特训结果以 [性能比较文档](docs/PER_ROBOT_COMPARISON.md) 和训练产物为准。
+
+## 13 台机器人：独立权重目录
+
+| 图片 | 机器人 | 源资产与官方文档 | 独立训练配置 |
+|---|---|---|---|
+| <img src="docs/robots/unitree_h1.png" width="84" alt="Unitree H1"> | **Unitree H1** | [MuJoCo Menagerie · H1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1) | 19 执行器，51.44 kg，高度 1.060 m |
+| <img src="docs/robots/robotis_op3.png" width="84" alt="Robotis OP3"> | **Robotis OP3** | [MuJoCo Menagerie · OP3](https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_op3) | 20 执行器，3.15 kg，高度 0.300 m |
+| <img src="docs/robots/unitree_g1.png" width="84" alt="Unitree G1"> | **Unitree G1** | [MuJoCo Menagerie · G1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1) | 29 执行器，33.34 kg，高度 0.790 m |
+| <img src="docs/robots/pal_talos.png" width="84" alt="PAL TALOS"> | **PAL TALOS** | [MuJoCo Menagerie · TALOS](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_talos) | 30 身体执行器，94.00 kg，高度 1.025 m |
+| <img src="docs/robots/booster_t1.png" width="84" alt="Booster T1"> | **Booster T1** | [MuJoCo Menagerie · Booster T1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1) | 23 执行器，31.61 kg，高度 0.665 m |
+| <img src="docs/robots/toddlerbot_2xc.png" width="84" alt="ToddlerBot 2XC"> | **ToddlerBot 2XC** | [MuJoCo Menagerie · ToddlerBot 2XC](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xc) | 30 驱动关节，3.45 kg，高度 0.310 m |
+| <img src="docs/robots/pndbotics_adam_lite.png" width="84" alt="PNDbotics Adam Lite"> | **PNDbotics Adam Lite** | [MuJoCo Menagerie · Adam Lite](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pndbotics_adam_lite) | 25 执行器，58.19 kg，高度 0.930 m |
+| <img src="docs/robots/apptronik_apollo.png" width="84" alt="Apptronik Apollo"> | **Apptronik Apollo** | [MuJoCo Menagerie · Apollo](https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo) | 32 执行器，80.90 kg，高度 1.016 m |
+| <img src="docs/robots/berkeley_humanoid.png" width="84" alt="Berkeley Humanoid"> | **Berkeley Humanoid** | [MuJoCo Menagerie · Berkeley Humanoid](https://github.com/google-deepmind/mujoco_menagerie/tree/main/berkeley_humanoid) | 12 执行器，16.06 kg，高度 0.515 m |
+| <img src="docs/robots/fourier_n1.png" width="84" alt="Fourier N1"> | **Fourier N1** | [MuJoCo Menagerie · Fourier N1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1) | 23 执行器，39.73 kg，高度 0.700 m |
+| <img src="docs/robots/toddlerbot_2xm.png" width="84" alt="ToddlerBot 2XM"> | **ToddlerBot 2XM** | [MuJoCo Menagerie · ToddlerBot 2XM](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xm) | 30 驱动关节，3.77 kg，高度 0.310 m |
+| <img src="docs/robots/qyro_q1.png" width="84" alt="启元 Q1"> | **启元 Q1** | [QyroTech Q1 URDF](https://github.com/QyroTech/qyro-q1-urdf)、[Q1 SDK](https://github.com/QyroTech/qyro-q1-sdk)、[Q1-MimicNow-Community](https://github.com/DYHAI/Q1-MimicNow-Community) | 22 执行器，16.92 kg，高度 0.420 m |
+| <img src="docs/robots/qyro_t1_pro.png" width="84" alt="启元 T1 Pro"> | **启元 T1 Pro** | [QyroTech T1 URDF](https://github.com/QyroTech/qyro-t1-urdf)、[T1 SDK](https://github.com/QyroTech/qyro-t1-sdk)、[T1-MimicNow-Community](https://github.com/DYHAI/t1-mimicnow-community) | 14 执行器，16.19 kg，高度 0.713 m；12 位置 + 2 轮力矩 |
+
+Booster T1 与启元 T1 Pro 是两台完全不同的机器人。每个型号的资产来源、图片、输入输出
+维度、执行器语义、许可和权重路径详见 [ROBOT_CATALOG.md](docs/ROBOT_CATALOG.md)。
+
+## 独立权重训练与性能比较
+
+每台机器人分别从零初始化网络和 replay，执行与
+[`t1-mimicnow-community`](https://github.com/DYHAI/t1-mimicnow-community) 对齐的完整
+MimicNow 流程：
+
+| 项目 | 每台机器人配置 |
+|---|---:|
+| 参考动作 | 129,514 段 BONES-SEED |
+| iterations | 5,100 |
+| 并行环境 | 默认 4,320；高接触型号见显存适配表 |
+| environment steps | 55,356,480 |
+| world-model-only warmup | 1,200 iter |
+| policy hidden | `[2048, 1024, 512, 256]` |
+| world model hidden | `[2048, 2048, 2048]` |
+| imagination horizon | 32 |
+| 全库评测动作 | 129,514 |
+
+RTX 5060 Ti 16 GB 下，G1 使用 actor micro-batch 64；TALOS 与高接触/高关节型号采用
+`num_envs × vector_steps` 的等总步数显存适配，保证最终仍为同一 5,100 iter 和
+55,356,480 环境步。精确分块与接触容量见
+[ROBOT_CATALOG.md 的显存适配表](docs/ROBOT_CATALOG.md#rtx-5060-ti-16-gb-的等总步数显存适配)。
+
+逐型号结果由 [`scripts/compare_13robots.py`](scripts/compare_13robots.py) 从训练日志与
+129,514 段真实物理评测自动生成：
+
+- [实时性能比较文档](docs/PER_ROBOT_COMPARISON.md)：失败率、归一化回报、位置 RMSE、
+  训练/评测耗时、自由度/质量/身高相关性；
+- [结果 JSON](results/mimicnow_13x5100/comparison.json)；
+- [自动比较图表](docs/mimicnow_13x5100_failure_rate.png)。
+
+未完成型号在比较页中明确标记为训练中、评测中或排队中；全部 13 台完成后，后台等待器会
+自动重写为完整最终比较。启元 Q1 与启元 T1 Pro 复用各自公开仓库中相同 5,100 iter
+预算的完整结果，不重复训练。
+
+## 共享模型研究原型（legacy）
+
+从本节到“逐机器人完整 MimicNow 对照训练（当前主线）”之前，内容保留用于复现早期
+“一个共享神经网络条件化控制 13 台机器人”的研究原型。
+该原型共享同一套 policy / world model、使用 32 槽 canonical action 和
+`robot_id` embedding，只训练了 532,480 个真实环境步；它**不是当前逐机器人独立权重
+交付方案，也不等价于 MimicNow 的 55,356,480 环境步单机预算**。
 
 ![Unified action masks](docs/robot_action_masks.png)
 
-## 13 台机器人
+## 共享原型：13 台机器人与统一语义
 
 | ID | 机器人 | 来源 | 可映射执行器槽位 |
 |---:|---|---|---:|
@@ -264,7 +333,47 @@ python -m http.server 8000
 - 数据由 [`tools/build_rl_site_data.py`](tools/build_rl_site_data.py) 从评测 JSON 自动生成，
   避免网页数字与实验结果不一致。
 
-## 权重与 ONNX
+## 逐机器人完整 MimicNow 对照训练（当前主线）
+
+上面的 13 机器人共享模型与 MimicNow 的单机器人训练预算**不等价**：它只训练了
+532,480 个真实环境步，而完整 MimicNow 对照是每台机器人独立训练 5,100 iter、
+4,320 并行环境、55,356,480 个环境步，再完成 129,514 段动作的全库评测。
+
+逐机器人完整对照使用与
+[`t1-mimicnow-community`](https://github.com/DYHAI/t1-mimicnow-community)
+相同的闭环算法、网络宽度、采集/回放、world-model exam、reset curriculum、
+EMA 和超参，配置文件为
+[`configs/mimicnow_full_budget.yaml`](configs/mimicnow_full_budget.yaml)。每台机器人
+都有全新的 policy、world model、critic 和 replay，只在机器人 profile、控制动力学、
+自碰撞 proxy 与动作重定向映射上按型号适配。
+
+每台机器人输出自己的 `final.pt`（EMA policy）与 `final_live.pt`，以及
+`final_evaluation.json`；它们不共享参数，也不依赖共享原型的 `robot_id` embedding
+或 canonical mask。启元 Q1 与启元 T1 Pro 复用各自公开仓库中同预算的权重与全库评测；
+其余 11 台 Menagerie 机器人在本仓库依次特训。
+
+顺序训练全部 13 台：
+
+```bash
+.venv/bin/python scripts/train_13robots.py
+```
+
+队列按 `unitree_h1`、`robotis_op3`、`unitree_g1`、`pal_talos`、`booster_t1`、
+`toddlerbot_2xc`、`pndbotics_adam_lite`、`apptronik_apollo`、
+`berkeley_humanoid`、`fourier_n1`、`toddlerbot_2xm`、`qyro_q1`、
+`qyro_t1_pro` 的顺序串行执行；单台产物写入
+`runs/mimicnow_13x5100/<序号>_<型号>/`，汇总写入
+`results/mimicnow_13x5100/summaries/`，实时状态写入
+`results/mimicnow_13x5100/progress.json`。未直接提供动作库的 9 台 Menagerie
+机器人会先从 62 列 Q1 BONES-SEED store 确定性重定向到临时 store，并在该台训练与
+全库评测完成后清理。
+
+G1 在 RTX 5060 Ti 16 GB 上使用 actor micro-batch 64、梯度累积保持总 batch 1,024，
+并使用验证过的 G1 资产与碰撞网络。该设置只改变显存分块，不改变网络、训练预算或更新
+公式。完整逐台配置、图片与来源见 [ROBOT_CATALOG.md](docs/ROBOT_CATALOG.md)，实时
+结果见 [PER_ROBOT_COMPARISON.md](docs/PER_ROBOT_COMPARISON.md)。
+
+## 共享原型权重与 ONNX
 
 ```text
 weights/universal13_policy.pt        # PyTorch checkpoint，含 profiles
@@ -294,7 +403,7 @@ actuator_mask float32 [batch, 32]
 masked_action float32 [batch, 32]
 ```
 
-## 复现
+## 共享原型复现（legacy）
 
 准备 Menagerie、Q1、T1 资产路径后生成 profiles：
 
@@ -423,7 +532,7 @@ robot-balanced mixed replay。它从上一轮完整 checkpoint 继承网络，�
   --output weights/unimimicnow_rl_policy.onnx
 ```
 
-## 当前边界
+## 共享原型当前边界（legacy）
 
 已经完成的范围：
 

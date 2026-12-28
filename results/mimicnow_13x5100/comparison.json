@@ -1,0 +1,304 @@
+{
+  "format": "mimicnow_13x5100_comparison_v1",
+  "snapshot_at": "2026-12-28 21:46:05 CST",
+  "completed": 5,
+  "expected": 13,
+  "complete": false,
+  "missing": [
+    "pal_talos",
+    "booster_t1",
+    "toddlerbot_2xc",
+    "pndbotics_adam_lite",
+    "apptronik_apollo",
+    "berkeley_humanoid",
+    "fourier_n1",
+    "toddlerbot_2xm"
+  ],
+  "status": [
+    {
+      "robot": "unitree_h1",
+      "display_name": "Unitree H1",
+      "status": "completed"
+    },
+    {
+      "robot": "robotis_op3",
+      "display_name": "Robotis OP3",
+      "status": "completed"
+    },
+    {
+      "robot": "unitree_g1",
+      "display_name": "Unitree G1",
+      "status": "completed"
+    },
+    {
+      "robot": "pal_talos",
+      "display_name": "PAL TALOS",
+      "status": "failed"
+    },
+    {
+      "robot": "booster_t1",
+      "display_name": "Booster T1",
+      "status": "training"
+    },
+    {
+      "robot": "toddlerbot_2xc",
+      "display_name": "ToddlerBot 2XC",
+      "status": "queued"
+    },
+    {
+      "robot": "pndbotics_adam_lite",
+      "display_name": "PNDbotics Adam Lite",
+      "status": "queued"
+    },
+    {
+      "robot": "apptronik_apollo",
+      "display_name": "Apptronik Apollo",
+      "status": "queued"
+    },
+    {
+      "robot": "berkeley_humanoid",
+      "display_name": "Berkeley Humanoid",
+      "status": "queued"
+    },
+    {
+      "robot": "fourier_n1",
+      "display_name": "Fourier N1",
+      "status": "queued"
+    },
+    {
+      "robot": "toddlerbot_2xm",
+      "display_name": "ToddlerBot 2XM",
+      "status": "queued"
+    },
+    {
+      "robot": "qyro_q1",
+      "display_name": "启元 Q1",
+      "status": "completed"
+    },
+    {
+      "robot": "qyro_t1_pro",
+      "display_name": "启元 T1 Pro",
+      "status": "completed"
+    }
+  ],
+  "config_alignment": "48 shared fields identical to t1-mimicnow-community/configs/mimicnow.yaml; robot and motion_dir are selected per run",
+  "budget": {
+    "iterations": 5100,
+    "default_num_envs": 4320,
+    "environment_steps": 55356480,
+    "evaluation_clips": 129514
+  },
+  "rows": [
+    {
+      "robot": "unitree_g1",
+      "display_name": "Unitree G1",
+      "plot_name": "Unitree G1",
+      "active_actuators": 29,
+      "canonical_slots": 29,
+      "mass_kg": 33.341142000000005,
+      "root_height_m": 0.79,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 6,
+      "failure_rate": 4.6327038003613506e-05,
+      "norm_return": 0.9508446212435137,
+      "mean_body_position_rmse_m": 0.028852631367660694,
+      "n_margin_over_0p8": 13,
+      "n_margin_over_0p9": 8,
+      "training_wall_seconds": 5429.609664041083,
+      "evaluation_wall_seconds": 872.1016950078774,
+      "peak_torch_allocated_bytes": 11089169920,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/02_unitree_g1/final.pt",
+      "checkpoint_sha256": "83e189edd658873e1607388d9abcec66d60196e0ef576c7aa847907df31bf48d"
+    },
+    {
+      "robot": "qyro_t1_pro",
+      "display_name": "启元 T1 Pro",
+      "plot_name": "Qyro T1 Pro",
+      "active_actuators": 14,
+      "canonical_slots": 14,
+      "mass_kg": 16.190978,
+      "root_height_m": 0.7127,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 527,
+      "failure_rate": 0.004069058171317387,
+      "norm_return": 0.8121421430915489,
+      "mean_body_position_rmse_m": 0.059257096063728455,
+      "n_margin_over_0p8": 722,
+      "n_margin_over_0p9": 591,
+      "training_wall_seconds": 4727.070359698031,
+      "evaluation_wall_seconds": 2263.6000351710245,
+      "peak_torch_allocated_bytes": 7564763136,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/12_qyro_t1_pro/final.pt",
+      "checkpoint_sha256": "17b689e1704be1b80619483a39d0ddabb9b2f659f9d031563f204dabf24f9fcb"
+    },
+    {
+      "robot": "unitree_h1",
+      "display_name": "Unitree H1",
+      "plot_name": "Unitree H1",
+      "active_actuators": 19,
+      "canonical_slots": 19,
+      "mass_kg": 51.437000000000005,
+      "root_height_m": 1.06,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 784,
+      "failure_rate": 0.006053399632472165,
+      "norm_return": 0.8333727067380239,
+      "mean_body_position_rmse_m": 0.0831429536480425,
+      "n_margin_over_0p8": 1026,
+      "n_margin_over_0p9": 859,
+      "training_wall_seconds": 4157.636772894999,
+      "evaluation_wall_seconds": 1164.1571341729723,
+      "peak_torch_allocated_bytes": 8751137280,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/00_unitree_h1/final.pt",
+      "checkpoint_sha256": "c60795c19a4fa67707d0744820537d9159cbaff3b51cb54695b3fee4a5b9c698"
+    },
+    {
+      "robot": "qyro_q1",
+      "display_name": "启元 Q1",
+      "plot_name": "Qyro Q1",
+      "active_actuators": 22,
+      "canonical_slots": 22,
+      "mass_kg": 16.917288,
+      "root_height_m": 0.42,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 1494,
+      "failure_rate": 0.011535432462899764,
+      "norm_return": 0.8523870247436635,
+      "mean_body_position_rmse_m": 0.0339758683105286,
+      "n_margin_over_0p8": 3685,
+      "n_margin_over_0p9": 2197,
+      "training_wall_seconds": 4277.752586348914,
+      "evaluation_wall_seconds": 1147.993063551141,
+      "peak_torch_allocated_bytes": 9431388160,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/11_qyro_q1/final.pt",
+      "checkpoint_sha256": "e67f862335bed47655b77152059e0babfa45fe63288bc0147b2266c6f658a9cf"
+    },
+    {
+      "robot": "robotis_op3",
+      "display_name": "Robotis OP3",
+      "plot_name": "Robotis OP3",
+      "active_actuators": 20,
+      "canonical_slots": 20,
+      "mass_kg": 3.14747,
+      "root_height_m": 0.3,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 4230,
+      "failure_rate": 0.032660561792547525,
+      "norm_return": 0.6938912090460176,
+      "mean_body_position_rmse_m": 0.0536026886019609,
+      "n_margin_over_0p8": 5709,
+      "n_margin_over_0p9": 4804,
+      "training_wall_seconds": 3768.2827695710585,
+      "evaluation_wall_seconds": 756.1005043939222,
+      "peak_torch_allocated_bytes": 8990967296,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/01_robotis_op3/final.pt",
+      "checkpoint_sha256": "4b69ff01fc5ae72b145f9863cac43534defa419bba0b99875366ee63e2ea345a"
+    }
+  ],
+  "correlations": {},
+  "groups": {
+    "actuators": [
+      {
+        "label": "<=20",
+        "n": 3,
+        "robots": [
+          "qyro_t1_pro",
+          "unitree_h1",
+          "robotis_op3"
+        ],
+        "mean_failure_rate": 0.014261006532112359,
+        "mean_norm_return": 0.7798020196251968,
+        "mean_rmse_m": 0.06533424610457729
+      },
+      {
+        "label": "21-29",
+        "n": 2,
+        "robots": [
+          "unitree_g1",
+          "qyro_q1"
+        ],
+        "mean_failure_rate": 0.005790879750451688,
+        "mean_norm_return": 0.9016158229935886,
+        "mean_rmse_m": 0.031414249839094646
+      }
+    ],
+    "mass": [
+      {
+        "label": "<15 kg",
+        "n": 1,
+        "robots": [
+          "robotis_op3"
+        ],
+        "mean_failure_rate": 0.032660561792547525,
+        "mean_norm_return": 0.6938912090460176,
+        "mean_rmse_m": 0.0536026886019609
+      },
+      {
+        "label": "15-40 kg",
+        "n": 3,
+        "robots": [
+          "unitree_g1",
+          "qyro_t1_pro",
+          "qyro_q1"
+        ],
+        "mean_failure_rate": 0.005216939224073587,
+        "mean_norm_return": 0.871791263026242,
+        "mean_rmse_m": 0.04069519858063925
+      },
+      {
+        "label": ">=40 kg",
+        "n": 1,
+        "robots": [
+          "unitree_h1"
+        ],
+        "mean_failure_rate": 0.006053399632472165,
+        "mean_norm_return": 0.8333727067380239,
+        "mean_rmse_m": 0.0831429536480425
+      }
+    ],
+    "height": [
+      {
+        "label": "<0.6 m",
+        "n": 2,
+        "robots": [
+          "qyro_q1",
+          "robotis_op3"
+        ],
+        "mean_failure_rate": 0.022097997127723645,
+        "mean_norm_return": 0.7731391168948405,
+        "mean_rmse_m": 0.04378927845624475
+      },
+      {
+        "label": "0.6-1.0 m",
+        "n": 2,
+        "robots": [
+          "unitree_g1",
+          "qyro_t1_pro"
+        ],
+        "mean_failure_rate": 0.0020576926046605003,
+        "mean_norm_return": 0.8814933821675313,
+        "mean_rmse_m": 0.04405486371569457
+      },
+      {
+        "label": ">=1.0 m",
+        "n": 1,
+        "robots": [
+          "unitree_h1"
+        ],
+        "mean_failure_rate": 0.006053399632472165,
+        "mean_norm_return": 0.8333727067380239,
+        "mean_rmse_m": 0.0831429536480425
+      }
+    ]
+  }
+}
