@@ -164,6 +164,11 @@ QYRO_T1_DEFAULT = {
     "RR_HIP_ROLL_Joint": 0.0, "RR_HIP_PITCH_Joint": 1.70,
     "RR_KNEE_Joint": -0.30, "RR_FOOT_Joint": 0.0,
 }
+QYRO_T1_WHEEL_JOINTS = {
+    "RL_FOOT_Joint",
+    "RR_FOOT_Joint",
+}
+QYRO_T1_WHEEL_TORQUE_SCALE = 10.5
 
 
 def _axis_sign(axis, slot):
@@ -204,6 +209,10 @@ def _extract(robot, model_path, mapping, license_name, source, known_defaults=No
         qpos_adr = int(m.jnt_qposadr[joint_id])
         default = float(default_qpos[qpos_adr])
         sign = _axis_sign(d.xaxis[joint_id], slot)
+        is_wheel = (
+            robot == "qyro_t1_pro"
+            and joint_name in QYRO_T1_WHEEL_JOINTS
+        )
         if bool(m.jnt_limited[joint_id]):
             a, b = map(float, m.jnt_range[joint_id])
         else:
@@ -229,9 +238,17 @@ def _extract(robot, model_path, mapping, license_name, source, known_defaults=No
             "force_range": m.actuator_forcerange[actuator_id].tolist(),
             "joint_force_limited": bool(m.jnt_actfrclimited[joint_id]),
             "joint_force_range": m.jnt_actfrcrange[joint_id].tolist(),
+            "control_mode": "effort" if is_wheel else "position",
+            "torque_scale": (
+                QYRO_T1_WHEEL_TORQUE_SCALE if is_wheel else 0.0
+            ),
         })
     height = float(root_height if root_height is not None else default_qpos[2])
     mass = float(m.body_subtreemass[1])
+    reference_mask = np.zeros(NUM_SLOTS, np.int8)
+    for actuator in actuators:
+        if actuator["control_mode"] == "position":
+            reference_mask[int(actuator["canonical_slot"])] = 1
     return {
         "id": ROBOT_NAMES.index(robot),
         "name": robot,
@@ -247,6 +264,11 @@ def _extract(robot, model_path, mapping, license_name, source, known_defaults=No
         "action_scale": scale.tolist(),
         "joint_mask": action_mask.astype(int).tolist(),
         "action_mask": action_mask.astype(int).tolist(),
+        "reference_mask": reference_mask.astype(int).tolist(),
+        "wheel_torque_scale": (
+            QYRO_T1_WHEEL_TORQUE_SCALE
+            if robot == "qyro_t1_pro" else 0.0
+        ),
         "actuators": actuators,
         "root_frame": "control_z_up" if robot != "qyro_t1_pro" else "qyro_upright_control_z_up",
     }

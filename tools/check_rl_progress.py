@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import csv
 import json
 import os
@@ -32,7 +33,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--run",
-        default="runs/unimimicnow_rl_13x5100",
+        default="runs/unimimicnow_rl_mixed_13x5100",
     )
     args = p.parse_args()
     run = Path(args.run)
@@ -72,14 +73,22 @@ def main():
     remaining = max(target - iteration, 0)
     eta = remaining / rate if rate > 0 else float("inf")
 
-    robot_index = min(
-        iteration // int(run_args["block_iters"]),
-        len(run_args["robots"]) - 1,
-    )
-    local_iter = iteration % int(run_args["block_iters"])
-    if local_iter == 0 and iteration:
-        local_iter = int(run_args["block_iters"])
-    robot = run_args["robots"][robot_index]
+    if run_args.get("mix_block_iters", 0) > 0:
+        robot = last["robot"]
+        local_iter = Counter(
+            row["robot"] for row in rows
+        )[robot]
+        sampling = "mixed-random"
+    else:
+        robot_index = min(
+            iteration // int(run_args["block_iters"]),
+            len(run_args["robots"]) - 1,
+        )
+        local_iter = iteration % int(run_args["block_iters"])
+        if local_iter == 0 and iteration:
+            local_iter = int(run_args["block_iters"])
+        robot = run_args["robots"][robot_index]
+        sampling = "sequential"
     pid_path = run / "train.pid"
     pid = (
         int(pid_path.read_text().strip())
@@ -100,6 +109,7 @@ def main():
     )
     print(
         f"current: {robot} {local_iter}/{run_args['block_iters']} "
+        f"({sampling}) "
         f"| env steps {int(last['env_steps']):,}"
     )
     print(

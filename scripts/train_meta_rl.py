@@ -19,13 +19,13 @@ sys.path.insert(0, str(ROOT))
 
 from isaaclab.app import launch_simulation  # noqa: E402
 from metarobot.canonical import NUM_SLOTS, ROBOT_NAMES  # noqa: E402
+from metarobot.collision import load_collision_barrier  # noqa: E402
 from metarobot.model import HISTORY, RobotConditionedPolicy  # noqa: E402
 from metarobot.rl_env import MetaTrackingSim, make_meta_sim_cfg  # noqa: E402
 from metarobot.rl_models import (  # noqa: E402
     RobotConditionedWorldModel,
     RobotTensorBank,
     RobotValueCritic,
-    admissibility_cost,
     ordered_lambda_targets,
     survival_probability,
     tracking_reward,
@@ -84,6 +84,7 @@ def save_checkpoint(
     progress=None,
     optimizers=None,
     wall_offset=0.0,
+    collision_barrier=None,
 ):
     arch = policy_architecture(policy)
     common = {
@@ -104,6 +105,8 @@ def save_checkpoint(
         "progress": progress or {},
         "optimizers": optimizers or {},
     }
+    if collision_barrier is not None:
+        common["collision_barrier"] = collision_barrier.state_dict()
     torch.save(common, out / "latest.pt")
     snapshot_dir = out / "checkpoints"
     snapshot_dir.mkdir(exist_ok=True)
@@ -362,6 +365,7 @@ def actor_critic_update(
     critic_updates,
     critic_tau,
     min_survival,
+    collision_barrier,
     device,
 ):
     start = sample_actor_starts(
@@ -392,6 +396,7 @@ def actor_critic_update(
     refs = [bank.reference_state(f, rid)]
     rewards = []
     survives = []
+    collision_costs = []
     alive = torch.ones(batch, device=device)
     discount = torch.ones(batch, device=device)
     returns = torch.zeros(batch, device=device)
@@ -421,14 +426,13 @@ def actor_critic_update(
             action,
             a_prev,
         )
-        cost = admissibility_cost(
-            bank,
+        collision_cost = collision_barrier.cost(
             S_next,
             rid,
-            action,
-            a_prev,
+            ref_next,
         )
-        reward = raw_reward - cost
+        collision_costs.append(collision_cost)
+        reward = raw_reward - collision_cost
         survive = survival_probability(
             bank,
             S_next,
@@ -558,6 +562,9 @@ def actor_critic_update(
         "actor_objective": float(objective.mean().detach()),
         "imagined_return": float(returns.mean().detach()),
         "imagined_survival": float(alive.mean().detach()),
+        "collision_cost": float(
+            torch.stack(collision_costs).mean().detach(),
+        ),
         "actor_grad_norm": float(actor_grad_norm.detach()),
         "critic_loss": float(critic_loss.detach()),
         "critic_explained_variance": float(explained.detach()),
@@ -847,6 +854,10 @@ def main():
         "--init-policy",
         default=str(ROOT / "weights/universal13_policy.pt"),
     )
+    p.add_argument(
+        "--collision-barrier",
+        default=str(ROOT / "weights/collision_barrier.pt"),
+    )
     p.add_argument("--resume", default=None)
     p.add_argument(
         "--init-full-checkpoint",
@@ -863,6 +874,15 @@ def main():
     p.add_argument("--robots", nargs="*", default=list(ROBOT_NAMES))
     p.add_argument("--num-envs", type=int, default=128)
     p.add_argument("--block-iters", type=int, default=256)
+    p.add_argument(
+        "--mix-block-iters",
+        type=int,
+        default=0,
+        help=(
+            "If >0, interleave shuffled per-robot micro-blocks of this "
+            "length and train on a robot-balanced mixed replay."
+        ),
+    )
     p.add_argument("--vector-steps", type=int, default=4)
     p.add_argument(
         "--replay-steps",
@@ -916,17 +936,27 @@ def main():
     p.add_argument("--log-every", type=int, default=10)
     p.add_argument("--seed", type=int, default=0)
     args = p.parse_args()
+    if args.mix_block_iters < 0:
+        p.error("--mix-block-iters must be nonnegative")
     if args.replay_steps <= 0:
+        replay_block = (
+            args.mix_block_iters
+            if args.mix_block_iters > 0
+            else args.block_iters
+        )
+        replay_cap = (
+            24576 if args.mix_block_iters > 0 else 8192
+        )
         args.replay_steps = min(
             max(
-                args.block_iters
+                replay_block
                 * args.vector_steps
                 * len(args.robots)
                 + 16,
                 args.wm_length,
                 HISTORY,
             ),
-            8192,
+            replay_cap,
         )
     torch.manual_seed(args.seed)
     torch.cuda.manual_seed_all(args.seed)
@@ -960,6 +990,7 @@ def main():
         "actor_objective",
         "imagined_return",
         "imagined_survival",
+        "collision_cost",
         "actor_grad_norm",
         "critic_loss",
         "critic_explained_variance",
@@ -977,7 +1008,15 @@ def main():
     unknown = [x for x in args.robots if x not in by_name]
     if unknown:
         p.error(f"Unknown robots: {unknown}")
+    active_robot_ids = [
+        int(by_name[name]["id"]) for name in args.robots
+    ]
     bank = RobotTensorBank(args.profiles, args.motion_dir, dev)
+    collision_barrier = load_collision_barrier(
+        args.collision_barrier,
+        profiles,
+        dev,
+    )
 
     started = time.monotonic()
     if args.resume and args.init_full_checkpoint:
@@ -1036,6 +1075,17 @@ def main():
     )
     resume_robot = progress.get("current_robot")
     resume_local_iter = int(progress.get("current_local_iter", 0))
+    saved_robot_iters = progress.get("robot_iters", {})
+    robot_iters = {
+        name: int(saved_robot_iters.get(name, 0))
+        for name in args.robots
+    }
+    if resume_ck is not None and not saved_robot_iters:
+        for name in completed_robots:
+            if name in robot_iters:
+                robot_iters[name] = args.block_iters
+        if resume_robot in robot_iters:
+            robot_iters[resume_robot] = resume_local_iter
     ema_policy = copy.deepcopy(policy)
     if source_ck is not None and "ema_policy" in source_ck:
         ema_policy.load_state_dict(source_ck["ema_policy"])
@@ -1095,16 +1145,92 @@ def main():
                 name for name in args.robots
                 if name in completed_robots
             ],
+            "robot_iters": {
+                name: int(robot_iters.get(name, 0))
+                for name in args.robots
+            },
             "current_robot": current_robot,
             "current_local_iter": int(current_local_iter),
         }
-    replay = MetaReplay(args.replay_steps, args.num_envs)
-    exam_recent = []
+    replay = MetaReplay(
+        args.replay_steps,
+        args.num_envs,
+        balanced=args.mix_block_iters > 0,
+    )
+    exam_recent_by_robot = {
+        name: [] for name in args.robots
+    }
+    curriculum_cache = {}
+    mixed_pretrain_done = args.mix_block_iters == 0
+    chunks = []
+    if args.mix_block_iters > 0:
+        planned = {name: 0 for name in args.robots}
+        wave = 0
+        while any(
+            count < args.block_iters
+            for count in planned.values()
+        ):
+            pending = [
+                name for name in args.robots
+                if planned[name] < args.block_iters
+            ]
+            minimum = min(planned[name] for name in pending)
+            due = [
+                name for name in pending
+                if planned[name] == minimum
+            ]
+            generator = torch.Generator().manual_seed(
+                args.seed + wave * 1009,
+            )
+            for index in torch.randperm(
+                len(due), generator=generator,
+            ).tolist():
+                name = due[index]
+                start = planned[name]
+                end = min(
+                    start + args.mix_block_iters,
+                    args.block_iters,
+                )
+                chunks.append((name, start, end))
+                planned[name] = end
+            wave += 1
+        print(
+            f"mixed-random schedule: {len(chunks)} chunks "
+            f"({args.mix_block_iters} iter/chunk, wave=13 robots)",
+            flush=True,
+        )
+    else:
+        chunks = [
+            (name, 0, args.block_iters)
+            for name in args.robots
+        ]
 
-    for robot_name in args.robots:
+    for robot_name, chunk_start, chunk_end in chunks:
         if args.time_limit_sec > 0 and time.monotonic() - started >= args.time_limit_sec:
             break
-        if robot_name in completed_robots:
+        done_iters = int(robot_iters.get(robot_name, 0))
+        if (
+            robot_name in completed_robots
+            and done_iters >= args.block_iters
+        ):
+            if args.mix_block_iters == 0:
+                print(
+                    f"skip completed robot {robot_name}",
+                    flush=True,
+                )
+            continue
+        if done_iters >= chunk_end and chunk_end < args.block_iters:
+            continue
+        if done_iters > chunk_start:
+            local_start = done_iters
+        else:
+            local_start = chunk_start
+        if local_start > chunk_end:
+            continue
+        if (
+            local_start == chunk_end
+            and robot_name in completed_robots
+        ):
             print(
                 f"skip completed robot {robot_name}",
                 flush=True,
@@ -1112,7 +1238,7 @@ def main():
             continue
         profile = by_name[robot_name]
         replay.begin_segment()
-        exam_recent = []
+        exam_recent = exam_recent_by_robot[robot_name]
         wm_block_backup = {
             key: value.detach().cpu().clone()
             for key, value in wm.state_dict().items()
@@ -1131,18 +1257,33 @@ def main():
                 hard_share=args.hard_share,
                 carry_share=args.carry_share,
             )
+            cached_curriculum = curriculum_cache.get(robot_name)
+            if cached_curriculum is not None:
+                env.curriculum.failures.copy_(
+                    cached_curriculum["failures"].to(dev),
+                )
+                env.curriculum.visits.copy_(
+                    cached_curriculum["visits"].to(dev),
+                )
+                env.curriculum.exam_flags.copy_(
+                    cached_curriculum["exam_flags"].to(dev),
+                )
+                env.curriculum.steps = int(
+                    cached_curriculum["steps"],
+                )
+                env.curriculum.refresh()
+            elif exam_recent:
+                env.curriculum.set_exam_flags(
+                    torch.cat(exam_recent),
+                )
             hist = None
-            local_start = (
-                resume_local_iter
-                if robot_name == resume_robot else 0
-            )
-            if local_start:
+            if local_start > chunk_start:
                 print(
                     f"resume {robot_name} at local iteration "
-                    f"{local_start}/{args.block_iters}",
+                    f"{local_start}/{chunk_end}",
                     flush=True,
                 )
-            for local_it in range(local_start, args.block_iters):
+            for local_it in range(local_start, chunk_end):
                 if (
                     args.time_limit_sec > 0
                     and time.monotonic() - started >= args.time_limit_sec
@@ -1150,6 +1291,7 @@ def main():
                     break
                 counts["iteration"] += 1
                 global_it = counts["iteration"]
+                robot_iters[robot_name] = local_it + 1
                 lr_factor = learning_rate_factor(
                     args.lr_schedule,
                     global_it,
@@ -1176,9 +1318,13 @@ def main():
                 counts["vector_steps"] += args.vector_steps
                 counts["env_steps"] += args.vector_steps * args.num_envs
 
+                mixed_ready = (
+                    args.mix_block_iters == 0
+                    or replay.covers(active_robot_ids)
+                )
                 wm_losses = []
                 wm_last = []
-                if replay.size >= args.wm_length:
+                if mixed_ready and replay.size >= args.wm_length:
                     observe_world_model(
                         wm,
                         replay,
@@ -1201,8 +1347,18 @@ def main():
                 wm_last_mse = sum(wm_last) / max(len(wm_last), 1) if wm_last else 0.0
                 if (
                     args.wm_pretrain_steps > 0
-                    and local_it == args.wm_pretrain_at
+                    and mixed_ready
                     and replay.size >= args.wm_length
+                    and (
+                        (
+                            args.mix_block_iters > 0
+                            and not mixed_pretrain_done
+                        )
+                        or (
+                            args.mix_block_iters == 0
+                            and local_it == args.wm_pretrain_at
+                        )
+                    )
                 ):
                     pretrain_losses = []
                     for _ in range(args.wm_pretrain_steps):
@@ -1222,10 +1378,13 @@ def main():
                         f"{pretrain_losses[-1]:.4f}",
                         flush=True,
                     )
+                    if args.mix_block_iters > 0:
+                        mixed_pretrain_done = True
 
                 actor = None
                 if (
-                    local_it >= args.wm_warmup_iters
+                    mixed_ready
+                    and local_it >= args.wm_warmup_iters
                     and global_it % args.actor_every == 0
                     and replay.size >= HISTORY
                 ):
@@ -1245,6 +1404,7 @@ def main():
                         args.critic_updates,
                         args.critic_tau,
                         args.actor_min_survival,
+                        collision_barrier,
                         dev,
                     )
                     if actor is not None:
@@ -1294,7 +1454,7 @@ def main():
                             weight_decay=0.0,
                         )
                         wm_restored = True
-                        exam_recent = []
+                        exam_recent.clear()
                         env.curriculum.set_exam_flags(
                             torch.zeros(
                                 0,
@@ -1339,6 +1499,7 @@ def main():
                     "actor_objective": actor["actor_objective"] if actor else "",
                     "imagined_return": actor["imagined_return"] if actor else "",
                     "imagined_survival": actor["imagined_survival"] if actor else "",
+                    "collision_cost": actor["collision_cost"] if actor else "",
                     "actor_grad_norm": actor["actor_grad_norm"] if actor else "",
                     "critic_loss": actor["critic_loss"] if actor else "",
                     "critic_explained_variance": (
@@ -1354,6 +1515,7 @@ def main():
                     actor_text = (
                         f" actor {actor['actor_objective']:.4f} "
                         f"surv {actor['imagined_survival']:.3f} "
+                        f"clear {actor['collision_cost']:.5f} "
                         f"v {actor['critic_loss']:.4f}"
                         if actor else ""
                     )
@@ -1387,65 +1549,86 @@ def main():
                         ),
                         optimizers=optimizer_snapshot(),
                         wall_offset=wall_offset,
+                        collision_barrier=collision_barrier,
                     )
 
-            result = rollout_eval(
-                policy,
-                env,
-                args.eval_steps,
-                dev,
-            )
-            history_summary[robot_name] = result
-            writer.writerow(
-                {
-                    "global_iter": counts["iteration"],
-                    "robot": robot_name,
-                    "vector_step": counts["vector_steps"],
-                    "env_steps": counts["env_steps"],
-                    "wall_seconds": (
-                        wall_offset + time.monotonic() - started
-                    ),
-                    "collect_reward": "",
-                    "collect_term_rate": "",
-                    "collect_done_rate": "",
-                    "collect_clamp_fraction": "",
-                    "wm_loss": "",
-                    "wm_last_mse": "",
-                    "actor_objective": "",
-                    "imagined_return": "",
-                    "imagined_survival": "",
-                    "actor_grad_norm": "",
-                    "critic_loss": "",
-                    "critic_explained_variance": "",
-                    "exam_failed_rate": "",
-                    "eval_step_reward": result["mean_step_reward"],
-                    "eval_termination_rate": result["termination_rate"],
-                    "eval_survival_rate": result["survival_rate"],
-                },
-            )
-            print(
-                f"eval {robot_name}: reward {result['mean_step_reward']:.4f}, "
-                f"survival {result['survival_rate']:.4f}, "
-                f"termination {result['termination_rate']:.4f}",
-                flush=True,
-            )
-            completed_robots.add(robot_name)
-            save_checkpoint(
-                out,
-                policy,
-                ema_policy,
-                wm,
-                critic,
-                target_critic,
-                profiles,
-                args,
-                counts,
-                history_summary,
-                started,
-                progress=progress_snapshot(),
-                optimizers=optimizer_snapshot(),
-                wall_offset=wall_offset,
-            )
+            curriculum_cache[robot_name] = {
+                "failures": (
+                    env.curriculum.failures.detach().cpu().clone()
+                ),
+                "visits": (
+                    env.curriculum.visits.detach().cpu().clone()
+                ),
+                "exam_flags": (
+                    env.curriculum.exam_flags.detach().cpu().clone()
+                ),
+                "steps": int(env.curriculum.steps),
+            }
+            if (
+                chunk_end >= args.block_iters
+                and robot_name not in completed_robots
+            ):
+                result = rollout_eval(
+                    policy,
+                    env,
+                    args.eval_steps,
+                    dev,
+                )
+                history_summary[robot_name] = result
+                writer.writerow(
+                    {
+                        "global_iter": counts["iteration"],
+                        "robot": robot_name,
+                        "vector_step": counts["vector_steps"],
+                        "env_steps": counts["env_steps"],
+                        "wall_seconds": (
+                            wall_offset + time.monotonic() - started
+                        ),
+                        "collect_reward": "",
+                        "collect_term_rate": "",
+                        "collect_done_rate": "",
+                        "collect_clamp_fraction": "",
+                        "wm_loss": "",
+                        "wm_last_mse": "",
+                        "actor_objective": "",
+                        "imagined_return": "",
+                        "imagined_survival": "",
+                        "collision_cost": "",
+                        "actor_grad_norm": "",
+                        "critic_loss": "",
+                        "critic_explained_variance": "",
+                        "exam_failed_rate": "",
+                        "eval_step_reward": result["mean_step_reward"],
+                        "eval_termination_rate": result["termination_rate"],
+                        "eval_survival_rate": result["survival_rate"],
+                    },
+                )
+                print(
+                    f"eval {robot_name}: "
+                    f"reward {result['mean_step_reward']:.4f}, "
+                    f"survival {result['survival_rate']:.4f}, "
+                    f"termination {result['termination_rate']:.4f}",
+                    flush=True,
+                )
+                robot_iters[robot_name] = args.block_iters
+                completed_robots.add(robot_name)
+                save_checkpoint(
+                    out,
+                    policy,
+                    ema_policy,
+                    wm,
+                    critic,
+                    target_critic,
+                    profiles,
+                    args,
+                    counts,
+                    history_summary,
+                    started,
+                    progress=progress_snapshot(),
+                    optimizers=optimizer_snapshot(),
+                    wall_offset=wall_offset,
+                    collision_barrier=collision_barrier,
+                )
 
     save_checkpoint(
         out,
@@ -1463,6 +1646,7 @@ def main():
         progress=progress_snapshot(),
         optimizers=optimizer_snapshot(),
         wall_offset=wall_offset,
+        collision_barrier=collision_barrier,
     )
     summary = {
         "iterations": counts["iteration"],
@@ -1476,6 +1660,13 @@ def main():
         "ema_policy_checkpoint": str(out / "final_ema_policy.pt"),
         "complete_robot_blocks": len(history_summary),
         "completed_robots": progress_snapshot()["completed_robots"],
+        "robot_iters": robot_iters,
+        "mix_block_iters": args.mix_block_iters,
+        "sampling": (
+            "robot-balanced-random-mixed-replay"
+            if args.mix_block_iters > 0
+            else "sequential-robot-blocks"
+        ),
         "target_iterations": args.block_iters * len(args.robots),
         "remaining_iterations": max(
             args.block_iters * len(args.robots)

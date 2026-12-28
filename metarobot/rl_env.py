@@ -157,6 +157,11 @@ class CanonicalMotionView:
             dtype=torch.float32,
             device=device,
         )
+        self.reference_mask = torch.tensor(
+            profile.get("reference_mask", profile["joint_mask"]),
+            dtype=torch.float32,
+            device=device,
+        )
         self.action_scale = torch.tensor(
             profile["action_scale"],
             dtype=torch.float32,
@@ -238,6 +243,12 @@ class CanonicalMotionView:
             self.sign * delta_qd,
             torch.zeros_like(q),
         )
+        q = torch.where(
+            self.reference_mask > 0,
+            q,
+            self.default_q,
+        )
+        qd = qd * self.reference_mask
         p_src = rows[..., :3]
         p = torch.empty_like(p_src)
         p[..., :2] = p_src[..., :2] * self.height_scale
@@ -427,8 +438,15 @@ def build_scene_cfg(profile: dict, usd_path: Path, num_envs: int):
             np.clip(item["default"], min(a, b), max(a, b)),
         )
         effort = effort_limit(item)
-        stiffness = min(400.0, max(10.0, 1.5 * effort))
-        damping = min(5.0, max(0.5, 0.15 * math.sqrt(stiffness)))
+        is_effort = item.get("control_mode", "position") == "effort"
+        stiffness = (
+            0.0 if is_effort
+            else min(400.0, max(10.0, 1.5 * effort))
+        )
+        damping = (
+            0.0 if is_effort
+            else min(5.0, max(0.5, 0.15 * math.sqrt(stiffness)))
+        )
         actuators[name] = ImplicitActuatorCfg(
             joint_names_expr=[name],
             effort_limit_sim=effort,
@@ -542,6 +560,39 @@ class MetaTrackingSim:
             self.slot_items.append((slot, idx, item))
         self.active_indices = [idx for _, idx, _ in self.slot_items]
         self.active_slots = [slot for slot, _, _ in self.slot_items]
+        self.position_items = [
+            item for item in self.slot_items
+            if item[2].get("control_mode", "position") == "position"
+        ]
+        self.effort_items = [
+            item for item in self.slot_items
+            if item[2].get("control_mode") == "effort"
+        ]
+        self.position_indices = [
+            idx for _, idx, _ in self.position_items
+        ]
+        self.effort_indices = [
+            idx for _, idx, _ in self.effort_items
+        ]
+        self.effort_slots = [
+            slot for slot, _, _ in self.effort_items
+        ]
+        self.effort_scales = torch.tensor(
+            [
+                float(item.get("torque_scale", 10.5))
+                for _, _, item in self.effort_items
+            ],
+            dtype=torch.float32,
+            device=device,
+        )
+        self.effort_limits = torch.tensor(
+            [
+                min(15.0, effort_limit(item))
+                for _, _, item in self.effort_items
+            ],
+            dtype=torch.float32,
+            device=device,
+        )
 
         self.default_q = torch.tensor(
             profile["default_q"],
@@ -570,6 +621,11 @@ class MetaTrackingSim:
         )
         self.action_mask = torch.tensor(
             profile["action_mask"],
+            dtype=torch.float32,
+            device=device,
+        )
+        self.reference_mask = torch.tensor(
+            profile.get("reference_mask", profile["joint_mask"]),
             dtype=torch.float32,
             device=device,
         )
@@ -687,6 +743,57 @@ class MetaTrackingSim:
                 q_actual[:, idx] - float(item["default"])
             )
         return q * self.joint_mask
+
+    def _apply_action_targets(self, action, env_ids=None):
+        q_target = self.default_q + self.action_scale * action
+        actual_target = self._actual_from_canonical(q_target)
+        if not self.effort_indices:
+            self.robot.set_joint_position_target_index(
+                target=actual_target,
+                env_ids=env_ids,
+            )
+            return
+        if self.position_indices:
+            self.robot.set_joint_position_target_index(
+                target=actual_target[:, self.position_indices],
+                joint_ids=self.position_indices,
+                env_ids=env_ids,
+            )
+        torque = (
+            action[:, self.effort_slots] * self.effort_scales
+        )
+        torque = torch.maximum(
+            torch.minimum(torque, self.effort_limits),
+            -self.effort_limits,
+        )
+        self.robot.set_joint_effort_target_index(
+            target=torque,
+            joint_ids=self.effort_indices,
+            env_ids=env_ids,
+        )
+
+    def _apply_reset_targets(self, q_actual, env_ids):
+        if not self.effort_indices:
+            self.robot.set_joint_position_target_index(
+                target=q_actual,
+                env_ids=env_ids,
+            )
+            return
+        if self.position_indices:
+            self.robot.set_joint_position_target_index(
+                target=q_actual[:, self.position_indices],
+                joint_ids=self.position_indices,
+                env_ids=env_ids,
+            )
+        self.robot.set_joint_effort_target_index(
+            target=torch.zeros(
+                q_actual.shape[0],
+                len(self.effort_indices),
+                device=self.device,
+            ),
+            joint_ids=self.effort_indices,
+            env_ids=env_ids,
+        )
 
     def _add_reset_noise(self, p, R, v, w, q):
         if self.reset_noise <= 0:
@@ -846,10 +953,7 @@ class MetaTrackingSim:
             velocity=qd_actual,
             env_ids=env_ids,
         )
-        self.robot.set_joint_position_target_index(
-            target=q_actual,
-            env_ids=env_ids,
-        )
+        self._apply_reset_targets(q_actual, env_ids)
         self.f[env_ids] = frames
         self.ep_step[env_ids] = 0
         self.a_prev[env_ids] = a_prev
@@ -884,11 +988,13 @@ class MetaTrackingSim:
     def _reward(self, S1, reference, action, a_prev):
         p, R, v, _, q, qd = S1
         p_ref, R_ref, v_ref, _, q_ref, qd_ref = reference
-        jcount = self.joint_mask.sum().clamp_min(1)
+        track_mask = self.reference_mask
+        jcount = track_mask.sum().clamp_min(1)
+        all_count = self.joint_mask.sum().clamp_min(1)
         acount = self.action_mask.sum().clamp_min(1)
-        qerr = ((q - q_ref).square() * self.joint_mask).sum(-1) / jcount
+        qerr = ((q - q_ref).square() * track_mask).sum(-1) / jcount
         qderr = (
-            (qd - qd_ref).square() * self.joint_mask
+            (qd - qd_ref).square() * track_mask
         ).sum(-1) / jcount
         perr = (p - p_ref).square().sum(-1)
         verr = (v - v_ref).square().sum(-1)
@@ -898,7 +1004,7 @@ class MetaTrackingSim:
         ).sum(-1) / acount
         below = torch.relu(self.q_lo - q) * self.joint_mask
         above = torch.relu(q - self.q_hi) * self.joint_mask
-        joint_limit = (below + above).sum(-1) / jcount
+        joint_limit = (below + above).sum(-1) / all_count
         h = self.motion.height
         return (
             torch.exp(-qerr / 0.25)
@@ -918,9 +1024,7 @@ class MetaTrackingSim:
         a_prev0 = self.a_prev.clone()
         obs0 = self.obs(S0, a_prev0, f0)
 
-        q_target = self.default_q + self.action_scale * action
-        actual_target = self._actual_from_canonical(q_target)
-        self.robot.set_joint_position_target_index(target=actual_target)
+        self._apply_action_targets(action)
         self.scene.write_data_to_sim()
         self.sim.step(render=False)
         self.scene.update(CONTROL_DT)

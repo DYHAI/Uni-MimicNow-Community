@@ -509,36 +509,39 @@
               平均提升约 96.5%，13 台中有 12 台提升。
             </p>
           </article>
-          <article class="limit-card warn">
-            <span>当前边界</span>
-            <h3>仍不是全库零失败</h3>
+          <article class="limit-card good">
+            <span>已修复</span>
+            <h3>逐机器人真实几何 collision barrier</h3>
             <p>
-              训练预算为 53.2 万环境步，不等于原论文单 G1 的 5,500 万步；
-              多数完整片段仍会提前失败。
+              从 13 台真实 MJCF 采样 214,500 个姿态，使用 MuJoCo geom distance
+              训练 32 对/机器人的 clearance 网络；validation MAE 3.44 mm，
+              near-contact MAE 4.45 mm，已接入 actor imagined objective。
+            </p>
+          </article>
+          <article class="limit-card good">
+            <span>已修复</span>
+            <h3>启元 T1 Pro 混合位置 / 力矩控制</h3>
+            <p>
+              12 个身体关节继续 position-target；两个轮电机切换为零刚度
+              direct torque（10.5 N·m/action，15 N·m clamp），
+              并验证了正负 action 的轮速方向响应。
             </p>
           </article>
           <article class="limit-card warn">
-            <span>当前边界</span>
-            <h3>想象碰撞使用代理代价</h3>
+            <span>训练中</span>
+            <h3>13 × 5,100 混合随机长训练</h3>
             <p>
-              真实物理开启 self-collision；world model 内部尚用关节限位与
-              action-rate barrier，而不是逐机器人精确 capsule clearance。
+              256 并行环境、66,300 iterations，对应 67,891,200 环境步；
+              当前页面仍展示上一轮已完成的 53.2 万步评测结果。
             </p>
           </article>
           <article class="limit-card warn">
-            <span>当前边界</span>
-            <h3>T1 轮端通道仍为位置目标</h3>
+            <span>物理后端边界</span>
+            <h3>Newton 异构 body 随机混训</h3>
             <p>
-              启元 T1 Pro 的 2 个轮电机在本通用环境中仍通过 position-target
-              通道控制，真机需要专门的速度 / torque adapter。
-            </p>
-          </article>
-          <article class="limit-card warn">
-            <span>下一步</span>
-            <h3>扩大预算与并行规模</h3>
-            <p>
-              继续增加每台机器人步数、精确自碰撞 SDF、真机域随机化，
-              并补每个机器人的最终策略视频。
+              Newton 不允许同一 view 的 world 使用不同关节拓扑；当前用随机
+              robot micro-block 采集 + robot-balanced mixed replay，
+              每次模型更新仍均匀混合全部 13 种身体。
             </p>
           </article>
         </div>

@@ -249,6 +249,41 @@
         0,
         0
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -281,7 +316,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -314,7 +351,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -347,7 +386,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -380,7 +421,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -413,7 +456,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -446,7 +491,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -479,7 +526,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -512,7 +561,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -545,7 +596,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -578,7 +631,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -611,7 +666,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -644,7 +701,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -677,7 +736,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -710,7 +771,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -743,7 +806,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -776,7 +841,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -809,7 +876,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -842,7 +911,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -875,7 +946,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -1126,6 +1199,41 @@
         0,
         1
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -1158,7 +1266,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -1191,7 +1301,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -1224,7 +1336,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -1257,7 +1371,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -1290,7 +1406,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -1323,7 +1441,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -1356,7 +1476,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -1389,7 +1511,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -1422,7 +1546,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -1455,7 +1581,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -1488,7 +1616,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -1521,7 +1651,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -1554,7 +1686,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -1587,7 +1721,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -1620,7 +1756,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -1653,7 +1791,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -1686,7 +1826,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -1719,7 +1861,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -1752,7 +1896,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 19,
@@ -1785,7 +1931,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -2036,6 +2184,41 @@
         0,
         0
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -2068,7 +2251,9 @@
           "joint_force_range": [
             -88.0,
             88.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -2101,7 +2286,9 @@
           "joint_force_range": [
             -139.0,
             139.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -2134,7 +2321,9 @@
           "joint_force_range": [
             -88.0,
             88.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -2167,7 +2356,9 @@
           "joint_force_range": [
             -139.0,
             139.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -2200,7 +2391,9 @@
           "joint_force_range": [
             -50.0,
             50.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -2233,7 +2426,9 @@
           "joint_force_range": [
             -50.0,
             50.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -2266,7 +2461,9 @@
           "joint_force_range": [
             -88.0,
             88.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -2299,7 +2496,9 @@
           "joint_force_range": [
             -139.0,
             139.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -2332,7 +2531,9 @@
           "joint_force_range": [
             -88.0,
             88.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -2365,7 +2566,9 @@
           "joint_force_range": [
             -139.0,
             139.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -2398,7 +2601,9 @@
           "joint_force_range": [
             -50.0,
             50.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -2431,7 +2636,9 @@
           "joint_force_range": [
             -50.0,
             50.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -2464,7 +2671,9 @@
           "joint_force_range": [
             -88.0,
             88.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -2497,7 +2706,9 @@
           "joint_force_range": [
             -50.0,
             50.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -2530,7 +2741,9 @@
           "joint_force_range": [
             -50.0,
             50.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -2563,7 +2776,9 @@
           "joint_force_range": [
             -25.0,
             25.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -2596,7 +2811,9 @@
           "joint_force_range": [
             -25.0,
             25.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -2629,7 +2846,9 @@
           "joint_force_range": [
             -25.0,
             25.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -2662,7 +2881,9 @@
           "joint_force_range": [
             -25.0,
             25.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 19,
@@ -2695,7 +2916,9 @@
           "joint_force_range": [
             -25.0,
             25.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 20,
@@ -2728,7 +2951,9 @@
           "joint_force_range": [
             -5.0,
             5.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 21,
@@ -2761,7 +2986,9 @@
           "joint_force_range": [
             -5.0,
             5.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 22,
@@ -2794,7 +3021,9 @@
           "joint_force_range": [
             -25.0,
             25.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 23,
@@ -2827,7 +3056,9 @@
           "joint_force_range": [
             -25.0,
             25.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 24,
@@ -2860,7 +3091,9 @@
           "joint_force_range": [
             -25.0,
             25.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 25,
@@ -2893,7 +3126,9 @@
           "joint_force_range": [
             -25.0,
             25.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 26,
@@ -2926,7 +3161,9 @@
           "joint_force_range": [
             -25.0,
             25.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 27,
@@ -2959,7 +3196,9 @@
           "joint_force_range": [
             -5.0,
             5.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 28,
@@ -2992,7 +3231,9 @@
           "joint_force_range": [
             -5.0,
             5.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -3243,6 +3484,41 @@
         0,
         1
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -3275,7 +3551,9 @@
           "joint_force_range": [
             -200.0,
             200.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -3308,7 +3586,9 @@
           "joint_force_range": [
             -200.0,
             200.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -3341,7 +3621,9 @@
           "joint_force_range": [
             -8.0,
             8.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -3374,7 +3656,9 @@
           "joint_force_range": [
             -4.0,
             4.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -3407,7 +3691,9 @@
           "joint_force_range": [
             -100.0,
             100.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -3440,7 +3726,9 @@
           "joint_force_range": [
             -100.0,
             100.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -3473,7 +3761,9 @@
           "joint_force_range": [
             -70.0,
             70.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -3506,7 +3796,9 @@
           "joint_force_range": [
             -70.0,
             70.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -3539,7 +3831,9 @@
           "joint_force_range": [
             -20.0,
             20.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -3572,7 +3866,9 @@
           "joint_force_range": [
             -8.0,
             8.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -3605,7 +3901,9 @@
           "joint_force_range": [
             -8.0,
             8.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -3638,7 +3936,9 @@
           "joint_force_range": [
             -100.0,
             100.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -3671,7 +3971,9 @@
           "joint_force_range": [
             -100.0,
             100.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -3704,7 +4006,9 @@
           "joint_force_range": [
             -70.0,
             70.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -3737,7 +4041,9 @@
           "joint_force_range": [
             -70.0,
             70.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -3770,7 +4076,9 @@
           "joint_force_range": [
             -20.0,
             20.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -3803,7 +4111,9 @@
           "joint_force_range": [
             -8.0,
             8.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -3836,7 +4146,9 @@
           "joint_force_range": [
             -8.0,
             8.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 20,
@@ -3869,7 +4181,9 @@
           "joint_force_range": [
             -100.0,
             100.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 21,
@@ -3902,7 +4216,9 @@
           "joint_force_range": [
             -160.0,
             160.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 22,
@@ -3935,7 +4251,9 @@
           "joint_force_range": [
             -160.0,
             160.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 23,
@@ -3968,7 +4286,9 @@
           "joint_force_range": [
             -400.0,
             400.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 24,
@@ -4001,7 +4321,9 @@
           "joint_force_range": [
             -160.0,
             160.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 25,
@@ -4034,7 +4356,9 @@
           "joint_force_range": [
             -100.0,
             100.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 26,
@@ -4067,7 +4391,9 @@
           "joint_force_range": [
             -100.0,
             100.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 27,
@@ -4100,7 +4426,9 @@
           "joint_force_range": [
             -160.0,
             160.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 28,
@@ -4133,7 +4461,9 @@
           "joint_force_range": [
             -160.0,
             160.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 29,
@@ -4166,7 +4496,9 @@
           "joint_force_range": [
             -400.0,
             400.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 30,
@@ -4199,7 +4531,9 @@
           "joint_force_range": [
             -160.0,
             160.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 31,
@@ -4232,7 +4566,9 @@
           "joint_force_range": [
             -100.0,
             100.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -4483,6 +4819,41 @@
         0,
         1
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -4515,7 +4886,9 @@
           "joint_force_range": [
             -7.0,
             7.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -4548,7 +4921,9 @@
           "joint_force_range": [
             -7.0,
             7.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -4581,7 +4956,9 @@
           "joint_force_range": [
             -18.0,
             18.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -4614,7 +4991,9 @@
           "joint_force_range": [
             -18.0,
             18.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -4647,7 +5026,9 @@
           "joint_force_range": [
             -18.0,
             18.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -4680,7 +5061,9 @@
           "joint_force_range": [
             -18.0,
             18.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -4713,7 +5096,9 @@
           "joint_force_range": [
             -18.0,
             18.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -4746,7 +5131,9 @@
           "joint_force_range": [
             -18.0,
             18.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -4779,7 +5166,9 @@
           "joint_force_range": [
             -18.0,
             18.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -4812,7 +5201,9 @@
           "joint_force_range": [
             -18.0,
             18.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -4845,7 +5236,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -4878,7 +5271,9 @@
           "joint_force_range": [
             -45.0,
             45.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -4911,7 +5306,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -4944,7 +5341,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -4977,7 +5376,9 @@
           "joint_force_range": [
             -60.0,
             60.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -5010,7 +5411,9 @@
           "joint_force_range": [
             -20.0,
             20.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -5043,7 +5446,9 @@
           "joint_force_range": [
             -15.0,
             15.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -5076,7 +5481,9 @@
           "joint_force_range": [
             -45.0,
             45.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -5109,7 +5516,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 19,
@@ -5142,7 +5551,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 20,
@@ -5175,7 +5586,9 @@
           "joint_force_range": [
             -60.0,
             60.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 21,
@@ -5208,7 +5621,9 @@
           "joint_force_range": [
             -20.0,
             20.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 22,
@@ -5241,7 +5656,9 @@
           "joint_force_range": [
             -15.0,
             15.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -5492,6 +5909,41 @@
         0,
         1
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -5524,7 +5976,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -5557,7 +6011,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -5590,7 +6046,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -5623,7 +6081,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -5656,7 +6116,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -5689,7 +6151,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -5722,7 +6186,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -5755,7 +6221,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -5788,7 +6256,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -5821,7 +6291,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -5854,7 +6326,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -5887,7 +6361,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -5920,7 +6396,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -5953,7 +6431,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -5986,7 +6466,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -6019,7 +6501,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -6052,7 +6536,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -6085,7 +6571,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -6118,7 +6606,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 19,
@@ -6151,7 +6641,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 20,
@@ -6184,7 +6676,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 21,
@@ -6217,7 +6711,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 22,
@@ -6250,7 +6746,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 23,
@@ -6283,7 +6781,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 24,
@@ -6316,7 +6816,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 25,
@@ -6349,7 +6851,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 26,
@@ -6382,7 +6886,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 27,
@@ -6415,7 +6921,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 28,
@@ -6448,7 +6956,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 29,
@@ -6481,7 +6991,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -6732,6 +7244,41 @@
         0,
         0
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -6764,7 +7311,9 @@
           "joint_force_range": [
             -230.0,
             230.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -6797,7 +7346,9 @@
           "joint_force_range": [
             -160.0,
             160.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -6830,7 +7381,9 @@
           "joint_force_range": [
             -105.0,
             105.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -6863,7 +7416,9 @@
           "joint_force_range": [
             -230.0,
             230.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -6896,7 +7451,9 @@
           "joint_force_range": [
             -40.0,
             40.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -6929,7 +7486,9 @@
           "joint_force_range": [
             -12.0,
             12.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -6962,7 +7521,9 @@
           "joint_force_range": [
             -230.0,
             230.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -6995,7 +7556,9 @@
           "joint_force_range": [
             -160.0,
             160.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -7028,7 +7591,9 @@
           "joint_force_range": [
             -105.0,
             105.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -7061,7 +7626,9 @@
           "joint_force_range": [
             -230.0,
             230.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -7094,7 +7661,9 @@
           "joint_force_range": [
             -40.0,
             40.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -7127,7 +7696,9 @@
           "joint_force_range": [
             -12.0,
             12.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -7160,7 +7731,9 @@
           "joint_force_range": [
             -110.0,
             110.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -7193,7 +7766,9 @@
           "joint_force_range": [
             -110.0,
             110.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -7226,7 +7801,9 @@
           "joint_force_range": [
             -110.0,
             110.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -7259,7 +7836,9 @@
           "joint_force_range": [
             -65.0,
             65.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -7292,7 +7871,9 @@
           "joint_force_range": [
             -65.0,
             65.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -7325,7 +7906,9 @@
           "joint_force_range": [
             -65.0,
             65.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -7358,7 +7941,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 19,
@@ -7391,7 +7976,9 @@
           "joint_force_range": [
             -6.4,
             6.4
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 20,
@@ -7424,7 +8011,9 @@
           "joint_force_range": [
             -65.0,
             65.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 21,
@@ -7457,7 +8046,9 @@
           "joint_force_range": [
             -65.0,
             65.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 22,
@@ -7490,7 +8081,9 @@
           "joint_force_range": [
             -65.0,
             65.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 23,
@@ -7523,7 +8116,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 24,
@@ -7556,7 +8151,9 @@
           "joint_force_range": [
             -6.4,
             6.4
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -7807,6 +8404,41 @@
         1,
         1
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -7839,7 +8471,9 @@
           "joint_force_range": [
             -120.0,
             120.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -7872,7 +8506,9 @@
           "joint_force_range": [
             -414.0,
             414.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -7905,7 +8541,9 @@
           "joint_force_range": [
             -315.0,
             315.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -7938,7 +8576,9 @@
           "joint_force_range": [
             -10.6,
             10.6
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -7971,7 +8611,9 @@
           "joint_force_range": [
             -34.2,
             34.2
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -8004,7 +8646,9 @@
           "joint_force_range": [
             -34.2,
             34.2
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -8037,7 +8681,9 @@
           "joint_force_range": [
             -78.0,
             78.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -8070,7 +8716,9 @@
           "joint_force_range": [
             -67.0,
             67.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -8103,7 +8751,9 @@
           "joint_force_range": [
             -114.0,
             114.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -8136,7 +8786,9 @@
           "joint_force_range": [
             -114.0,
             114.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -8169,7 +8821,9 @@
           "joint_force_range": [
             -10.6,
             10.6
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -8202,7 +8856,9 @@
           "joint_force_range": [
             -34.2,
             34.2
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -8235,7 +8891,9 @@
           "joint_force_range": [
             -34.2,
             34.2
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -8268,7 +8926,9 @@
           "joint_force_range": [
             -78.0,
             78.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -8301,7 +8961,9 @@
           "joint_force_range": [
             -67.0,
             67.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -8334,7 +8996,9 @@
           "joint_force_range": [
             -114.0,
             114.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -8367,7 +9031,9 @@
           "joint_force_range": [
             -114.0,
             114.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -8400,7 +9066,9 @@
           "joint_force_range": [
             -10.6,
             10.6
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -8433,7 +9101,9 @@
           "joint_force_range": [
             -34.2,
             34.2
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 19,
@@ -8466,7 +9136,9 @@
           "joint_force_range": [
             -34.2,
             34.2
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 20,
@@ -8499,7 +9171,9 @@
           "joint_force_range": [
             -120.0,
             120.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 21,
@@ -8532,7 +9206,9 @@
           "joint_force_range": [
             -494.0,
             494.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 22,
@@ -8565,7 +9241,9 @@
           "joint_force_range": [
             -342.0,
             342.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 23,
@@ -8598,7 +9276,9 @@
           "joint_force_range": [
             -336.0,
             336.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 24,
@@ -8631,7 +9311,9 @@
           "joint_force_range": [
             -120.0,
             120.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 25,
@@ -8664,7 +9346,9 @@
           "joint_force_range": [
             -150.0,
             150.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 26,
@@ -8697,7 +9381,9 @@
           "joint_force_range": [
             -120.0,
             120.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 27,
@@ -8730,7 +9416,9 @@
           "joint_force_range": [
             -494.0,
             494.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 28,
@@ -8763,7 +9451,9 @@
           "joint_force_range": [
             -342.0,
             342.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 29,
@@ -8796,7 +9486,9 @@
           "joint_force_range": [
             -336.0,
             336.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 30,
@@ -8829,7 +9521,9 @@
           "joint_force_range": [
             -120.0,
             120.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 31,
@@ -8862,7 +9556,9 @@
           "joint_force_range": [
             -150.0,
             150.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -9113,6 +9809,41 @@
         0,
         0
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -9145,7 +9876,9 @@
           "joint_force_range": [
             -20.0,
             20.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -9178,7 +9911,9 @@
           "joint_force_range": [
             -20.0,
             20.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -9211,7 +9946,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -9244,7 +9981,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -9277,7 +10016,9 @@
           "joint_force_range": [
             -20.0,
             20.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -9310,7 +10051,9 @@
           "joint_force_range": [
             -5.0,
             5.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -9343,7 +10086,9 @@
           "joint_force_range": [
             -20.0,
             20.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -9376,7 +10121,9 @@
           "joint_force_range": [
             -20.0,
             20.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -9409,7 +10156,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -9442,7 +10191,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -9475,7 +10226,9 @@
           "joint_force_range": [
             -20.0,
             20.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -9508,7 +10261,9 @@
           "joint_force_range": [
             -5.0,
             5.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -9759,6 +10514,41 @@
         0,
         0
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -9791,7 +10581,9 @@
           "joint_force_range": [
             -95.0,
             95.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -9824,7 +10616,9 @@
           "joint_force_range": [
             -54.0,
             54.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -9857,7 +10651,9 @@
           "joint_force_range": [
             -54.0,
             54.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -9890,7 +10686,9 @@
           "joint_force_range": [
             -95.0,
             95.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -9923,7 +10721,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -9956,7 +10756,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -9989,7 +10791,9 @@
           "joint_force_range": [
             -95.0,
             95.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -10022,7 +10826,9 @@
           "joint_force_range": [
             -54.0,
             54.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -10055,7 +10861,9 @@
           "joint_force_range": [
             -54.0,
             54.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -10088,7 +10896,9 @@
           "joint_force_range": [
             -95.0,
             95.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -10121,7 +10931,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -10154,7 +10966,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -10187,7 +11001,9 @@
           "joint_force_range": [
             -54.0,
             54.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -10220,7 +11036,9 @@
           "joint_force_range": [
             -54.0,
             54.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -10253,7 +11071,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -10286,7 +11106,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -10319,7 +11141,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -10352,7 +11176,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -10385,7 +11211,9 @@
           "joint_force_range": [
             -54.0,
             54.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 19,
@@ -10418,7 +11246,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 20,
@@ -10451,7 +11281,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 21,
@@ -10484,7 +11316,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 22,
@@ -10517,7 +11351,9 @@
           "joint_force_range": [
             -30.0,
             30.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -10768,6 +11604,41 @@
         0,
         1
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -10800,7 +11671,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -10833,7 +11706,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -10866,7 +11741,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -10899,7 +11776,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -10932,7 +11811,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -10965,7 +11846,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -10998,7 +11881,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -11031,7 +11916,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -11064,7 +11951,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -11097,7 +11986,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -11130,7 +12021,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -11163,7 +12056,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -11196,7 +12091,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -11229,7 +12126,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -11262,7 +12161,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -11295,7 +12196,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -11328,7 +12231,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -11361,7 +12266,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -11394,7 +12301,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 19,
@@ -11427,7 +12336,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 20,
@@ -11460,7 +12371,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 21,
@@ -11493,7 +12406,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 22,
@@ -11526,7 +12441,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 23,
@@ -11559,7 +12476,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 24,
@@ -11592,7 +12511,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 25,
@@ -11625,7 +12546,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 26,
@@ -11658,7 +12581,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 27,
@@ -11691,7 +12616,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 28,
@@ -11724,7 +12651,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 29,
@@ -11757,7 +12686,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -12008,6 +12939,41 @@
         0,
         0
       ],
+      "reference_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheel_torque_scale": 0.0,
       "actuators": [
         {
           "actuator_index": 0,
@@ -12040,7 +13006,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -12073,7 +13041,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -12106,7 +13076,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -12139,7 +13111,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -12172,7 +13146,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -12205,7 +13181,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -12238,7 +13216,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -12271,7 +13251,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -12304,7 +13286,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -12337,7 +13321,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 10,
@@ -12370,7 +13356,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -12403,7 +13391,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -12436,7 +13426,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -12469,7 +13461,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 14,
@@ -12502,7 +13496,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 15,
@@ -12535,7 +13531,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 16,
@@ -12568,7 +13566,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 17,
@@ -12601,7 +13601,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 18,
@@ -12634,7 +13636,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 19,
@@ -12667,7 +13671,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 20,
@@ -12700,7 +13706,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 21,
@@ -12733,7 +13741,9 @@
           "joint_force_range": [
             0.0,
             0.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         }
       ],
       "root_frame": "control_z_up"
@@ -12984,6 +13994,41 @@
         0,
         0
       ],
+      "reference_mask": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wheel_torque_scale": 10.5,
       "actuators": [
         {
           "actuator_index": 0,
@@ -13016,7 +14061,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 1,
@@ -13049,7 +14096,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 2,
@@ -13082,7 +14131,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 3,
@@ -13115,7 +14166,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 4,
@@ -13148,7 +14201,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 5,
@@ -13181,7 +14236,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 6,
@@ -13214,7 +14271,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 7,
@@ -13247,7 +14306,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 8,
@@ -13280,7 +14341,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 9,
@@ -13313,7 +14376,9 @@
           "joint_force_range": [
             -15.0,
             15.0
-          ]
+          ],
+          "control_mode": "effort",
+          "torque_scale": 10.5
         },
         {
           "actuator_index": 10,
@@ -13346,7 +14411,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 11,
@@ -13379,7 +14446,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 12,
@@ -13412,7 +14481,9 @@
           "joint_force_range": [
             -32.0,
             32.0
-          ]
+          ],
+          "control_mode": "position",
+          "torque_scale": 0.0
         },
         {
           "actuator_index": 13,
@@ -13445,7 +14516,9 @@
           "joint_force_range": [
             -15.0,
             15.0
-          ]
+          ],
+          "control_mode": "effort",
+          "torque_scale": 10.5
         }
       ],
       "root_frame": "qyro_upright_control_z_up"

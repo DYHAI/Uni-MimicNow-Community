@@ -101,6 +101,14 @@ class RobotTensorBank:
             dtype=torch.float32,
             device=self.device,
         )
+        self.reference_mask = torch.tensor(
+            [
+                p.get("reference_mask", p["joint_mask"])
+                for p in self.profiles
+            ],
+            dtype=torch.float32,
+            device=self.device,
+        )
         self.height = torch.tensor(
             [p["root_height"] for p in self.profiles],
             dtype=torch.float32,
@@ -207,6 +215,13 @@ class RobotTensorBank:
         jmask = self.joint_mask[robot_ids]
         q = q * jmask
         qd = sign * delta_qd * jmask
+        reference_mask = self.reference_mask[robot_ids]
+        q = torch.where(
+            reference_mask > 0,
+            q,
+            self.default_q[robot_ids],
+        )
+        qd = qd * reference_mask
 
         scale = self.height[robot_ids] / Q1_HOME_HEIGHT
         p_src = rows[..., :3]
@@ -324,7 +339,7 @@ class RobotTensorBank:
                 self.robot_embedding_features(robot_ids),
                 self.joint_mask[robot_ids],
                 self.action_mask[robot_ids],
-                (q_ref - q) * jmask,
+                (q_ref - q) * self.reference_mask[robot_ids],
                 p_ref - p,
                 rel,
             ),
@@ -347,12 +362,18 @@ def tracking_reward(bank, S, robot_ids, reference, action, a_prev):
     p, R, v, _, q, qd = S
     p_ref, R_ref, v_ref, _, q_ref, qd_ref = reference
     jmask = bank.joint_mask[robot_ids]
+    reference_mask = bank.reference_mask[robot_ids]
     amask = bank.action_mask[robot_ids]
     jcount = jmask.sum(-1).clamp_min(1)
     acount = amask.sum(-1).clamp_min(1)
 
-    qerr = ((q - q_ref).square() * jmask).sum(-1) / jcount
-    qderr = ((qd - qd_ref).square() * jmask).sum(-1) / jcount
+    rcount = reference_mask.sum(-1).clamp_min(1)
+    qerr = (
+        (q - q_ref).square() * reference_mask
+    ).sum(-1) / rcount
+    qderr = (
+        (qd - qd_ref).square() * reference_mask
+    ).sum(-1) / rcount
     perr = (p - p_ref).square().sum(-1)
     verr = (v - v_ref).square().sum(-1)
     rerr = rot_angle_sq(R_ref, R)
@@ -610,7 +631,7 @@ class RobotValueCritic(nn.Module):
                 self.embedding(robot_ids),
                 self.bank.joint_mask[robot_ids],
                 self.bank.action_mask[robot_ids],
-                (q_ref - q) * jmask,
+                (q_ref - q) * self.bank.reference_mask[robot_ids],
                 p_ref - p,
                 rel,
             ),

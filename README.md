@@ -164,8 +164,9 @@ Newton / MuJoCo-Warp 物理闭环中训练。
 | 真实物理环境 | [`metarobot/rl_env.py`](metarobot/rl_env.py)：13 套 USD，128 并行环境，32 槽 canonical state，真实接触与 self-collision |
 | Shared replay | [`metarobot/rl_replay.py`](metarobot/rl_replay.py)：跨机器人 host replay；按 episode done 与机器人 block segment 做 window mask；从真实轨迹重建 10 帧 observation history |
 | World model | [`metarobot/rl_models.py`](metarobot/rl_models.py)：robot embedding、32 槽 mask、running input/output/inc normalizer、semi-implicit `0.625` 积分、8 步自回归窗口 |
-| Actor | 从真实 replay 起点在冻结 world model 中 rollout 8 步，BPTT 优化 tracking reward、joint-limit/action-rate barrier 与软存活 |
+| Actor | 从真实 replay 起点在冻结 world model 中 rollout 8 步，BPTT 优化 tracking reward、逐机器人自碰撞 clearance barrier 与软存活 |
 | Critic | robot-conditioned twin critic； imagined rollout 上计算 ordered λ-return，用 Polyak target critic bootstrap |
+| 混合随机训练 | 随机 shuffling 的 robot micro-block 采集；同一 replay 内使用 robot-balanced sampler，使每个 WM / actor / critic batch 均匀随机混合 13 种身体 |
 | Reset curriculum | 40% Thompson hard-fragment review、25% reverse run-up、20% carried-state reset；另做 action noise（50% 环境） |
 | World-model exam | 每 20 次迭代取 256 个片段，在 learned world model 中从首帧 rollout 32 步，把高风险片段送回 reset 池 |
 | 交付权重 | live policy + half-life 100 actor updates 的 EMA policy |
@@ -344,38 +345,50 @@ masked_action float32 [batch, 32]
   --seed 0 --output-dir runs/unimimicnow_rl_13robot_final
 ```
 
-持续加大的长预算配置为每台 5,100 iterations，总计 **66,300 iterations**。它会从上一轮
-完整 checkpoint 继承 policy / EMA / world model / critic，但 iteration budget 从 0 开始，
-使用 cosine LR 衰减、optimizer 保存和 robot-block 断点恢复：
+拟合逐机器人真实几何 clearance barrier：
+
+```bash
+.venv/bin/python tools/fit_collision_barrier.py \
+  --output weights/collision_barrier.pt \
+  --steps 30000
+```
+
+持续加大的 MimicNow 风格长预算为每台 5,100 iterations，总计 **66,300 iterations**；
+使用 256 并行环境、每轮 4 vector steps，总计 **67,891,200 环境步**。机器人按 128-iter
+micro-block 随机 wave 采集，首轮覆盖全部 13 台后才开始优化，此后每次更新使用
+robot-balanced mixed replay。它从上一轮完整 checkpoint 继承网络，但 iteration budget
+从 0 开始，并使用 cosine LR 衰减与完整 optimizer/分机器人进度恢复：
 
 ```bash
 .venv/bin/python scripts/train_meta_rl.py \
   --init-full-checkpoint weights/unimimicnow_rl_full.pt \
-  --num-envs 128 --block-iters 5100 --vector-steps 4 --replay-steps 8192 \
+  --collision-barrier weights/collision_barrier.pt \
+  --num-envs 256 --block-iters 5100 --mix-block-iters 128 \
+  --vector-steps 4 --replay-steps 0 \
   --wm-batch 256 --wm-length 8 --wm-updates 2 \
-  --wm-pretrain-at 8 --wm-pretrain-steps 80 --wm-warmup-iters 16 \
+  --wm-pretrain-at -1 --wm-pretrain-steps 80 --wm-warmup-iters 16 \
   --wm-lr 5e-5 --policy-lr 3e-6 --critic-lr 5e-5 \
   --lr-schedule cosine --lr-floor 0.1 \
   --actor-batch 64 --actor-horizon 8 --critic-updates 1 \
-  --actor-min-survival 0.20 --ema-halflife 100 \
+  --actor-min-survival 0.20 --ema-halflife 150 \
   --reset-noise 0.15 --hard-share 0.4 --carry-share 0.2 \
   --exam-every 50 --exam-clips 256 --exam-horizon 32 --exam-risk 0.6 \
   --eval-steps 50 --checkpoint-every 1024 --log-every 100 \
-  --seed 0 --output-dir runs/unimimicnow_rl_13x5100
+  --seed 0 --output-dir runs/unimimicnow_rl_mixed_13x5100
 ```
 
 实时查看进度、吞吐与 ETA：
 
 ```bash
 .venv/bin/python tools/check_rl_progress.py \
-  --run runs/unimimicnow_rl_13x5100
+  --run runs/unimimicnow_rl_mixed_13x5100
 ```
 
 中断后从最近 snapshot 恢复：
 
 ```bash
 .venv/bin/python scripts/train_meta_rl.py \
-  --resume runs/unimimicnow_rl_13x5100/checkpoints/step_XXXXXX.pt \
+  --resume runs/unimimicnow_rl_mixed_13x5100/checkpoints/step_XXXXXX.pt \
   [与原始运行相同的配置参数]
 ```
 
@@ -423,19 +436,35 @@ masked_action float32 [batch, 32]
 - live policy 在平均 normalized return 上相对 warm-start 提升约 96.5%，13 台中有
   12 台提升。
 
-仍然不能声称“完整解决 MimicNow”的原因：
+本轮已修复的边界：
 
-- 本地预算是 **532,480 环境步**，而原论文单 G1 的 900 秒基准约 5,500 万环境步；
-  当前运行是 16 GB 显卡上的可复现闭环实验，不是论文级规模复现；
-- full-clip early failure rate 仍接近 100%。结果说明闭环回报、存活比例和恢复能力
-  有实质提升，但不代表已经能零失败完成 129,514 段动作；
-- 真实物理启用了 self-collision，但 learned world model 没有准确预测机器人自身接触；
-  actor 的 imagined objective 当前使用 joint-limit + action-rate 代理 barrier，
-  尚未为 13 台机器人逐台拟合精确 capsule clearance 网络；
-- 16 GB 显存下 13 台机器人按物理 block 顺序训练，共享 policy / WM / critic / replay，
-  不是把 13 种 articulation 同时放进一个并行 scene；
-- 启元 T1 Pro 的 2 个轮电机在通用环境里仍映射到 position-target 通道，真机前需要
-  独立的速度 / torque adapter；
+- **自碰撞想象 barrier**：[`tools/fit_collision_barrier.py`](tools/fit_collision_barrier.py)
+  从 13 台 MJCF 的真实 collision geoms 采样 214,500 个姿态，用
+  `mujoco.mj_geomDistance` 生成 32 对/机器人的 signed-distance 标签，训练共享
+  [collision barrier](metarobot/collision.py)。validation MAE 3.44 mm，near-contact
+  MAE 4.45 mm。Actor 的 imagined reward 已替换为 clearance/admissibility cost，
+  不再使用 joint-limit + action-rate 代理；
+- **启元 T1 Pro 混合控制**：12 个关节走 position-target，`RL_FOOT_Joint` 和
+  `RR_FOOT_Joint` 通过零刚度 actuator 走 direct torque（10.5 N·m/action，15 N·m
+  clamp）；`reference_mask` 不再要求轮角跟踪 BONES-SEED 脚踝，但 policy 观测仍包含
+  轮角度和轮速度；
+- **随机混合训练**：每个 128-iter robot micro-block 按随机 wave 调度，transition
+  汇入同一个 mixed replay；`MetaReplay` 使用 robot-balanced sampler，使每个 WM、
+  actor 和 critic batch 均匀混合 13 种身体。未覆盖全部 13 台前不进行优化；
+- **新训练预算**：每台 5,100 iter，总计 66,300 iter；256 并行环境 × 4 vector steps，
+  总计 **67,891,200 环境步（超过原论文约 5,500 万步）**，使用 cosine LR 到 10%。
+
+新长训练仍在进行中，完成前网站与评测表继续展示已经完成的 1,040-iter / 532,480-step
+基线结果。仍需明确的边界：
+
+- 已发布评测的 full-clip early failure rate 仍接近 100%；67.9M-step 新模型的
+  1,664-clip 评测要等训练完成；
+- Newton 的 `ArticulationView` 拒绝每个 world 的 articulation 数量变化，因此不能在
+  单个 Newton world 同时放不同关节拓扑。本实现通过随机 micro-block 采集 +
+  robot-balanced mixed replay 实现模型更新的 13 体随机混训，而不是同时渲染
+  13 种 articulation 的单一 scene；
+- T1 wheel torque 已在 Newton 中验证方向响应和 limit，但仍需要在真机 SDK /
+  PrimeConsole 上验证轮端标识、符号、总线延迟与直接 torque 权限；
 - 交互网站已支持机器人、策略下拉切换和真实评测数据；逐机器人的最终策略渲染视频
   仍可继续补充到 `docs/media/`。
 
