@@ -3,15 +3,40 @@
   "pipeline_reference": "t1-mimicnow-community: 5100 iter, 4320 envs, 55,356,480 env steps, 129,514-clip evaluation",
   "config": "/home/ding/main/Program/Uni-MimicNow-Community/configs/mimicnow_full_budget.yaml",
   "started_at": "2026-12-28T14:57:17+0800",
-  "resumed_at": "2026-12-29T02:32:37+0800",
-  "pid": 69166,
+  "resumed_at": "2026-12-29T03:53:12+0800",
+  "pid": 115864,
   "robots": {
-    "berkeley_humanoid": {
+    "fourier_n1": {
       "status": "training",
       "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
       "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/09_fourier_n1",
+      "started_at": "2026-12-29T03:53:42+0800"
+    },
+    "berkeley_humanoid": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
       "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/08_berkeley_humanoid",
-      "started_at": "2026-12-29T02:33:11+0800"
+      "started_at": "2026-12-29T02:33:11+0800",
+      "training_wall_seconds": 3678.43,
+      "completed_at": "2026-12-29T03:53:12+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/08_berkeley_humanoid/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/berkeley_humanoid.json",
+      "norms": {
+        "robot": "berkeley_humanoid",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 1039,
+        "norm_return": 0.8640887916797056,
+        "mean_body_position_rmse_m": 0.056965779583972614,
+        "n_margin_over_0p8": 1303,
+        "n_margin_over_0p9": 1119,
+        "evaluation_wall_seconds": 1122.134570477996,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/08_berkeley_humanoid/final.pt",
+        "checkpoint_sha256": "fe1f6a80488fc41d67ac483bfa1a62edf412c5d279a2fefa8d5a5f36a6aa5e3a"
+      }
     },
     "apptronik_apollo": {
       "status": "completed",
@@ -178,9 +203,6 @@
       "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/03_pal_talos",
       "started_at": "2026-12-28T21:11:34+0800",
       "failed_at": "2026-12-28T21:16:50+0800"
-    },
-    "fourier_n1": {
-      "status": "queued"
     },
     "toddlerbot_2xm": {
       "status": "queued"

@@ -1,13 +1,12 @@
 {
   "format": "mimicnow_13x5100_comparison_v1",
-  "snapshot_at": "2026-12-29 02:33:17 CST",
-  "completed": 8,
+  "snapshot_at": "2026-12-29 03:53:44 CST",
+  "completed": 9,
   "expected": 13,
   "complete": false,
   "missing": [
     "pal_talos",
     "toddlerbot_2xc",
-    "berkeley_humanoid",
     "fourier_n1",
     "toddlerbot_2xm"
   ],
@@ -55,12 +54,12 @@
     {
       "robot": "berkeley_humanoid",
       "display_name": "Berkeley Humanoid",
-      "status": "training"
+      "status": "completed"
     },
     {
       "robot": "fourier_n1",
       "display_name": "Fourier N1",
-      "status": "queued"
+      "status": "training"
     },
     {
       "robot": "toddlerbot_2xm",
@@ -202,6 +201,29 @@
       "checkpoint_sha256": "c60795c19a4fa67707d0744820537d9159cbaff3b51cb54695b3fee4a5b9c698"
     },
     {
+      "robot": "berkeley_humanoid",
+      "display_name": "Berkeley Humanoid",
+      "plot_name": "Berkeley Humanoid",
+      "active_actuators": 12,
+      "canonical_slots": 12,
+      "mass_kg": 16.0567651,
+      "root_height_m": 0.515,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 1039,
+      "failure_rate": 0.00802229874762574,
+      "norm_return": 0.8640887916797056,
+      "mean_body_position_rmse_m": 0.056965779583972614,
+      "n_margin_over_0p8": 1303,
+      "n_margin_over_0p9": 1119,
+      "training_wall_seconds": 3659.3631047499366,
+      "evaluation_wall_seconds": 1122.134570477996,
+      "peak_torch_allocated_bytes": 7096124928,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/08_berkeley_humanoid/final.pt",
+      "checkpoint_sha256": "fe1f6a80488fc41d67ac483bfa1a62edf412c5d279a2fefa8d5a5f36a6aa5e3a"
+    },
+    {
       "robot": "qyro_q1",
       "display_name": "启元 Q1",
       "plot_name": "Qyro Q1",
@@ -276,15 +298,16 @@
     "actuators": [
       {
         "label": "<=20",
-        "n": 3,
+        "n": 4,
         "robots": [
           "qyro_t1_pro",
           "unitree_h1",
+          "berkeley_humanoid",
           "robotis_op3"
         ],
-        "mean_failure_rate": 0.014261006532112359,
-        "mean_norm_return": 0.7798020196251968,
-        "mean_rmse_m": 0.06533424610457729
+        "mean_failure_rate": 0.012701329585990705,
+        "mean_norm_return": 0.800873712638824,
+        "mean_rmse_m": 0.06324212947442612
       },
       {
         "label": "21-29",
@@ -323,16 +346,17 @@
       },
       {
         "label": "15-40 kg",
-        "n": 4,
+        "n": 5,
         "robots": [
           "unitree_g1",
           "booster_t1",
           "qyro_t1_pro",
+          "berkeley_humanoid",
           "qyro_q1"
         ],
-        "mean_failure_rate": 0.0041578516608243125,
-        "mean_norm_return": 0.8818911463778011,
-        "mean_rmse_m": 0.04081837338224248
+        "mean_failure_rate": 0.004930741078184598,
+        "mean_norm_return": 0.8783306754381821,
+        "mean_rmse_m": 0.044047854622588506
       },
       {
         "label": ">=40 kg",
@@ -350,14 +374,15 @@
     "height": [
       {
         "label": "<0.6 m",
-        "n": 2,
+        "n": 3,
         "robots": [
+          "berkeley_humanoid",
           "qyro_q1",
           "robotis_op3"
         ],
-        "mean_failure_rate": 0.022097997127723645,
-        "mean_norm_return": 0.7731391168948405,
-        "mean_rmse_m": 0.04378927845624475
+        "mean_failure_rate": 0.01740609766769101,
+        "mean_norm_return": 0.8034556751564622,
+        "mean_rmse_m": 0.0481814454988207
       },
       {
         "label": "0.6-1.0 m",
