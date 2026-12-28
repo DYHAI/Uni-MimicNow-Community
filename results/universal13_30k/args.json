@@ -1,0 +1,26 @@
+{
+  "profiles": "/home/ding/main/Program/multi-robot-mimicnow-community/data/profiles.json",
+  "motion_dir": "/home/ding/main/Program/Q1-MimicNow-Community/data/bones_seed/q1_50hz",
+  "output_dir": "runs/universal13_30k",
+  "steps": 30000,
+  "batch_size": 1024,
+  "eval_every": 1000,
+  "eval_batches": 16,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "embedding_dim": 64,
+  "hidden": [
+    2048,
+    1024,
+    512,
+    256
+  ],
+  "encoder_hidden": [
+    1024,
+    512,
+    256
+  ],
+  "noise": 0.1,
+  "seed": 0,
+  "resume": null
+}

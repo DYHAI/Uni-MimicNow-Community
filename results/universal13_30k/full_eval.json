@@ -1,0 +1,90 @@
+{
+  "masked_action_mae": 0.02663091478173457,
+  "masked_action_rmse": 0.04099161550402641,
+  "joint_mae_rad": 0.006657728695433643,
+  "per_robot": {
+    "unitree_h1": {
+      "masked_action_mae": 0.032346729189157486,
+      "masked_action_rmse": 0.04542373865842819,
+      "joint_mae_rad": 0.008086682297289371
+    },
+    "robotis_op3": {
+      "masked_action_mae": 0.03155149519443512,
+      "masked_action_rmse": 0.044957611709833145,
+      "joint_mae_rad": 0.00788787379860878
+    },
+    "unitree_g1": {
+      "masked_action_mae": 0.02338855154812336,
+      "masked_action_rmse": 0.03698115795850754,
+      "joint_mae_rad": 0.00584713788703084
+    },
+    "pal_talos": {
+      "masked_action_mae": 0.022629190236330032,
+      "masked_action_rmse": 0.038128774613142014,
+      "joint_mae_rad": 0.005657297559082508
+    },
+    "booster_t1": {
+      "masked_action_mae": 0.025666359812021255,
+      "masked_action_rmse": 0.03907138481736183,
+      "joint_mae_rad": 0.006416589953005314
+    },
+    "toddlerbot_2xc": {
+      "masked_action_mae": 0.023721901699900627,
+      "masked_action_rmse": 0.03869885206222534,
+      "joint_mae_rad": 0.005930475424975157
+    },
+    "pndbotics_adam_lite": {
+      "masked_action_mae": 0.02727915532886982,
+      "masked_action_rmse": 0.040551867336034775,
+      "joint_mae_rad": 0.006819788832217455
+    },
+    "apptronik_apollo": {
+      "masked_action_mae": 0.022990483790636063,
+      "masked_action_rmse": 0.04081597924232483,
+      "joint_mae_rad": 0.005747620947659016
+    },
+    "berkeley_humanoid": {
+      "masked_action_mae": 0.03102825954556465,
+      "masked_action_rmse": 0.04496805742383003,
+      "joint_mae_rad": 0.007757064886391163
+    },
+    "fourier_n1": {
+      "masked_action_mae": 0.02822003699839115,
+      "masked_action_rmse": 0.040511660277843475,
+      "joint_mae_rad": 0.007055009249597788
+    },
+    "toddlerbot_2xm": {
+      "masked_action_mae": 0.02345895953476429,
+      "masked_action_rmse": 0.038571421056985855,
+      "joint_mae_rad": 0.0058647398836910725
+    },
+    "qyro_q1": {
+      "masked_action_mae": 0.031138455495238304,
+      "masked_action_rmse": 0.042625490576028824,
+      "joint_mae_rad": 0.007784613873809576
+    },
+    "qyro_t1_pro": {
+      "masked_action_mae": 0.03556809946894646,
+      "masked_action_rmse": 0.05024997889995575,
+      "joint_mae_rad": 0.008892024867236614
+    }
+  },
+  "embedding_mean_off_diagonal_cosine": 0.1567612737417221,
+  "embedding_max_off_diagonal_cosine": 0.8062503337860107,
+  "valid_slots_seen": [
+    96064.0,
+    101120.0,
+    146624.0,
+    151680.0,
+    116288.0,
+    151680.0,
+    126400.0,
+    161792.0,
+    60672.0,
+    116288.0,
+    149760.0,
+    109824.0,
+    69888.0
+  ],
+  "checkpoint_step": 29000
+}
