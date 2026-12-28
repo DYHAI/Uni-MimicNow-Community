@@ -177,8 +177,9 @@ Newton / MuJoCo-Warp 物理闭环中训练。
 
 ### 正式本地训练配置
 
-运行目录：[`runs/unimimicnow_rl_13robot_final`](runs/unimimicnow_rl_13robot_final)
-（关键日志副本在 [`results/unimimicnow_rl_13robot_final`](results/unimimicnow_rl_13robot_final)）。
+训练日志与汇总归档在
+[`results/unimimicnow_rl_13robot_final`](results/unimimicnow_rl_13robot_final)；
+完整 PyTorch checkpoint 位于 [`weights/unimimicnow_rl_full.pt`](weights/unimimicnow_rl_full.pt)。
 
 | 项目 | 配置 |
 |---|---:|
