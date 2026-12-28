@@ -1,12 +1,11 @@
 {
   "format": "mimicnow_13x5100_comparison_v1",
-  "snapshot_at": "2026-12-28 21:46:05 CST",
-  "completed": 5,
+  "snapshot_at": "2026-12-29 00:05:00 CST",
+  "completed": 6,
   "expected": 13,
   "complete": false,
   "missing": [
     "pal_talos",
-    "booster_t1",
     "toddlerbot_2xc",
     "pndbotics_adam_lite",
     "apptronik_apollo",
@@ -38,17 +37,17 @@
     {
       "robot": "booster_t1",
       "display_name": "Booster T1",
-      "status": "training"
+      "status": "completed"
     },
     {
       "robot": "toddlerbot_2xc",
       "display_name": "ToddlerBot 2XC",
-      "status": "queued"
+      "status": "failed"
     },
     {
       "robot": "pndbotics_adam_lite",
       "display_name": "PNDbotics Adam Lite",
-      "status": "queued"
+      "status": "training"
     },
     {
       "robot": "apptronik_apollo",
@@ -111,6 +110,29 @@
       "peak_torch_allocated_bytes": 11089169920,
       "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/02_unitree_g1/final.pt",
       "checkpoint_sha256": "83e189edd658873e1607388d9abcec66d60196e0ef576c7aa847907df31bf48d"
+    },
+    {
+      "robot": "booster_t1",
+      "display_name": "Booster T1",
+      "plot_name": "Booster T1",
+      "active_actuators": 23,
+      "canonical_slots": 23,
+      "mass_kg": 31.614357,
+      "root_height_m": 0.665,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 127,
+      "failure_rate": 0.0009805889710764858,
+      "norm_return": 0.9121907964324786,
+      "mean_body_position_rmse_m": 0.041187897787052175,
+      "n_margin_over_0p8": 329,
+      "n_margin_over_0p9": 167,
+      "training_wall_seconds": 4350.314901636913,
+      "evaluation_wall_seconds": 1290.1550020310096,
+      "peak_torch_allocated_bytes": 9702998528,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/04_booster_t1/final.pt",
+      "checkpoint_sha256": "2dae4732960aad26a3fbe740c51c6a95938782d714f15525bc7fd294195a2f31"
     },
     {
       "robot": "qyro_t1_pro",
@@ -222,14 +244,15 @@
       },
       {
         "label": "21-29",
-        "n": 2,
+        "n": 3,
         "robots": [
           "unitree_g1",
+          "booster_t1",
           "qyro_q1"
         ],
-        "mean_failure_rate": 0.005790879750451688,
-        "mean_norm_return": 0.9016158229935886,
-        "mean_rmse_m": 0.031414249839094646
+        "mean_failure_rate": 0.004187449490659954,
+        "mean_norm_return": 0.9051408141398852,
+        "mean_rmse_m": 0.034672132488413825
       }
     ],
     "mass": [
@@ -245,15 +268,16 @@
       },
       {
         "label": "15-40 kg",
-        "n": 3,
+        "n": 4,
         "robots": [
           "unitree_g1",
+          "booster_t1",
           "qyro_t1_pro",
           "qyro_q1"
         ],
-        "mean_failure_rate": 0.005216939224073587,
-        "mean_norm_return": 0.871791263026242,
-        "mean_rmse_m": 0.04069519858063925
+        "mean_failure_rate": 0.0041578516608243125,
+        "mean_norm_return": 0.8818911463778011,
+        "mean_rmse_m": 0.04081837338224248
       },
       {
         "label": ">=40 kg",
@@ -280,14 +304,15 @@
       },
       {
         "label": "0.6-1.0 m",
-        "n": 2,
+        "n": 3,
         "robots": [
           "unitree_g1",
+          "booster_t1",
           "qyro_t1_pro"
         ],
-        "mean_failure_rate": 0.0020576926046605003,
-        "mean_norm_return": 0.8814933821675313,
-        "mean_rmse_m": 0.04405486371569457
+        "mean_failure_rate": 0.0016986580601324956,
+        "mean_norm_return": 0.8917258535891803,
+        "mean_rmse_m": 0.04309920840614711
       },
       {
         "label": ">=1.0 m",
