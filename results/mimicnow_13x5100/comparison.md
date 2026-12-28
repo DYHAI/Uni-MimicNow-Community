@@ -1,6 +1,6 @@
 # 13 台机器人独立权重性能比较
 
-> 本页由 `scripts/compare_13robots.py` 从真实训练与 129,514 段全库评测结果自动生成。当前快照：2026-12-29 03:53:44 CST，已完成 **9 / 13** 台。
+> 本页由 `scripts/compare_13robots.py` 从真实训练与 129,514 段全库评测结果自动生成。当前快照：2026-12-29 05:22:18 CST，已完成 **10 / 13** 台。
 
 所有机器人使用独立 policy、world model、critic 和 replay，按 `t1-mimicnow-community` 的 5,100 iter、55,356,480 环境步预算训练，并用同一 129,514 段动作库评测。默认使用 4,320 并行环境；TALOS 等高接触型号使用总步数完全相同的显存分块，精确配置见机器人目录。机器人图片来源、原始资产和官方文档见 [ROBOT_CATALOG.md](../../docs/ROBOT_CATALOG.md)。
 
@@ -17,7 +17,7 @@
 | **PNDbotics Adam Lite** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pndbotics_adam_lite) | 已完成 | 0.095% | 0.886460 | 57.2 mm |
 | **Apptronik Apollo** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo) | 已完成 | 100.000% | 0.033411 | 150.4 mm |
 | **Berkeley Humanoid** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/berkeley_humanoid) | 已完成 | 0.802% | 0.864089 | 57.0 mm |
-| **Fourier N1** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1) | 训练中 | — | — | — |
+| **Fourier N1** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1) | 已完成 | 0.053% | 0.843038 | 55.2 mm |
 | **ToddlerBot 2XM** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xm) | 排队中 | — | — | — |
 | **启元 Q1** | [资产与文档](https://github.com/QyroTech/qyro-q1-urdf) | 已完成 | 1.154% | 0.852387 | 34.0 mm |
 | **启元 T1 Pro** | [资产与文档](https://github.com/QyroTech/qyro-t1-urdf) | 已完成 | 0.407% | 0.812142 | 59.3 mm |
@@ -27,6 +27,7 @@
 | 机器人 | 执行器 | 质量 kg | 站高 m | 失败数 / 129,514 | 失败率 | 归一化回报 | 位置 RMSE mm | 训练耗时 min | 评测耗时 min |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Unitree G1 | 29 | 33.34 | 0.790 | 6 | 0.005% | 0.950845 | 28.9 | 90.5 | 14.5 |
+| Fourier N1 | 23 | 39.73 | 0.700 | 68 | 0.053% | 0.843038 | 55.2 | 73.4 | 14.5 |
 | PNDbotics Adam Lite | 25 | 58.19 | 0.930 | 123 | 0.095% | 0.886460 | 57.2 | 73.4 | 21.2 |
 | Booster T1 | 23 | 31.61 | 0.665 | 127 | 0.098% | 0.912191 | 41.2 | 72.5 | 21.5 |
 | 启元 T1 Pro | 14 | 16.19 | 0.713 | 527 | 0.407% | 0.812142 | 59.3 | 78.8 | 37.7 |
@@ -38,7 +39,7 @@
 
 ## 当前阶段说明
 
-当前只有 9 台完成全库评测，尚未完成的型号：PAL TALOS（失败/待重试）、ToddlerBot 2XC（失败/待重试）、Fourier N1（训练中）、ToddlerBot 2XM（排队中）。因此本页先给出已完成的真实结果，不提前给出跨机体相关性结论。训练队列结束后，等待器会重新运行同一脚本，自动覆盖为 13 台完整比较。
+当前只有 10 台完成全库评测，尚未完成的型号：PAL TALOS（失败/待重试）、ToddlerBot 2XC（失败/待重试）、ToddlerBot 2XM（排队中）。因此本页先给出已完成的真实结果，不提前给出跨机体相关性结论。训练队列结束后，等待器会重新运行同一脚本，自动覆盖为 13 台完整比较。
 
 ## 图表
 

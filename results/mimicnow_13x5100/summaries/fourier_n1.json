@@ -1,0 +1,14 @@
+{
+  "robot": "fourier_n1",
+  "iterations": 5100,
+  "environment_steps": 55356480,
+  "evaluated_clips": 129514,
+  "n_failed": 68,
+  "norm_return": 0.8430384094642601,
+  "mean_body_position_rmse_m": 0.05519835669283557,
+  "n_margin_over_0p8": 216,
+  "n_margin_over_0p9": 115,
+  "evaluation_wall_seconds": 872.078592085978,
+  "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/09_fourier_n1/final.pt",
+  "checkpoint_sha256": "8220adf4f4b7fa0cfbf1d25a156b1fbbfa939dadb7745b8d85fb44b758df3cda"
+}

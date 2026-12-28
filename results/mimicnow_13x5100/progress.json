@@ -3,15 +3,36 @@
   "pipeline_reference": "t1-mimicnow-community: 5100 iter, 4320 envs, 55,356,480 env steps, 129,514-clip evaluation",
   "config": "/home/ding/main/Program/Uni-MimicNow-Community/configs/mimicnow_full_budget.yaml",
   "started_at": "2026-12-28T14:57:17+0800",
-  "resumed_at": "2026-12-29T03:53:12+0800",
-  "pid": 115864,
+  "resumed_at": "2026-12-29T05:21:48+0800",
+  "pid": 170729,
   "robots": {
+    "toddlerbot_2xm": {
+      "status": "queued"
+    },
     "fourier_n1": {
-      "status": "training",
+      "status": "completed",
       "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
       "motion_source": "retargeted-from-q1",
       "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/09_fourier_n1",
-      "started_at": "2026-12-29T03:53:42+0800"
+      "started_at": "2026-12-29T03:53:42+0800",
+      "training_wall_seconds": 4412.519,
+      "completed_at": "2026-12-29T05:21:47+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/09_fourier_n1/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/fourier_n1.json",
+      "norms": {
+        "robot": "fourier_n1",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 68,
+        "norm_return": 0.8430384094642601,
+        "mean_body_position_rmse_m": 0.05519835669283557,
+        "n_margin_over_0p8": 216,
+        "n_margin_over_0p9": 115,
+        "evaluation_wall_seconds": 872.078592085978,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/09_fourier_n1/final.pt",
+        "checkpoint_sha256": "8220adf4f4b7fa0cfbf1d25a156b1fbbfa939dadb7745b8d85fb44b758df3cda"
+      }
     },
     "berkeley_humanoid": {
       "status": "completed",
@@ -203,9 +224,6 @@
       "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/03_pal_talos",
       "started_at": "2026-12-28T21:11:34+0800",
       "failed_at": "2026-12-28T21:16:50+0800"
-    },
-    "toddlerbot_2xm": {
-      "status": "queued"
     },
     "qyro_q1": {
       "status": "queued"
