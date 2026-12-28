@@ -1,0 +1,597 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "tn__QD1_T1V2_dC"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tn__QD1_T1V2_dC" (
+    displayName = "QD1_T1-V2"
+)
+{
+    def Scope "Physics"
+    {
+        def PhysicsRevoluteJoint "FL_HIP_ROLL_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "X"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FL_HIP_ROLL_Link>
+            point3f physics:localPos0 = (0.1734, 0.06, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -24.999868
+            float physics:upperLimit = 24.999868
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsRevoluteJoint "FL_HIP_PITCH_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FL_HIP_ROLL_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FL_HIP_ROLL_Link/FL_HIP_PITCH_Link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -67.998634
+            float physics:upperLimit = 247.99905
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsRevoluteJoint "FL_KNEE_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FL_HIP_ROLL_Link/FL_HIP_PITCH_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FL_HIP_ROLL_Link/FL_HIP_PITCH_Link/FL_KNEE_Link>
+            point3f physics:localPos0 = (0, 0.10615, -0.215)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -148.00073
+            float physics:upperLimit = 148.00073
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsFixedJoint "FL_FOOT_Joint"
+        {
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FL_HIP_ROLL_Link/FL_HIP_PITCH_Link/FL_KNEE_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FL_HIP_ROLL_Link/FL_HIP_PITCH_Link/FL_KNEE_Link/FL_FOOT_Link>
+            point3f physics:localPos0 = (-0.021555, 0, -0.21228)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            custom string urdf:dont_collapse = "true"
+            custom float urdf:limit:effort = 0
+        }
+
+        def PhysicsRevoluteJoint "FR_HIP_ROLL_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "X"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FR_HIP_ROLL_Link>
+            point3f physics:localPos0 = (0.1734, -0.06, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -24.999868
+            float physics:upperLimit = 24.999868
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsRevoluteJoint "FR_HIP_PITCH_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FR_HIP_ROLL_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FR_HIP_ROLL_Link/FR_HIP_PITCH_Link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -67.998634
+            float physics:upperLimit = 247.99905
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsRevoluteJoint "FR_KNEE_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FR_HIP_ROLL_Link/FR_HIP_PITCH_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FR_HIP_ROLL_Link/FR_HIP_PITCH_Link/FR_KNEE_Link>
+            point3f physics:localPos0 = (0, -0.10615, -0.215)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -148.00073
+            float physics:upperLimit = 148.00073
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsFixedJoint "FR_FOOT_Joint"
+        {
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FR_HIP_ROLL_Link/FR_HIP_PITCH_Link/FR_KNEE_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/FR_HIP_ROLL_Link/FR_HIP_PITCH_Link/FR_KNEE_Link/FR_FOOT_Link>
+            point3f physics:localPos0 = (-0.021555, 0, -0.21228)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            custom string urdf:dont_collapse = "true"
+            custom float urdf:limit:effort = 0
+        }
+
+        def PhysicsRevoluteJoint "RL_HIP_ROLL_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "X"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RL_HIP_ROLL_Link>
+            point3f physics:localPos0 = (-0.1732, 0.057, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -88.00059
+            float physics:upperLimit = 88.00059
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsRevoluteJoint "RL_HIP_PITCH_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RL_HIP_ROLL_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RL_HIP_ROLL_Link/RL_HIP_PITCH_Link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 2.0000238
+            float physics:upperLimit = 178.0008
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsRevoluteJoint "RL_KNEE_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RL_HIP_ROLL_Link/RL_HIP_PITCH_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RL_HIP_ROLL_Link/RL_HIP_PITCH_Link/RL_KNEE_Link>
+            point3f physics:localPos0 = (0, 0.03365, -0.235)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -142.99881
+            float physics:upperLimit = -12.000028
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsRevoluteJoint "RL_FOOT_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 2219.9822
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RL_HIP_ROLL_Link/RL_HIP_PITCH_Link/RL_KNEE_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RL_HIP_ROLL_Link/RL_HIP_PITCH_Link/RL_KNEE_Link/RL_FOOT_Link>
+            point3f physics:localPos0 = (0, 0.068415, -0.245)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -57295780000000
+            float physics:upperLimit = 57295780000000
+            custom float urdf:limit:effort = 15
+        }
+
+        def PhysicsRevoluteJoint "RR_HIP_ROLL_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "X"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RR_HIP_ROLL_Link>
+            point3f physics:localPos0 = (-0.1732, -0.057, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90.070114
+            float physics:upperLimit = 88.00059
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsRevoluteJoint "RR_HIP_PITCH_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RR_HIP_ROLL_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RR_HIP_ROLL_Link/RR_HIP_PITCH_Link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 2.0000238
+            float physics:upperLimit = 178.0008
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsRevoluteJoint "RR_KNEE_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 1019.9795
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RR_HIP_ROLL_Link/RR_HIP_PITCH_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RR_HIP_ROLL_Link/RR_HIP_PITCH_Link/RR_KNEE_Link>
+            point3f physics:localPos0 = (0, -0.03395, -0.235)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -142.99881
+            float physics:upperLimit = -12.000028
+            custom float urdf:limit:effort = 32
+        }
+
+        def PhysicsRevoluteJoint "RR_FOOT_Joint" (
+            prepend apiSchemas = ["NewtonJointAPI"]
+        )
+        {
+            float newton:velocityLimit = 2219.9822
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RR_HIP_ROLL_Link/RR_HIP_PITCH_Link/RR_KNEE_Link>
+            rel physics:body1 = </tn__QD1_T1V2_dC/Geometry/BASELINK/RR_HIP_ROLL_Link/RR_HIP_PITCH_Link/RR_KNEE_Link/RR_FOOT_Link>
+            point3f physics:localPos0 = (0, -0.068415, -0.245)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -57295780000000
+            float physics:upperLimit = 57295780000000
+            custom float urdf:limit:effort = 15
+        }
+    }
+
+    over "Geometry"
+    {
+        over "BASELINK" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+        )
+        {
+            double[] newton:inertia = [0.031132, 0.081951, 0.094587, 0.000283, -0.00088, 0.000421]
+            point3f physics:centerOfMass = (0.035979, -0.000036, 0.00257)
+            float3 physics:diagonalInertia = (0.031118158, 0.08193891, 0.09461294)
+            float physics:mass = 6.635739
+            quatf physics:principalAxes = (0.9998366, -0.016443163, -0.006903138, -0.002954877)
+
+            over "box" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+            )
+            {
+            }
+
+            over "cylinder" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+            )
+            {
+            }
+
+            over "FL_HIP_ROLL_Link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.000291, 0.000315, 0.000348, 0.000024, -0.000003, 0.000004]
+                point3f physics:centerOfMass = (-0.004102, -0.009464, 0.000319)
+                float3 physics:diagonalInertia = (0.00027586654, 0.0003296551, 0.00034847835)
+                float physics:mass = 0.530087
+                quatf physics:principalAxes = (0.9595734, -0.055550713, -0.017643092, -0.27535748)
+
+                over "FL_HIP_PITCH_Link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.005373, 0.005105, 0.000799, -0.000002, 0, 0.000916]
+                    point3f physics:centerOfMass = (0.000006, 0.076477, -0.044782)
+                    float3 physics:diagonalInertia = (0.0006122425, 0.00529171, 0.005373047)
+                    float physics:mass = 0.797506
+                    quatf physics:principalAxes = (0.70430917, 0.06250326, -0.7026572, -0.079465896)
+
+                    over "box" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+
+                    over "FL_KNEE_Link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.008512, 0.00843, 0.000274, 0.000002, 0.000115, 0.000123]
+                        point3f physics:centerOfMass = (-0.004363, -0.000941, 0.008654)
+                        float3 physics:diagonalInertia = (0.000270542, 0.008431684, 0.008513774)
+                        float physics:mass = 0.565637
+                        quatf physics:principalAxes = (-0.701836, -0.02127539, 0.7119382, -0.010846972)
+
+                        over "box" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                        )
+                        {
+                        }
+
+                        over "FL_FOOT_Link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.000052, 0.000064, 0.000025, 0, -0.00001, 0]
+                            point3f physics:centerOfMass = (0.007006, 0.000053, 0.020523)
+                            float3 physics:diagonalInertia = (0.000021699703, 0.000055300297, 0.000064)
+                            float physics:mass = 0.059772
+                            quatf physics:principalAxes = (0.57301897, -0.57301897, -0.41430578, -0.41430578)
+
+                            over "cylinder" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                            )
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "FR_HIP_ROLL_Link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.000305, 0.000364, 0.000387, -0.000028, -0.000001, -0.000003]
+                point3f physics:centerOfMass = (-0.005828, 0.009443, 0.000198)
+                float3 physics:diagonalInertia = (0.00029378282, 0.00037469997, 0.00038751718)
+                float physics:mass = 0.539229
+                quatf physics:principalAxes = (0.97713906, 0.09676187, 0.0075238147, 0.18915534)
+
+                over "FR_HIP_PITCH_Link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.005341, 0.005072, 0.000798, 0, -0.000002, -0.000913]
+                    point3f physics:centerOfMass = (0.000071, -0.076417, -0.044494)
+                    float3 physics:diagonalInertia = (0.00061113643, 0.005258861, 0.0053410027)
+                    float physics:mass = 0.795884
+                    quatf physics:principalAxes = (0.70382506, -0.06955137, -0.70318574, 0.072956495)
+
+                    over "box" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+
+                    over "FR_KNEE_Link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.008535, 0.008453, 0.000284, -0.000003, 0.000114, -0.000104]
+                        point3f physics:centerOfMass = (-0.004334, 0.001546, 0.006432)
+                        float3 physics:diagonalInertia = (0.00028110296, 0.008454083, 0.008536813)
+                        float physics:mass = 0.574565
+                        quatf physics:principalAxes = (-0.70181966, 0.023385763, 0.7118198, 0.0146573745)
+
+                        over "box" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                        )
+                        {
+                        }
+
+                        over "FR_FOOT_Link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.000052, 0.000064, 0.000025, 0, -0.00001, 0]
+                            point3f physics:centerOfMass = (0.007006, -0.000047, 0.020523)
+                            float3 physics:diagonalInertia = (0.000021699703, 0.000055300297, 0.000064)
+                            float physics:mass = 0.059772
+                            quatf physics:principalAxes = (0.57301897, -0.57301897, -0.41430578, -0.41430578)
+
+                            over "cylinder" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                            )
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "RL_HIP_ROLL_Link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.000269025, 0.000365928, 0.000357861, 0.000008, 0, 0]
+                point3f physics:centerOfMass = (0.003833, 0.004876, -0.000004)
+                float3 physics:diagonalInertia = (0.00026836898, 0.000357861, 0.00036658402)
+                float physics:mass = 0.56045
+                quatf physics:principalAxes = (0.7065152, 0.7065152, -0.028919172, -0.028919172)
+
+                over "cylinder" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                )
+                {
+                }
+
+                over "RL_HIP_PITCH_Link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.005778303, 0.005361057, 0.001326612, 0.000017, -0.000091, 0.000361]
+                    point3f physics:centerOfMass = (-0.000865, 0.01241, -0.087101)
+                    float3 physics:diagonalInertia = (0.0012926715, 0.0053929007, 0.0057804)
+                    float physics:mass = 1.0679
+                    quatf physics:principalAxes = (0.7132211, 0.039811257, -0.6994307, -0.022967488)
+
+                    over "box" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+
+                    over "cylinder" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+
+                    over "RL_KNEE_Link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.016087, 0.016053, 0.0004734, -0.000003, -0.000024, 0.000002]
+                        point3f physics:centerOfMass = (-0.000397, -0.000896, -0.13944)
+                        float3 physics:diagonalInertia = (0.00047336286, 0.016052738, 0.0160873)
+                        float physics:mass = 0.905976
+                        quatf physics:principalAxes = (0.7069775, -0.030845042, -0.7058877, -0.030888075)
+
+                        over "box" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                        )
+                        {
+                        }
+
+                        over "cylinder" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                        )
+                        {
+                        }
+
+                        over "RL_FOOT_Link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.0004571, 0.000837, 0.0004561, 0, -0.000001, 0]
+                            point3f physics:centerOfMass = (-0.000022, -0.025714, 0.000053)
+                            float3 physics:diagonalInertia = (0.00045548196, 0.00045771804, 0.000837)
+                            float physics:mass = 0.29488
+                            quatf physics:principalAxes = (-0.61760247, 0.61760247, 0.3443359, 0.3443359)
+
+                            over "cylinder" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                            )
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "RR_HIP_ROLL_Link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.0002704, 0.00036599, 0.000359664, -0.000008, 0, 0]
+                point3f physics:centerOfMass = (0.003839, -0.004881, 0.000004)
+                float3 physics:diagonalInertia = (0.0002697351, 0.000359664, 0.0003666549)
+                float physics:mass = 0.5619
+                quatf physics:principalAxes = (0.7064991, 0.7064991, 0.029308978, 0.029308978)
+
+                over "cylinder" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                )
+                {
+                }
+
+                over "RR_HIP_PITCH_Link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.005338, 0.0053619, 0.001248, -0.000022, -0.000084, -0.000305]
+                    point3f physics:centerOfMass = (-0.000925, -0.01372, -0.086425)
+                    float3 physics:diagonalInertia = (0.0012237383, 0.005334767, 0.0053893947)
+                    float physics:mass = 1.0377
+                    quatf physics:principalAxes = (-0.56064165, 0.44278237, 0.57956207, 0.3920874)
+
+                    over "box" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+
+                    over "cylinder" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                    )
+                    {
+                    }
+
+                    over "RR_KNEE_Link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.01614, 0.016113, 0.000476266, -0.000004, 0.000145, 0.000035]
+                        point3f physics:centerOfMass = (-0.000666, 0.000775, -0.160064)
+                        float3 physics:diagonalInertia = (0.00047484535, 0.016112609, 0.016141813)
+                        float physics:mass = 0.9091
+                        quatf physics:principalAxes = (-0.7024529, 0.0439519, 0.70888424, 0.04594899)
+
+                        over "box" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                        )
+                        {
+                        }
+
+                        over "cylinder" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                        )
+                        {
+                        }
+
+                        over "RR_FOOT_Link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.0004606, 0.000842, 0.0006639, 0, 0, 0]
+                            point3f physics:centerOfMass = (0, 0.025556, 0)
+                            float3 physics:diagonalInertia = (0.0004606, 0.0006639, 0.000842)
+                            float physics:mass = 0.29488
+                            quatf physics:principalAxes = (0.70710677, 0.70710677, 0, 0)
+
+                            over "cylinder" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI"]
+                            )
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["NewtonSceneAPI"]
+)
+{
+}
+

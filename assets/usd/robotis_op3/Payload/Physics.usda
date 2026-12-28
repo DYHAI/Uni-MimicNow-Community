@@ -1,0 +1,1187 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "robotis_op3"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "robotis_op3"
+{
+    def Scope "Physics"
+    {
+        def Material "PhysicsMaterial" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "NewtonMaterialAPI"]
+        )
+        {
+            float newton:contactDamping = 500
+            float newton:contactStiffness = 62500
+            float newton:rollingFriction = 0.0001
+            float newton:torsionalFriction = 0.005
+            float physics:dynamicFriction = 1
+            float physics:staticFriction = 1
+        }
+
+        def MjcActuator "head_pan_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/head_pan_link/head_pan>
+        }
+
+        def MjcActuator "head_tilt_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/head_pan_link/head_tilt_link/head_tilt>
+        }
+
+        def MjcActuator "l_sho_pitch_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/l_sho_pitch_link/l_sho_pitch>
+        }
+
+        def MjcActuator "l_sho_roll_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/l_sho_pitch_link/l_sho_roll_link/l_sho_roll>
+        }
+
+        def MjcActuator "l_el_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/l_sho_pitch_link/l_sho_roll_link/l_el_link/l_el>
+        }
+
+        def MjcActuator "r_sho_pitch_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/r_sho_pitch_link/r_sho_pitch>
+        }
+
+        def MjcActuator "r_sho_roll_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/r_sho_pitch_link/r_sho_roll_link/r_sho_roll>
+        }
+
+        def MjcActuator "r_el_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/r_sho_pitch_link/r_sho_roll_link/r_el_link/r_el>
+        }
+
+        def MjcActuator "l_hip_yaw_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_yaw>
+        }
+
+        def MjcActuator "l_hip_roll_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_roll>
+        }
+
+        def MjcActuator "l_hip_pitch_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link/l_hip_pitch>
+        }
+
+        def MjcActuator "l_knee_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link/l_knee_link/l_knee>
+        }
+
+        def MjcActuator "l_ank_pitch_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link/l_knee_link/l_ank_pitch_link/l_ank_pitch>
+        }
+
+        def MjcActuator "l_ank_roll_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link/l_knee_link/l_ank_pitch_link/l_ank_roll_link/l_ank_roll>
+        }
+
+        def MjcActuator "r_hip_yaw_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_yaw>
+        }
+
+        def MjcActuator "r_hip_roll_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_roll>
+        }
+
+        def MjcActuator "r_hip_pitch_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link/r_hip_pitch>
+        }
+
+        def MjcActuator "r_knee_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link/r_knee_link/r_knee>
+        }
+
+        def MjcActuator "r_ank_pitch_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link/r_knee_link/r_ank_pitch_link/r_ank_pitch>
+        }
+
+        def MjcActuator "r_ank_roll_act"
+        {
+            uniform double[] mjc:biasPrm = [0, -21.1, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 3.141592
+            uniform double mjc:ctrlRange:min = -3.141592
+            uniform double mjc:forceRange:max = 5
+            uniform double mjc:forceRange:min = -5
+            uniform double[] mjc:gainPrm = [21.1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link/r_knee_link/r_ank_pitch_link/r_ank_roll_link/r_ank_roll>
+        }
+    }
+
+    def "Geometry"
+    {
+        def "body_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI"]
+        )
+        {
+            uniform bool newton:jointsAddMobility = 1
+            point3f physics:centerOfMass = (-0.01501, 0.00013, 0.06582)
+            float3 physics:diagonalInertia = (0.00341264, 0.00316574, 0.00296931)
+            float physics:mass = 1.34928
+            quatf physics:principalAxes = (0.7047076, 0.7040026, 0.06677067, -0.057524573)
+
+            over "bodyc" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                uniform int mjc:group = 3
+                uniform double[] mjc:solref = [0.004, 1]
+                float newton:contactGap = 0
+                uniform token physics:approximation = "convexHull"
+                float physics:density = 1000
+            }
+
+            over "body1c" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                uniform int mjc:group = 3
+                uniform double[] mjc:solref = [0.004, 1]
+                float newton:contactGap = 0
+                uniform token physics:approximation = "convexHull"
+                float physics:density = 1000
+            }
+
+            over "body2c" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                uniform int mjc:group = 3
+                uniform double[] mjc:solref = [0.004, 1]
+                float newton:contactGap = 0
+                uniform token physics:approximation = "convexHull"
+                float physics:density = 1000
+            }
+
+            over "body3c" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                uniform int mjc:group = 3
+                uniform double[] mjc:solref = [0.004, 1]
+                float newton:contactGap = 0
+                uniform token physics:approximation = "convexHull"
+                float physics:density = 1000
+            }
+
+            over "body4c" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                uniform int mjc:group = 3
+                uniform double[] mjc:solref = [0.004, 1]
+                float newton:contactGap = 0
+                uniform token physics:approximation = "convexHull"
+                float physics:density = 1000
+            }
+
+            over "torso" (
+                prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+            )
+            {
+                uniform int mjc:group = 5
+            }
+
+            def "head_pan_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.00233, 0, 0.00823)
+                float3 physics:diagonalInertia = (0.00000423401, 0.00000360599, 0.00000165)
+                float physics:mass = 0.01176
+                quatf physics:principalAxes = (0.6635746, 0.6635746, 0.24427184, -0.24427184)
+
+                over "h1c" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                    uniform int mjc:group = 3
+                    uniform double[] mjc:solref = [0.004, 1]
+                    float newton:contactGap = 0
+                    uniform token physics:approximation = "convexHull"
+                    float physics:density = 1000
+                }
+
+                def PhysicsRevoluteJoint "head_pan" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:damping = 1.084
+                    float newton:armature = 0.045
+                    float newton:damping = 0.01891937
+                    float newton:friction = 0.03
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </robotis_op3/Geometry/body_link>
+                    rel physics:body1 = </robotis_op3/Geometry/body_link/head_pan_link>
+                    point3f physics:localPos0 = (-0.001, 0, 0.1365)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (1, 0, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                }
+
+                def "head_tilt_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.0023, -0.01863, 0.0277)
+                    float3 physics:diagonalInertia = (0.000107452, 0.0000872266, 0.0000439413)
+                    float physics:mass = 0.13631
+                    quatf physics:principalAxes = (0.9973121, 0.009738251, 0.072613105, -0.0010270202)
+
+                    over "h2c" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.004, 1]
+                        float newton:contactGap = 0
+                        uniform token physics:approximation = "convexHull"
+                        float physics:density = 1000
+                    }
+
+                    over "h21c" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.004, 1]
+                        float newton:contactGap = 0
+                        uniform token physics:approximation = "convexHull"
+                        float physics:density = 1000
+                    }
+
+                    over "h22c" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.004, 1]
+                        float newton:contactGap = 0
+                        uniform token physics:approximation = "convexHull"
+                        float physics:density = 1000
+                    }
+
+                    def PhysicsRevoluteJoint "head_tilt" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:damping = 1.084
+                        float newton:armature = 0.045
+                        float newton:damping = 0.01891937
+                        float newton:friction = 0.03
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </robotis_op3/Geometry/body_link/head_pan_link>
+                        rel physics:body1 = </robotis_op3/Geometry/body_link/head_pan_link/head_tilt_link>
+                        point3f physics:localPos0 = (0.01, 0.019, 0.0285)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0, -1, 0, 0)
+                        quatf physics:localRot1 = (0, -1, 0, 0)
+                    }
+                }
+            }
+
+            def "l_sho_pitch_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0.00823, -0.00233)
+                float3 physics:diagonalInertia = (0.00000423401, 0.00000360599, 0.00000165)
+                float physics:mass = 0.01176
+                quatf physics:principalAxes = (0.24427184, 0.6635746, 0.24427184, 0.6635746)
+
+                over "la1c" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                    uniform int mjc:group = 3
+                    uniform double[] mjc:solref = [0.004, 1]
+                    float newton:contactGap = 0
+                    uniform token physics:approximation = "convexHull"
+                    float physics:density = 1000
+                }
+
+                def PhysicsRevoluteJoint "l_sho_pitch" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:damping = 1.084
+                    float newton:armature = 0.045
+                    float newton:damping = 0.01891937
+                    float newton:friction = 0.03
+                    uniform token physics:axis = "Y"
+                    rel physics:body0 = </robotis_op3/Geometry/body_link>
+                    rel physics:body1 = </robotis_op3/Geometry/body_link/l_sho_pitch_link>
+                    point3f physics:localPos0 = (-0.001, 0.06, 0.111)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (1, 0, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                }
+
+                def "l_sho_roll_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.01844, 0.04514, 0.00028)
+                    float3 physics:diagonalInertia = (0.000234742, 0.00022804, 0.0000304183)
+                    float physics:mass = 0.17758
+                    quatf physics:principalAxes = (0.50185275, 0.50037974, -0.49817276, 0.49958777)
+
+                    over "la2c" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.004, 1]
+                        float newton:contactGap = 0
+                        uniform token physics:approximation = "convexHull"
+                        float physics:density = 1000
+                    }
+
+                    def PhysicsRevoluteJoint "l_sho_roll" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:damping = 1.084
+                        float newton:armature = 0.045
+                        float newton:damping = 0.01891937
+                        float newton:friction = 0.03
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </robotis_op3/Geometry/body_link/l_sho_pitch_link>
+                        rel physics:body1 = </robotis_op3/Geometry/body_link/l_sho_pitch_link/l_sho_roll_link>
+                        point3f physics:localPos0 = (0.019, 0.0285, -0.01)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0, 0, -1, 0)
+                        quatf physics:localRot1 = (0, 0, -1, 0)
+                    }
+
+                    def "l_el_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.019, 0.07033, 0.0038)
+                        float3 physics:diagonalInertia = (0.000068785, 0.00006196, 0.000012065)
+                        float physics:mass = 0.04127
+                        quatf physics:principalAxes = (0.48328915, 0.5161702, -0.5161702, 0.48328915)
+
+                        over "la3c" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.004, 1]
+                            float newton:contactGap = 0
+                            uniform token physics:approximation = "convexHull"
+                            float physics:density = 1000
+                        }
+
+                        def PhysicsRevoluteJoint "l_el" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 1.084
+                            float newton:armature = 0.045
+                            float newton:damping = 0.01891937
+                            float newton:friction = 0.03
+                            uniform token physics:axis = "X"
+                            rel physics:body0 = </robotis_op3/Geometry/body_link/l_sho_pitch_link/l_sho_roll_link>
+                            rel physics:body1 = </robotis_op3/Geometry/body_link/l_sho_pitch_link/l_sho_roll_link/l_el_link>
+                            point3f physics:localPos0 = (0, 0.0904, -0.0001)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                        }
+                    }
+                }
+            }
+
+            def "r_sho_pitch_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, -0.00823, -0.00233)
+                float3 physics:diagonalInertia = (0.00000423401, 0.00000360599, 0.00000165)
+                float physics:mass = 0.01176
+                quatf physics:principalAxes = (-0.24427184, 0.6635746, -0.24427184, 0.6635746)
+
+                over "ra1c" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                    uniform int mjc:group = 3
+                    uniform double[] mjc:solref = [0.004, 1]
+                    float newton:contactGap = 0
+                    uniform token physics:approximation = "convexHull"
+                    float physics:density = 1000
+                }
+
+                def PhysicsRevoluteJoint "r_sho_pitch" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:damping = 1.084
+                    float newton:armature = 0.045
+                    float newton:damping = 0.01891937
+                    float newton:friction = 0.03
+                    uniform token physics:axis = "Y"
+                    rel physics:body0 = </robotis_op3/Geometry/body_link>
+                    rel physics:body1 = </robotis_op3/Geometry/body_link/r_sho_pitch_link>
+                    point3f physics:localPos0 = (-0.001, -0.06, 0.111)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0, -1, 0, 0)
+                    quatf physics:localRot1 = (0, -1, 0, 0)
+                }
+
+                def "r_sho_roll_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.01844, -0.04514, 0.00028)
+                    float3 physics:diagonalInertia = (0.000234742, 0.00022804, 0.0000304183)
+                    float physics:mass = 0.17758
+                    quatf physics:principalAxes = (0.50037974, 0.50185275, -0.49958777, 0.49817276)
+
+                    over "ra2c" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.004, 1]
+                        float newton:contactGap = 0
+                        uniform token physics:approximation = "convexHull"
+                        float physics:density = 1000
+                    }
+
+                    def PhysicsRevoluteJoint "r_sho_roll" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:damping = 1.084
+                        float newton:armature = 0.045
+                        float newton:damping = 0.01891937
+                        float newton:friction = 0.03
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </robotis_op3/Geometry/body_link/r_sho_pitch_link>
+                        rel physics:body1 = </robotis_op3/Geometry/body_link/r_sho_pitch_link/r_sho_roll_link>
+                        point3f physics:localPos0 = (0.019, -0.0285, -0.01)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0, 0, -1, 0)
+                        quatf physics:localRot1 = (0, 0, -1, 0)
+                    }
+
+                    def "r_el_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.019, -0.07033, 0.0038)
+                        float3 physics:diagonalInertia = (0.000068785, 0.00006196, 0.000012065)
+                        float physics:mass = 0.04127
+                        quatf physics:principalAxes = (0.51617014, 0.48328912, -0.48328912, 0.51617014)
+
+                        over "ra3c" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.004, 1]
+                            float newton:contactGap = 0
+                            uniform token physics:approximation = "convexHull"
+                            float physics:density = 1000
+                        }
+
+                        def PhysicsRevoluteJoint "r_el" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 1.084
+                            float newton:armature = 0.045
+                            float newton:damping = 0.01891937
+                            float newton:friction = 0.03
+                            uniform token physics:axis = "X"
+                            rel physics:body0 = </robotis_op3/Geometry/body_link/r_sho_pitch_link/r_sho_roll_link>
+                            rel physics:body1 = </robotis_op3/Geometry/body_link/r_sho_pitch_link/r_sho_roll_link/r_el_link>
+                            point3f physics:localPos0 = (0, -0.0904, -0.0001)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                        }
+                    }
+                }
+            }
+
+            def "l_hip_yaw_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.00157, 0, -0.00774)
+                float3 physics:diagonalInertia = (0.0000043, 0.00000412004, 0.00000150996)
+                prepend rel physics:filteredPairs = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link>
+                float physics:mass = 0.01181
+                quatf physics:principalAxes = (0.49904108, 0.50095713, 0.50095713, 0.49904108)
+
+                over "ll1c" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                    uniform int mjc:group = 3
+                    uniform double[] mjc:solref = [0.004, 1]
+                    float newton:contactGap = 0
+                    uniform token physics:approximation = "convexHull"
+                    float physics:density = 1000
+                }
+
+                def PhysicsRevoluteJoint "l_hip_yaw" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:damping = 1.084
+                    float newton:armature = 0.045
+                    float newton:damping = 0.01891937
+                    float newton:friction = 0.03
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </robotis_op3/Geometry/body_link>
+                    rel physics:body1 = </robotis_op3/Geometry/body_link/l_hip_yaw_link>
+                    point3f physics:localPos0 = (0, 0.035, 0)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0, -1, 0, 0)
+                    quatf physics:localRot1 = (0, -1, 0, 0)
+                }
+
+                def "l_hip_roll_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.00388, 0.00028, -0.01214)
+                    float3 physics:diagonalInertia = (0.000125243, 0.000108598, 0.0000465693)
+                    float physics:mass = 0.17886
+                    quatf physics:principalAxes = (0.5026571, 0.49085212, 0.49849412, 0.5078421)
+
+                    over "ll2c" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.004, 1]
+                        float newton:contactGap = 0
+                        uniform token physics:approximation = "convexHull"
+                        float physics:density = 1000
+                    }
+
+                    def PhysicsRevoluteJoint "l_hip_roll" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:damping = 1.084
+                        float newton:armature = 0.045
+                        float newton:damping = 0.01891937
+                        float newton:friction = 0.03
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </robotis_op3/Geometry/body_link/l_hip_yaw_link>
+                        rel physics:body1 = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link>
+                        point3f physics:localPos0 = (-0.024, 0, -0.0285)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0, 0, -1, 0)
+                        quatf physics:localRot1 = (0, 0, -1, 0)
+                    }
+
+                    def "l_hip_pitch_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0.00059, -0.01901, -0.08408)
+                        float3 physics:diagonalInertia = (0.000104996, 0.0000963044, 0.0000247492)
+                        float physics:mass = 0.11543
+                        quatf physics:principalAxes = (0.999682, 0.0246915, 0.00447825, -0.002482)
+
+                        over "ll3c" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.004, 1]
+                            float newton:contactGap = 0
+                            uniform token physics:approximation = "convexHull"
+                            float physics:density = 1000
+                        }
+
+                        def PhysicsRevoluteJoint "l_hip_pitch" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 1.084
+                            float newton:armature = 0.045
+                            float newton:damping = 0.01891937
+                            float newton:friction = 0.03
+                            uniform token physics:axis = "Y"
+                            rel physics:body0 = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link>
+                            rel physics:body1 = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link>
+                            point3f physics:localPos0 = (0.0241, 0.019, 0)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                        }
+
+                        def "l_knee_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (0, -0.02151, -0.055)
+                            float3 physics:diagonalInertia = (0.00003715, 0.00002751, 0.00001511)
+                            float physics:mass = 0.04015
+                            quatf physics:principalAxes = (1, 0, 0, 0)
+
+                            over "ll4c" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                                uniform int mjc:group = 3
+                                uniform double[] mjc:solref = [0.004, 1]
+                                float newton:contactGap = 0
+                                uniform token physics:approximation = "convexHull"
+                                float physics:density = 1000
+                            }
+
+                            def PhysicsRevoluteJoint "l_knee" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:damping = 1.084
+                                float newton:armature = 0.045
+                                float newton:damping = 0.01891937
+                                float newton:friction = 0.03
+                                uniform token physics:axis = "Y"
+                                rel physics:body0 = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link>
+                                rel physics:body1 = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link/l_knee_link>
+                                point3f physics:localPos0 = (0, 0, -0.11015)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                            }
+
+                            def "l_ank_pitch_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (-0.02022, -0.01872, 0.01214)
+                                float3 physics:diagonalInertia = (0.000125243, 0.000108598, 0.0000465693)
+                                float physics:mass = 0.17886
+                                quatf physics:principalAxes = (0.49085212, 0.5026571, 0.5078421, 0.49849412)
+
+                                over "ll5c" (
+                                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                                    uniform int mjc:group = 3
+                                    uniform double[] mjc:solref = [0.004, 1]
+                                    float newton:contactGap = 0
+                                    uniform token physics:approximation = "convexHull"
+                                    float physics:density = 1000
+                                }
+
+                                def PhysicsRevoluteJoint "l_ank_pitch" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:damping = 1.084
+                                    float newton:armature = 0.045
+                                    float newton:damping = 0.01891937
+                                    float newton:friction = 0.03
+                                    uniform token physics:axis = "Y"
+                                    rel physics:body0 = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link/l_knee_link>
+                                    rel physics:body1 = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link/l_knee_link/l_ank_pitch_link>
+                                    point3f physics:localPos0 = (0, 0, -0.11)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (0, -1, 0, 0)
+                                    quatf physics:localRot1 = (0, -1, 0, 0)
+                                }
+
+                                def "l_ank_roll_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (0.02373, 0.01037, -0.0276)
+                                    float3 physics:diagonalInertia = (0.000115818, 0.0000787135, 0.0000403389)
+                                    float physics:mass = 0.06934
+                                    quatf physics:principalAxes = (0.007851498, 0.70760083, 0.0113964975, 0.7064768)
+
+                                    over "Box" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.004, 1]
+                                        float newton:contactGap = 0
+                                        float physics:mass = 0
+                                    }
+
+                                    over "Box_1" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.004, 1]
+                                        float newton:contactGap = 0
+                                        float physics:mass = 0
+                                    }
+
+                                    def PhysicsRevoluteJoint "l_ank_roll" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:damping = 1.084
+                                        float newton:armature = 0.045
+                                        float newton:damping = 0.01891937
+                                        float newton:friction = 0.03
+                                        uniform token physics:axis = "X"
+                                        rel physics:body0 = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link/l_knee_link/l_ank_pitch_link>
+                                        rel physics:body1 = </robotis_op3/Geometry/body_link/l_hip_yaw_link/l_hip_roll_link/l_hip_pitch_link/l_knee_link/l_ank_pitch_link/l_ank_roll_link>
+                                        point3f physics:localPos0 = (-0.0241, -0.019, 0)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            def "r_hip_yaw_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.00157, 0, -0.00774)
+                float3 physics:diagonalInertia = (0.0000043, 0.00000412004, 0.00000150996)
+                prepend rel physics:filteredPairs = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link>
+                float physics:mass = 0.01181
+                quatf physics:principalAxes = (0.49904108, 0.50095713, 0.50095713, 0.49904108)
+
+                over "rl1c" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                    uniform int mjc:group = 3
+                    uniform double[] mjc:solref = [0.004, 1]
+                    float newton:contactGap = 0
+                    uniform token physics:approximation = "convexHull"
+                    float physics:density = 1000
+                }
+
+                def PhysicsRevoluteJoint "r_hip_yaw" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:damping = 1.084
+                    float newton:armature = 0.045
+                    float newton:damping = 0.01891937
+                    float newton:friction = 0.03
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </robotis_op3/Geometry/body_link>
+                    rel physics:body1 = </robotis_op3/Geometry/body_link/r_hip_yaw_link>
+                    point3f physics:localPos0 = (0, -0.035, 0)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0, -1, 0, 0)
+                    quatf physics:localRot1 = (0, -1, 0, 0)
+                }
+
+                def "r_hip_roll_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.00388, -0.00028, -0.01214)
+                    float3 physics:diagonalInertia = (0.000125243, 0.000108598, 0.0000465693)
+                    float physics:mass = 0.17886
+                    quatf physics:principalAxes = (0.5078421, 0.49849412, 0.49085212, 0.5026571)
+
+                    over "rl2c" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.004, 1]
+                        float newton:contactGap = 0
+                        uniform token physics:approximation = "convexHull"
+                        float physics:density = 1000
+                    }
+
+                    def PhysicsRevoluteJoint "r_hip_roll" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:damping = 1.084
+                        float newton:armature = 0.045
+                        float newton:damping = 0.01891937
+                        float newton:friction = 0.03
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </robotis_op3/Geometry/body_link/r_hip_yaw_link>
+                        rel physics:body1 = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link>
+                        point3f physics:localPos0 = (-0.024, 0, -0.0285)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0, 0, -1, 0)
+                        quatf physics:localRot1 = (0, 0, -1, 0)
+                    }
+
+                    def "r_hip_pitch_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0.00059, 0.01901, -0.08408)
+                        float3 physics:diagonalInertia = (0.000104996, 0.0000963044, 0.0000247492)
+                        float physics:mass = 0.11543
+                        quatf physics:principalAxes = (0.999682, -0.0246915, 0.00447825, 0.002482)
+
+                        over "rl3c" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.004, 1]
+                            float newton:contactGap = 0
+                            uniform token physics:approximation = "convexHull"
+                            float physics:density = 1000
+                        }
+
+                        def PhysicsRevoluteJoint "r_hip_pitch" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 1.084
+                            float newton:armature = 0.045
+                            float newton:damping = 0.01891937
+                            float newton:friction = 0.03
+                            uniform token physics:axis = "Y"
+                            rel physics:body0 = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link>
+                            rel physics:body1 = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link>
+                            point3f physics:localPos0 = (0.0241, -0.019, 0)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (0, -1, 0, 0)
+                            quatf physics:localRot1 = (0, -1, 0, 0)
+                        }
+
+                        def "r_knee_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (0, 0.02151, -0.055)
+                            float3 physics:diagonalInertia = (0.00003715, 0.00002751, 0.00001511)
+                            float physics:mass = 0.04015
+                            quatf physics:principalAxes = (1, 0, 0, 0)
+
+                            over "rl4c" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                                uniform int mjc:group = 3
+                                uniform double[] mjc:solref = [0.004, 1]
+                                float newton:contactGap = 0
+                                uniform token physics:approximation = "convexHull"
+                                float physics:density = 1000
+                            }
+
+                            def PhysicsRevoluteJoint "r_knee" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:damping = 1.084
+                                float newton:armature = 0.045
+                                float newton:damping = 0.01891937
+                                float newton:friction = 0.03
+                                uniform token physics:axis = "Y"
+                                rel physics:body0 = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link>
+                                rel physics:body1 = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link/r_knee_link>
+                                point3f physics:localPos0 = (0, 0, -0.11015)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (0, -1, 0, 0)
+                                quatf physics:localRot1 = (0, -1, 0, 0)
+                            }
+
+                            def "r_ank_pitch_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (-0.02022, 0.01872, 0.01214)
+                                float3 physics:diagonalInertia = (0.000125243, 0.000108598, 0.0000465693)
+                                float physics:mass = 0.17886
+                                quatf physics:principalAxes = (0.49849412, 0.5078421, 0.5026571, 0.49085212)
+
+                                over "rl5c" (
+                                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                                    uniform int mjc:group = 3
+                                    uniform double[] mjc:solref = [0.004, 1]
+                                    float newton:contactGap = 0
+                                    uniform token physics:approximation = "convexHull"
+                                    float physics:density = 1000
+                                }
+
+                                def PhysicsRevoluteJoint "r_ank_pitch" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:damping = 1.084
+                                    float newton:armature = 0.045
+                                    float newton:damping = 0.01891937
+                                    float newton:friction = 0.03
+                                    uniform token physics:axis = "Y"
+                                    rel physics:body0 = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link/r_knee_link>
+                                    rel physics:body1 = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link/r_knee_link/r_ank_pitch_link>
+                                    point3f physics:localPos0 = (0, 0, -0.11)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                }
+
+                                def "r_ank_roll_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (0.02373, -0.01037, -0.0276)
+                                    float3 physics:diagonalInertia = (0.000115818, 0.0000787135, 0.0000403389)
+                                    float physics:mass = 0.06934
+                                    quatf physics:principalAxes = (-0.007851498, 0.70760083, -0.0113964975, 0.7064768)
+
+                                    over "Box" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.004, 1]
+                                        float newton:contactGap = 0
+                                        float physics:mass = 0
+                                    }
+
+                                    over "Box_1" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </robotis_op3/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.004, 1]
+                                        float newton:contactGap = 0
+                                        float physics:mass = 0
+                                    }
+
+                                    def PhysicsRevoluteJoint "r_ank_roll" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:damping = 1.084
+                                        float newton:armature = 0.045
+                                        float newton:damping = 0.01891937
+                                        float newton:friction = 0.03
+                                        uniform token physics:axis = "X"
+                                        rel physics:body0 = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link/r_knee_link/r_ank_pitch_link>
+                                        rel physics:body1 = </robotis_op3/Geometry/body_link/r_hip_yaw_link/r_hip_roll_link/r_hip_pitch_link/r_knee_link/r_ank_pitch_link/r_ank_roll_link>
+                                        point3f physics:localPos0 = (-0.0241, 0.019, 0)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["NewtonSceneAPI", "MjcSceneAPI"]
+)
+{
+    uniform token mjc:compiler:angle = "radian"
+    uniform int newton:maxSolverIterations = 100
+    uniform int newton:timeStepsPerSecond = 500
+    vector3f physics:gravityDirection = (0, 0, -1)
+    float physics:gravityMagnitude = 9.81
+}
+

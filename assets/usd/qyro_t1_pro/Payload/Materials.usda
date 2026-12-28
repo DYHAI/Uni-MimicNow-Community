@@ -1,0 +1,294 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "tn__QD1_T1V2_dC"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tn__QD1_T1V2_dC" (
+    displayName = "QD1_T1-V2"
+)
+{
+    def Scope "Materials"
+    {
+        def Material "material_1" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_1>
+        )
+        {
+        }
+
+        def Material "material_2" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_2>
+        )
+        {
+        }
+
+        def Material "material_3" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_3>
+        )
+        {
+        }
+
+        def Material "material_4" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_4>
+        )
+        {
+        }
+
+        def Material "material_5" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_5>
+        )
+        {
+        }
+
+        def Material "material_6" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_6>
+        )
+        {
+        }
+
+        def Material "material_7" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_7>
+        )
+        {
+        }
+
+        def Material "material_8" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_8>
+        )
+        {
+        }
+
+        def Material "material_9" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_9>
+        )
+        {
+        }
+
+        def Material "material_10" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_10>
+        )
+        {
+        }
+
+        def Material "material_11" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_11>
+        )
+        {
+        }
+
+        def Material "material_12" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_12>
+        )
+        {
+        }
+
+        def Material "material_13" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_13>
+        )
+        {
+        }
+
+        def Material "material_14" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_14>
+        )
+        {
+        }
+
+        def Material "material_15" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_15>
+        )
+        {
+        }
+
+        def Material "material_16" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_16>
+        )
+        {
+        }
+
+        def Material "material_17" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_17>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "BASELINK"
+        {
+            over "baselink" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </tn__QD1_T1V2_dC/Materials/material_1>
+            }
+
+            over "FL_HIP_ROLL_Link"
+            {
+                over "FL_HIP_ROLL_Link" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </tn__QD1_T1V2_dC/Materials/material_2>
+                }
+
+                over "FL_HIP_PITCH_Link"
+                {
+                    over "FL_HIP_PITCH_Link" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </tn__QD1_T1V2_dC/Materials/material_3>
+                    }
+
+                    over "FL_KNEE_Link"
+                    {
+                        over "FL_KNEE_Link" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </tn__QD1_T1V2_dC/Materials/material_4>
+                        }
+
+                        over "FL_FOOT_Link"
+                        {
+                            over "FL_FOOT_Link" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </tn__QD1_T1V2_dC/Materials/material_5>
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "FR_HIP_ROLL_Link"
+            {
+                over "FR_HIP_ROLL_Link" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </tn__QD1_T1V2_dC/Materials/material_6>
+                }
+
+                over "FR_HIP_PITCH_Link"
+                {
+                    over "FR_HIP_PITCH_Link" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </tn__QD1_T1V2_dC/Materials/material_7>
+                    }
+
+                    over "FR_KNEE_Link"
+                    {
+                        over "FR_KNEE_Link" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </tn__QD1_T1V2_dC/Materials/material_8>
+                        }
+
+                        over "FR_FOOT_Link"
+                        {
+                            over "FR_FOOT_Link" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </tn__QD1_T1V2_dC/Materials/material_9>
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "RL_HIP_ROLL_Link"
+            {
+                over "RL_HIP_ROLL_Link" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </tn__QD1_T1V2_dC/Materials/material_10>
+                }
+
+                over "RL_HIP_PITCH_Link"
+                {
+                    over "RL_HIP_PITCH_Link" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </tn__QD1_T1V2_dC/Materials/material_11>
+                    }
+
+                    over "RL_KNEE_Link"
+                    {
+                        over "RL_KNEE_Link" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </tn__QD1_T1V2_dC/Materials/material_12>
+                        }
+
+                        over "RL_FOOT_Link"
+                        {
+                            over "RL_FOOT_Link" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </tn__QD1_T1V2_dC/Materials/material_13>
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "RR_HIP_ROLL_Link"
+            {
+                over "RR_HIP_ROLL_Link" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </tn__QD1_T1V2_dC/Materials/material_14>
+                }
+
+                over "RR_HIP_PITCH_Link"
+                {
+                    over "RR_HIP_PITCH_Link" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </tn__QD1_T1V2_dC/Materials/material_15>
+                    }
+
+                    over "RR_KNEE_Link"
+                    {
+                        over "RR_KNEE_Link" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </tn__QD1_T1V2_dC/Materials/material_16>
+                        }
+
+                        over "RR_FOOT_Link"
+                        {
+                            over "RR_FOOT_Link" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </tn__QD1_T1V2_dC/Materials/material_17>
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

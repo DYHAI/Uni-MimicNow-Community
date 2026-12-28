@@ -1,0 +1,236 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "robotis_op3"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "robotis_op3"
+{
+    def Scope "Materials"
+    {
+        def Material "black" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/black>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "body_link"
+        {
+            over "body" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </robotis_op3/Materials/black>
+            }
+
+            over "head_pan_link"
+            {
+                over "h1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </robotis_op3/Materials/black>
+                }
+
+                over "head_tilt_link"
+                {
+                    over "h2" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </robotis_op3/Materials/black>
+                    }
+                }
+            }
+
+            over "l_sho_pitch_link"
+            {
+                over "la1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </robotis_op3/Materials/black>
+                }
+
+                over "l_sho_roll_link"
+                {
+                    over "la2" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </robotis_op3/Materials/black>
+                    }
+
+                    over "l_el_link"
+                    {
+                        over "la3" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </robotis_op3/Materials/black>
+                        }
+                    }
+                }
+            }
+
+            over "r_sho_pitch_link"
+            {
+                over "ra1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </robotis_op3/Materials/black>
+                }
+
+                over "r_sho_roll_link"
+                {
+                    over "ra2" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </robotis_op3/Materials/black>
+                    }
+
+                    over "r_el_link"
+                    {
+                        over "ra3" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </robotis_op3/Materials/black>
+                        }
+                    }
+                }
+            }
+
+            over "l_hip_yaw_link"
+            {
+                over "ll1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </robotis_op3/Materials/black>
+                }
+
+                over "l_hip_roll_link"
+                {
+                    over "ll2" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </robotis_op3/Materials/black>
+                    }
+
+                    over "l_hip_pitch_link"
+                    {
+                        over "ll3" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </robotis_op3/Materials/black>
+                        }
+
+                        over "l_knee_link"
+                        {
+                            over "ll4" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </robotis_op3/Materials/black>
+                            }
+
+                            over "l_ank_pitch_link"
+                            {
+                                over "ll5" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </robotis_op3/Materials/black>
+                                }
+
+                                over "l_ank_roll_link"
+                                {
+                                    over "ll6" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </robotis_op3/Materials/black>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "r_hip_yaw_link"
+            {
+                over "rl1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </robotis_op3/Materials/black>
+                }
+
+                over "r_hip_roll_link"
+                {
+                    over "rl2" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </robotis_op3/Materials/black>
+                    }
+
+                    over "r_hip_pitch_link"
+                    {
+                        over "rl3" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </robotis_op3/Materials/black>
+                        }
+
+                        over "r_knee_link"
+                        {
+                            over "rl4" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </robotis_op3/Materials/black>
+                            }
+
+                            over "r_ank_pitch_link"
+                            {
+                                over "rl5" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </robotis_op3/Materials/black>
+                                }
+
+                                over "r_ank_roll_link"
+                                {
+                                    over "rl6" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </robotis_op3/Materials/black>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

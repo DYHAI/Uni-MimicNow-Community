@@ -7,8 +7,9 @@ Q1/T1 adaptations. Method and base training code are derived from MimicNow
 ## Humanoid models
 
 The model profiles in `data/profiles.json` were extracted from the model files
-listed below. Robot assets are not redistributed here; point
-`tools/build_robot_profiles.py` at checkouts of the source repositories.
+listed below. Converted USD copies for exact local evaluation are included
+under `assets/usd/`; the corresponding Menagerie license texts are copied to
+`assets/licenses/`.
 
 | Robot | Source | License |
 |---|---|---|
@@ -32,8 +33,10 @@ T1 Pro wheel-legged robot used below.
 The `qyro_q1` and `qyro_t1_pro` profiles use official assets from
 `QyroTech/qyro-rl-mjlab` / `qyro-t1-urdf` snapshots. No separate license file
 was present in the public snapshots used by the parent community repositories.
-Copyright and model rights remain with QyroTech; contact the rights holder
-before commercial redistribution.
+The converted floating-root USD files used by this repository's Newton
+environment are included under `assets/usd/qyro_q1/` and
+`assets/usd/qyro_t1_pro/`. Copyright and model rights remain with QyroTech;
+contact the rights holder before commercial redistribution.
 
 ## Motion data
 

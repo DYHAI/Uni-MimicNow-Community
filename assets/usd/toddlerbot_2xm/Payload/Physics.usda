@@ -1,0 +1,1733 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "toddlerbot_2xm"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "toddlerbot_2xm"
+{
+    def Scope "Physics"
+    {
+        def Material "PhysicsMaterial" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "NewtonMaterialAPI"]
+        )
+        {
+            float newton:contactDamping = 100
+            float newton:contactStiffness = 2500
+            float newton:rollingFriction = 0.0001
+            float newton:torsionalFriction = 0.005
+            float physics:dynamicFriction = 1
+            float physics:staticFriction = 1
+        }
+
+        def MjcTendon "waist_roll_coupling"
+        {
+            uniform token mjc:limited = "true"
+            prepend rel mjc:path = [
+                </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/waist_gear_drive/waist_act_1>,
+                </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/waist_gear_drive_2/waist_act_2>,
+                </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/waist_roll>,
+            ]
+            uniform double[] mjc:path:coef = [0.29166667, -0.29166667, 1]
+            uniform int[] mjc:path:indices = [0, 1, 2]
+            uniform double mjc:range:max = 0.03
+            uniform double mjc:range:min = -0.03
+            uniform token mjc:type = "fixed"
+        }
+
+        def MjcTendon "waist_yaw_coupling"
+        {
+            uniform token mjc:limited = "true"
+            prepend rel mjc:path = [
+                </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/waist_gear_drive/waist_act_1>,
+                </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/waist_gear_drive_2/waist_act_2>,
+                </toddlerbot_2xm/Geometry/torso/waist_gears/waist_yaw>,
+            ]
+            uniform double[] mjc:path:coef = [-0.20833333, -0.20833333, 1]
+            uniform int[] mjc:path:indices = [0, 1, 2]
+            uniform double mjc:range:max = 0.001
+            uniform double mjc:range:min = -0.001
+            uniform token mjc:type = "fixed"
+        }
+
+        def MjcActuator "neck_yaw_drive"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/neck_yaw_gear_drive/neck_yaw_drive>
+        }
+
+        def MjcActuator "neck_pitch_act"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head/neck_pitch_plate/neck_pitch_act>
+        }
+
+        def MjcActuator "waist_act_1"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/waist_gear_drive/waist_act_1>
+        }
+
+        def MjcActuator "waist_act_2"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/waist_gear_drive_2/waist_act_2>
+        }
+
+        def MjcActuator "left_hip_pitch"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_pitch>
+        }
+
+        def MjcActuator "left_hip_roll"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_roll>
+        }
+
+        def MjcActuator "left_hip_yaw_drive"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_hip_yaw_gear_drive/left_hip_yaw_drive>
+        }
+
+        def MjcActuator "left_knee"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link/left_knee>
+        }
+
+        def MjcActuator "left_ankle_roll"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link/left_ankle_pitch_link/left_ankle_roll_link/left_ankle_roll>
+        }
+
+        def MjcActuator "left_ankle_pitch"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link/left_ankle_pitch_link/left_ankle_pitch>
+        }
+
+        def MjcActuator "right_hip_pitch"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_pitch>
+        }
+
+        def MjcActuator "right_hip_roll"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_roll>
+        }
+
+        def MjcActuator "right_hip_yaw_drive"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_hip_yaw_gear_drive/right_hip_yaw_drive>
+        }
+
+        def MjcActuator "right_knee"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link/right_knee>
+        }
+
+        def MjcActuator "right_ankle_roll"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link/right_ankle_pitch_link/right_ankle_roll_link/right_ankle_roll>
+        }
+
+        def MjcActuator "right_ankle_pitch"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link/right_ankle_pitch_link/right_ankle_pitch>
+        }
+
+        def MjcActuator "left_shoulder_pitch"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_pitch>
+        }
+
+        def MjcActuator "left_shoulder_roll"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_roll>
+        }
+
+        def MjcActuator "left_shoulder_yaw_drive"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_gear_drive/left_shoulder_yaw_drive>
+        }
+
+        def MjcActuator "left_elbow_roll"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_roll>
+        }
+
+        def MjcActuator "left_elbow_yaw_drive"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_gear_drive/left_elbow_yaw_drive>
+        }
+
+        def MjcActuator "left_wrist_pitch_drive"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_yaw_link/left_wrist_pitch_link/left_wrist_gear_drive/left_wrist_pitch_drive>
+        }
+
+        def MjcActuator "left_wrist_roll"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_yaw_link/left_wrist_pitch_link/left_hand/left_wrist_roll>
+        }
+
+        def MjcActuator "right_shoulder_pitch"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_pitch>
+        }
+
+        def MjcActuator "right_shoulder_roll"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_roll>
+        }
+
+        def MjcActuator "right_shoulder_yaw_drive"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_gear_drive/right_shoulder_yaw_drive>
+        }
+
+        def MjcActuator "right_elbow_roll"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_roll>
+        }
+
+        def MjcActuator "right_elbow_yaw_drive"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_gear_drive/right_elbow_yaw_drive>
+        }
+
+        def MjcActuator "right_wrist_pitch_drive"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_yaw_link/right_wrist_pitch_link/right_wrist_gear_drive/right_wrist_pitch_drive>
+        }
+
+        def MjcActuator "right_wrist_roll"
+        {
+            rel mjc:target = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_yaw_link/right_wrist_pitch_link/right_hand/right_wrist_roll>
+        }
+
+        def PhysicsSphericalJoint "Equality" (
+            prepend apiSchemas = ["MjcEqualityConnectAPI"]
+        )
+        {
+            uniform double[] mjc:solimp = [0.9999, 0.9999, 0.001, 0.5, 2]
+            uniform double[] mjc:solref = [0.004, 1]
+            uniform token physics:axis = "X"
+            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head/neck_pitch_plate/neck_rod/closing_neck_pitch_front_1>
+            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/closing_neck_pitch_front_2>
+            uniform bool physics:excludeFromArticulation = 1
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsSphericalJoint "Equality_1" (
+            prepend apiSchemas = ["MjcEqualityConnectAPI"]
+            displayName = "Equality"
+        )
+        {
+            uniform double[] mjc:solimp = [0.9999, 0.9999, 0.001, 0.5, 2]
+            uniform double[] mjc:solref = [0.004, 1]
+            uniform token physics:axis = "X"
+            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head/neck_pitch_plate/neck_rod/closing_neck_pitch_front_1_z>
+            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/closing_neck_pitch_front_2_z>
+            uniform bool physics:excludeFromArticulation = 1
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsSphericalJoint "Equality_2" (
+            prepend apiSchemas = ["MjcEqualityConnectAPI"]
+            displayName = "Equality"
+        )
+        {
+            uniform double[] mjc:solimp = [0.9999, 0.9999, 0.001, 0.5, 2]
+            uniform double[] mjc:solref = [0.004, 1]
+            uniform token physics:axis = "X"
+            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head/neck_pitch_plate/neck_rod_2/closing_neck_pitch_back_1>
+            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/closing_neck_pitch_back_2>
+            uniform bool physics:excludeFromArticulation = 1
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def PhysicsSphericalJoint "Equality_3" (
+            prepend apiSchemas = ["MjcEqualityConnectAPI"]
+            displayName = "Equality"
+        )
+        {
+            uniform double[] mjc:solimp = [0.9999, 0.9999, 0.001, 0.5, 2]
+            uniform double[] mjc:solref = [0.004, 1]
+            uniform token physics:axis = "X"
+            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head/neck_pitch_plate/neck_rod_2/closing_neck_pitch_back_1_z>
+            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/closing_neck_pitch_back_2_z>
+            uniform bool physics:excludeFromArticulation = 1
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+
+    def "Geometry"
+    {
+        def "torso" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI"]
+        )
+        {
+            double[] newton:inertia = [0.0034006, 0.00270795, 0.00268422, 0.0000784415, -0.0000449428, -0.0000569122]
+            uniform bool newton:jointsAddMobility = 1
+            point3f physics:centerOfMass = (-0.0194013, -0.00385148, 0.0614411)
+            float3 physics:diagonalInertia = (0.0034129582, 0.00274217, 0.0026376417)
+            float physics:mass = 1.27503
+            quatf physics:principalAxes = (0.93718106, -0.34217215, 0.013105364, 0.06661961)
+
+            def "neck_yaw_gear_drive" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [8.71388e-8, 8.71388e-8, 1.55295e-7, -1.01369e-37, 6.75285e-37, 1.49136e-36]
+                point3f physics:centerOfMass = (0, 0, 0.0033841)
+                float3 physics:diagonalInertia = (1.55295e-7, 8.71388e-8, 8.71388e-8)
+                float physics:mass = 0.003
+                quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+
+                def PhysicsRevoluteJoint "neck_yaw_drive" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:damping = 0.001
+                    float newton:armature = 0.0048
+                    float newton:damping = 0.000017453292
+                    float newton:friction = 0.006
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso>
+                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/neck_yaw_gear_drive>
+                    point3f physics:localPos0 = (-0.0215079, 0, 0.119)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0, -1, 0, 0)
+                    quatf physics:localRot1 = (0, -1, 0, 0)
+                    float physics:lowerLimit = -165
+                    float physics:upperLimit = 165
+                }
+            }
+
+            def "neck_yaw_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [4.77698e-7, 6.2064e-7, 3.29073e-7, -3.8855e-15, 2.24356e-9, -2.43334e-14]
+                point3f physics:centerOfMass = (-0.00000341, 0, 0.00821562)
+                float3 physics:diagonalInertia = (6.2064e-7, 4.777319e-7, 3.2903915e-7)
+                float physics:mass = 0.006
+                quatf physics:principalAxes = (0.7070866, -0.0053354027, -0.0053353435, 0.7070867)
+
+                over "closing_neck_pitch_front_2" (
+                    prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                )
+                {
+                    uniform int mjc:group = 3
+                }
+
+                over "closing_neck_pitch_front_2_z" (
+                    prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                )
+                {
+                    uniform int mjc:group = 3
+                }
+
+                over "closing_neck_pitch_back_2" (
+                    prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                )
+                {
+                    uniform int mjc:group = 3
+                }
+
+                over "closing_neck_pitch_back_2_z" (
+                    prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                )
+                {
+                    uniform int mjc:group = 3
+                }
+
+                def PhysicsRevoluteJoint "neck_yaw_driven" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
+                )
+                {
+                    uniform double mjc:damping = 0.01
+                    float newton:damping = 0.00017453292
+                    float newton:friction = 0.01
+                    float newton:mimicCoef1 = -0.90909094
+                    rel newton:mimicJoint = </toddlerbot_2xm/Geometry/torso/neck_yaw_gear_drive/neck_yaw_drive>
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso>
+                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link>
+                    point3f physics:localPos0 = (-0.00050787, 0, 0.124)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (1, 0, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -150
+                    float physics:upperLimit = 150
+                }
+
+                def "head" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.000108706, 0.00012191, 0.0000964039, 9.11996e-7, 0.0000106384, -0.00000164047]
+                    point3f physics:centerOfMass = (-0.0104852, 0.00111009, 0.0447856)
+                    float3 physics:diagonalInertia = (0.00012202104, 0.00011484348, 0.00009015539)
+                    float physics:mass = 0.143321
+                    quatf physics:principalAxes = (0.6867425, -0.20329507, -0.1622221, 0.6787782)
+
+                    def PhysicsRevoluteJoint "neck_pitch" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:damping = 0.01
+                        float newton:damping = 0.00017453292
+                        float newton:friction = 0.01
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link>
+                        rel physics:body1 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head>
+                        point3f physics:localPos0 = (0, 0.004, 0.015)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -35
+                        float physics:upperLimit = 80
+                    }
+
+                    def "neck_pitch_plate" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [6.09113e-8, 5.6539e-8, 1.08464e-7, 1.28339e-9, 2.49514e-36, -6.82337e-36]
+                        point3f physics:centerOfMass = (0, -0.00282818, 0)
+                        float3 physics:diagonalInertia = (1.08464e-7, 6.1260174e-8, 5.6190128e-8)
+                        float physics:mass = 0.002
+                        quatf physics:principalAxes = (0.42944214, 0.5617646, -0.42944214, 0.5617646)
+
+                        def PhysicsRevoluteJoint "neck_pitch_act" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 0.001
+                            float newton:armature = 0.0048
+                            float newton:damping = 0.000017453292
+                            float newton:friction = 0.006
+                            uniform token physics:axis = "Y"
+                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head>
+                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head/neck_pitch_plate>
+                            point3f physics:localPos0 = (-0.027, -0.0025, 0.0326157)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (0, -1, 0, 0)
+                            quatf physics:localRot1 = (0, -1, 0, 0)
+                            float physics:lowerLimit = -35
+                            float physics:upperLimit = 80
+                        }
+
+                        def "neck_rod" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [9.56038e-7, 1.72714e-8, 9.68778e-7, 4.62807e-10, -8.9204e-13, 9.9499e-13]
+                            point3f physics:centerOfMass = (0.01348121, -0.00159086, -0.01631763)
+                            float3 physics:diagonalInertia = (9.68778e-7, 9.560382e-7, 1.7271171e-8)
+                            float physics:mass = 0.00297389
+                            quatf physics:principalAxes = (0.4998595, 0.5001055, -0.49989396, 0.50014096)
+
+                            over "closing_neck_pitch_front_1" (
+                                prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                            )
+                            {
+                                uniform int mjc:group = 3
+                            }
+
+                            over "closing_neck_pitch_front_1_z" (
+                                prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                            )
+                            {
+                                uniform int mjc:group = 3
+                            }
+
+                            def PhysicsRevoluteJoint "neck_pitch_front" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:damping = 0.01
+                                float newton:damping = 0.00017453292
+                                float newton:friction = 0.01
+                                uniform token physics:axis = "Y"
+                                rel physics:body0 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head/neck_pitch_plate>
+                                rel physics:body1 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head/neck_pitch_plate/neck_rod>
+                                point3f physics:localPos0 = (0.00723736, -0.0055, 0.0019674)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (0, -1, 0, 0)
+                                quatf physics:localRot1 = (0, -1, 0, 0)
+                                float physics:lowerLimit = -1059.335
+                                float physics:upperLimit = 380.66498
+                            }
+                        }
+
+                        def "neck_rod_2" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [9.55017e-7, 1.72711e-8, 9.67757e-7, 3.79503e-10, 7.32906e-13, -1.0247e-14]
+                            point3f physics:centerOfMass = (0.01348682, -0.00159086, -0.01630248)
+                            float3 physics:diagonalInertia = (9.67757e-7, 9.550172e-7, 1.7270946e-8)
+                            float physics:mass = 0.00297389
+                            quatf physics:principalAxes = (0.4999132, 0.5001156, -0.49988443, 0.5000868)
+
+                            over "closing_neck_pitch_back_1" (
+                                prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                            )
+                            {
+                                uniform int mjc:group = 3
+                            }
+
+                            over "closing_neck_pitch_back_1_z" (
+                                prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                            )
+                            {
+                                uniform int mjc:group = 3
+                            }
+
+                            def PhysicsRevoluteJoint "neck_pitch_back" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:damping = 0.01
+                                float newton:damping = 0.00017453292
+                                float newton:friction = 0.01
+                                uniform token physics:axis = "Y"
+                                rel physics:body0 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head/neck_pitch_plate>
+                                rel physics:body1 = </toddlerbot_2xm/Geometry/torso/neck_yaw_link/head/neck_pitch_plate/neck_rod_2>
+                                point3f physics:localPos0 = (-0.00723736, -0.0055, -0.0019674)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (0, -1, 0, 0)
+                                quatf physics:localRot1 = (0, -1, 0, 0)
+                                float physics:lowerLimit = -699.37634
+                                float physics:upperLimit = 740.62366
+                            }
+                        }
+                    }
+                }
+            }
+
+            def "waist_gears" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.0000026567, 0.0000119063, 0.0000115726, 4.54262e-13, -9.23141e-13, -1.27177e-12]
+                point3f physics:centerOfMass = (0, 0, -0.0129916)
+                float3 physics:diagonalInertia = (0.0000119063, 0.0000115726, 0.0000026567)
+                float physics:mass = 0.0371617
+                quatf physics:principalAxes = (0.500001, 0.49999905, 0.5000009, 0.49999905)
+
+                def PhysicsRevoluteJoint "waist_yaw" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:damping = 0.01
+                    float newton:damping = 0.00017453292
+                    float newton:friction = 0.01
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso>
+                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears>
+                    point3f physics:localPos0 = (-0.0165079, 0, -0.00248651)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (1, 0, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -90
+                    float physics:upperLimit = 90
+                }
+
+                def "pelvis_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0000457052, 0.0000914349, 0.0000674285, 1.2688e-18, -5.62512e-9, 4.46433e-7]
+                    point3f physics:centerOfMass = (-0.0231545, 0, -0.0260806)
+                    float3 physics:diagonalInertia = (0.0000914432, 0.0000674202, 0.000045705197)
+                    float physics:mass = 0.1052
+                    quatf physics:principalAxes = (0.4953963, 0.5045606, 0.49526674, 0.50469)
+
+                    def PhysicsRevoluteJoint "waist_roll" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:damping = 0.5
+                        float newton:armature = 0.002
+                        float newton:damping = 0.008726646
+                        float newton:friction = 0.03
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears>
+                        rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link>
+                        point3f physics:localPos0 = (0.0230079, 0, -0.014)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -30
+                        float physics:upperLimit = 30
+                    }
+
+                    def "waist_gear_drive" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [3.70258e-8, 3.70258e-8, 3.95436e-8, -1.39638e-16, 2.14499e-15, -3.4519e-16]
+                        point3f physics:centerOfMass = (0, 0, 0.00671824)
+                        float3 physics:diagonalInertia = (3.95436e-8, 3.70258e-8, 3.70258e-8)
+                        float physics:mass = 0.002
+                        quatf physics:principalAxes = (-0.27059716, 0.65328217, 0.27059686, 0.6532816)
+
+                        def PhysicsRevoluteJoint "waist_act_1" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 0.001
+                            float newton:armature = 0.0048
+                            float newton:damping = 0.000017453292
+                            float newton:friction = 0.006
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link>
+                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/waist_gear_drive>
+                            point3f physics:localPos0 = (-0.01275, 0, -0.0196)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -268
+                            float physics:upperLimit = 268
+                        }
+                    }
+
+                    def "waist_gear_drive_2" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [3.70258e-8, 3.70258e-8, 3.95436e-8, -1.39638e-16, 2.14499e-15, -3.4519e-16]
+                        point3f physics:centerOfMass = (0, 0, 0.00671824)
+                        float3 physics:diagonalInertia = (3.95436e-8, 3.70258e-8, 3.70258e-8)
+                        float physics:mass = 0.002
+                        quatf physics:principalAxes = (-0.27059716, 0.65328217, 0.27059686, 0.6532816)
+
+                        def PhysicsRevoluteJoint "waist_act_2" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 0.001
+                            float newton:armature = 0.0048
+                            float newton:damping = 0.000017453292
+                            float newton:friction = 0.006
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link>
+                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/waist_gear_drive_2>
+                            point3f physics:localPos0 = (-0.03275, 0, -0.0196)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -269.22363
+                            float physics:upperLimit = 266.77637
+                        }
+                    }
+
+                    def "left_hip_pitch_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.0000502407, 0.000131412, 0.000114387, 6.67628e-7, 3.4007e-7, 3.52173e-8]
+                        point3f physics:centerOfMass = (-0.0203085, 0.0188253, -0.0117862)
+                        float3 physics:diagonalInertia = (0.00013141758, 0.00011438871, 0.00005023341)
+                        float physics:mass = 0.188221
+                        quatf physics:principalAxes = (0.50016534, 0.5039358, 0.49869505, 0.49717858)
+
+                        def PhysicsRevoluteJoint "left_hip_pitch" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 0.0133
+                            float newton:armature = 0.0025
+                            float newton:damping = 0.00023212879
+                            float newton:friction = 0.105
+                            uniform token physics:axis = "Y"
+                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link>
+                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link>
+                            point3f physics:localPos0 = (-0.02275, 0.018, -0.0481)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -135
+                            float physics:upperLimit = 45
+                        }
+
+                        def "left_hip_roll_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.00000995174, 0.00000877725, 0.00000431095, 4.28756e-10, 1.73581e-9, 8.52448e-8]
+                            point3f physics:centerOfMass = (0.0246449, -0.00000322, -0.0172318)
+                            float3 physics:diagonalInertia = (0.000009951741, 0.000008778876, 0.0000043093232)
+                            float physics:mass = 0.022
+                            quatf physics:principalAxes = (0.99995446, 0.00953829, -0.00015493597, 0.00019539522)
+
+                            def PhysicsRevoluteJoint "left_hip_roll" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:damping = 0.0133
+                                float newton:armature = 0.0025
+                                float newton:damping = 0.00023212879
+                                float newton:friction = 0.105
+                                uniform token physics:axis = "X"
+                                rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link>
+                                rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link>
+                                point3f physics:localPos0 = (-0.023, 0.019, -0.024)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = -45
+                                float physics:upperLimit = 90
+                            }
+
+                            def "left_hip_yaw_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.0000787703, 0.0000610529, 0.0000528311, 0.00000139999, 0.00000442417, -0.00000414409]
+                                point3f physics:centerOfMass = (-0.00967359, 0.00117184, -0.0353305)
+                                float3 physics:diagonalInertia = (0.00007953189, 0.00006276983, 0.00005035258)
+                                float physics:mass = 0.159688
+                                quatf physics:principalAxes = (0.9780355, -0.19188975, -0.081283525, 0.0042277738)
+
+                                def PhysicsRevoluteJoint "left_hip_yaw_driven" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:damping = 0.01
+                                    float newton:damping = 0.00017453292
+                                    float newton:friction = 0.01
+                                    float newton:mimicCoef1 = -0.85714287
+                                    rel newton:mimicJoint = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_hip_yaw_gear_drive/left_hip_yaw_drive>
+                                    uniform token physics:axis = "Z"
+                                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link>
+                                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link>
+                                    point3f physics:localPos0 = (0.023, 0, -0.033)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (0, -1, 0, 0)
+                                    quatf physics:localRot1 = (0, -1, 0, 0)
+                                    float physics:lowerLimit = -90
+                                    float physics:upperLimit = 90
+                                }
+
+                                def "left_hip_yaw_gear_drive" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [2.46213e-8, 2.46213e-8, 4.7219e-8, -2.00946e-37, -7.65096e-37, 1.36016e-36]
+                                    point3f physics:centerOfMass = (0, 0, 0.00175)
+                                    float3 physics:diagonalInertia = (4.7219e-8, 2.46213e-8, 2.46213e-8)
+                                    float physics:mass = 0.001
+                                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+
+                                    def PhysicsRevoluteJoint "left_hip_yaw_drive" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:damping = 0.001
+                                        float newton:armature = 0.0048
+                                        float newton:damping = 0.000017453292
+                                        float newton:friction = 0.006
+                                        uniform token physics:axis = "Z"
+                                        rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link>
+                                        rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_hip_yaw_gear_drive>
+                                        point3f physics:localPos0 = (-0.0192, -0.0002, 0)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -105
+                                        float physics:upperLimit = 105
+                                    }
+                                }
+
+                                def "left_knee_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.0000521355, 0.0000129755, 0.0000423701, -6.33017e-8, -2.20854e-34, -1.10716e-34]
+                                    point3f physics:centerOfMass = (0.00452332, 0.019, -0.0505695)
+                                    float3 physics:diagonalInertia = (0.0000521356, 0.0000423701, 0.000012975398)
+                                    float physics:mass = 0.029
+                                    quatf physics:principalAxes = (0.70710653, 0.70710653, -0.000571513, -0.000571513)
+
+                                    def PhysicsRevoluteJoint "left_knee" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:damping = 0.0064
+                                        float newton:armature = 0.0022
+                                        float newton:damping = 0.00011170107
+                                        float newton:friction = 0.038
+                                        uniform token physics:axis = "Y"
+                                        rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link>
+                                        rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link>
+                                        point3f physics:localPos0 = (0, -0.019, -0.0445)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (0, -1, 0, 0)
+                                        quatf physics:localRot1 = (0, -1, 0, 0)
+                                        float physics:lowerLimit = -120
+                                        float physics:upperLimit = 0
+                                    }
+
+                                    def "left_ankle_pitch_link" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                    )
+                                    {
+                                        double[] newton:inertia = [0.0000463892, 0.000105456, 0.000120422, -0.00000134515, -5.71207e-7, -4.99723e-8]
+                                        point3f physics:centerOfMass = (-0.0179692, 0.0188074, 0.0120892)
+                                        float3 physics:diagonalInertia = (0.00012042651, 0.00010548653, 0.000046354162)
+                                        float physics:mass = 0.172721
+                                        quatf physics:principalAxes = (-0.008956554, 0.704334, 0.0071452186, 0.7097762)
+
+                                        def PhysicsRevoluteJoint "left_ankle_pitch" (
+                                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:damping = 0.0064
+                                            float newton:armature = 0.0022
+                                            float newton:damping = 0.00011170107
+                                            float newton:friction = 0.038
+                                            uniform token physics:axis = "Y"
+                                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link>
+                                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link/left_ankle_pitch_link>
+                                            point3f physics:localPos0 = (0, 0, -0.11)
+                                            point3f physics:localPos1 = (0, 0, 0)
+                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                            float physics:lowerLimit = -105
+                                            float physics:upperLimit = 55
+                                        }
+
+                                        def "left_ankle_roll_link" (
+                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                        )
+                                        {
+                                            double[] newton:inertia = [0.0000288034, 0.0000304307, 0.00000887438, 6.52846e-11, 0.00000212102, 2.65224e-10]
+                                            point3f physics:centerOfMass = (0.0358432, -7e-8, -0.0267229)
+                                            float3 physics:diagonalInertia = (0.0000304307, 0.000029026636, 0.000008651144)
+                                            float physics:mass = 0.039
+                                            quatf physics:principalAxes = (0.70615816, -0.037052535, -0.03706331, 0.70611197)
+
+                                            over "left_ankle_roll_link_collision" (
+                                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding:physics = </toddlerbot_2xm/Physics/PhysicsMaterial>
+                                                uniform int mjc:condim = 1
+                                                uniform int mjc:group = 3
+                                                uniform double[] mjc:solref = [0.02, 1]
+                                                float newton:contactGap = 0
+                                                uniform token physics:approximation = "convexHull"
+                                                float physics:density = 1000
+                                            }
+
+                                            over "left_foot_center" (
+                                                prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                                            )
+                                            {
+                                            }
+
+                                            def PhysicsRevoluteJoint "left_ankle_roll" (
+                                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                            )
+                                            {
+                                                uniform double mjc:damping = 0.0072
+                                                float newton:armature = 0.0044
+                                                float newton:damping = 0.0001256637
+                                                float newton:friction = 0.014
+                                                uniform token physics:axis = "X"
+                                                rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link/left_ankle_pitch_link>
+                                                rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/left_hip_pitch_link/left_hip_roll_link/left_hip_yaw_link/left_knee_link/left_ankle_pitch_link/left_ankle_roll_link>
+                                                point3f physics:localPos0 = (-0.023, 0.019, 0)
+                                                point3f physics:localPos1 = (0, 0, 0)
+                                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                                float physics:lowerLimit = -70
+                                                float physics:upperLimit = 70
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    def "right_hip_pitch_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.0000502407, 0.000130791, 0.000113766, -6.64843e-7, 3.37867e-7, -3.52173e-8]
+                        point3f physics:centerOfMass = (-0.0202238, -0.0188253, -0.0117862)
+                        float3 physics:diagonalInertia = (0.00013079657, 0.00011376771, 0.00005023342)
+                        float physics:mass = 0.188221
+                        quatf physics:principalAxes = (0.497167, 0.49869215, 0.50394714, 0.5001684)
+
+                        def PhysicsRevoluteJoint "right_hip_pitch" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 0.0133
+                            float newton:armature = 0.0025
+                            float newton:damping = 0.00023212879
+                            float newton:friction = 0.105
+                            uniform token physics:axis = "Y"
+                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link>
+                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link>
+                            point3f physics:localPos0 = (-0.02275, -0.018, -0.0481)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (0, -1, 0, 0)
+                            quatf physics:localRot1 = (0, -1, 0, 0)
+                            float physics:lowerLimit = -45
+                            float physics:upperLimit = 135
+                        }
+
+                        def "right_hip_roll_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.00000995174, 0.00000877725, 0.00000431095, 4.28756e-10, 1.73581e-9, 8.52448e-8]
+                            point3f physics:centerOfMass = (0.0246449, -0.00000322, -0.0172318)
+                            float3 physics:diagonalInertia = (0.000009951741, 0.000008778876, 0.0000043093232)
+                            float physics:mass = 0.022
+                            quatf physics:principalAxes = (0.99995446, 0.00953829, -0.00015493597, 0.00019539522)
+
+                            def PhysicsRevoluteJoint "right_hip_roll" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:damping = 0.0133
+                                float newton:armature = 0.0025
+                                float newton:damping = 0.00023212879
+                                float newton:friction = 0.105
+                                uniform token physics:axis = "X"
+                                rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link>
+                                rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link>
+                                point3f physics:localPos0 = (-0.0228375, -0.019, -0.024)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = -90
+                                float physics:upperLimit = 45
+                            }
+
+                            def "right_hip_yaw_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.0000787648, 0.0000610535, 0.0000528244, -0.00000139863, -0.00000442456, -0.00000413719]
+                                point3f physics:centerOfMass = (-0.00967257, -0.00117152, -0.0353303)
+                                float3 physics:diagonalInertia = (0.00007952647, 0.00006276453, 0.000050351704)
+                                float physics:mass = 0.159688
+                                quatf physics:principalAxes = (0.97809374, -0.19158922, 0.081290364, -0.00424855)
+
+                                def PhysicsRevoluteJoint "right_hip_yaw_driven" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:damping = 0.01
+                                    float newton:damping = 0.00017453292
+                                    float newton:friction = 0.01
+                                    float newton:mimicCoef1 = -0.85714287
+                                    rel newton:mimicJoint = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_hip_yaw_gear_drive/right_hip_yaw_drive>
+                                    uniform token physics:axis = "Z"
+                                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link>
+                                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link>
+                                    point3f physics:localPos0 = (0.023, 0, -0.033)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (0, -1, 0, 0)
+                                    quatf physics:localRot1 = (0, -1, 0, 0)
+                                    float physics:lowerLimit = -90
+                                    float physics:upperLimit = 90
+                                }
+
+                                def "right_hip_yaw_gear_drive" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [2.46213e-8, 2.46213e-8, 4.7219e-8, 6.81072e-37, 5.28571e-37, -3.38851e-37]
+                                    point3f physics:centerOfMass = (0, 0, 0.00175)
+                                    float3 physics:diagonalInertia = (4.7219e-8, 2.46213e-8, 2.46213e-8)
+                                    float physics:mass = 0.001
+                                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+
+                                    def PhysicsRevoluteJoint "right_hip_yaw_drive" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:damping = 0.001
+                                        float newton:armature = 0.0048
+                                        float newton:damping = 0.000017453292
+                                        float newton:friction = 0.006
+                                        uniform token physics:axis = "Z"
+                                        rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link>
+                                        rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_hip_yaw_gear_drive>
+                                        point3f physics:localPos0 = (-0.0192, 0.0002, 0)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -105
+                                        float physics:upperLimit = 105
+                                    }
+                                }
+
+                                def "right_knee_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.0000521355, 0.0000129755, 0.0000423701, 6.33017e-8, -8.41297e-36, 1.78994e-34]
+                                    point3f physics:centerOfMass = (0.00452332, -0.019, -0.0505695)
+                                    float3 physics:diagonalInertia = (0.0000521356, 0.0000423701, 0.000012975398)
+                                    float physics:mass = 0.029
+                                    quatf physics:principalAxes = (0.70710653, 0.70710653, 0.000571513, 0.000571513)
+
+                                    def PhysicsRevoluteJoint "right_knee" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:damping = 0.0064
+                                        float newton:armature = 0.0022
+                                        float newton:damping = 0.00011170107
+                                        float newton:friction = 0.038
+                                        uniform token physics:axis = "Y"
+                                        rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link>
+                                        rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link>
+                                        point3f physics:localPos0 = (0, 0.019, -0.0445)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = 0
+                                        float physics:upperLimit = 120
+                                    }
+
+                                    def "right_ankle_pitch_link" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                    )
+                                    {
+                                        double[] newton:inertia = [0.0000463895, 0.000105456, 0.000120422, 0.00000134515, 6.10239e-7, -4.03833e-8]
+                                        point3f physics:centerOfMass = (-0.0179692, -0.018812, 0.0120892)
+                                        float3 physics:diagonalInertia = (0.00012042709, 0.00010548657, 0.00004635384)
+                                        float physics:mass = 0.172721
+                                        quatf physics:principalAxes = (0.0073898383, 0.7099638, -0.008709617, 0.70414555)
+
+                                        def PhysicsRevoluteJoint "right_ankle_pitch" (
+                                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:damping = 0.0064
+                                            float newton:armature = 0.0022
+                                            float newton:damping = 0.00011170107
+                                            float newton:friction = 0.038
+                                            uniform token physics:axis = "Y"
+                                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link>
+                                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link/right_ankle_pitch_link>
+                                            point3f physics:localPos0 = (0, 0, -0.11)
+                                            point3f physics:localPos1 = (0, 0, 0)
+                                            quatf physics:localRot0 = (0, -1, 0, 0)
+                                            quatf physics:localRot1 = (0, -1, 0, 0)
+                                            float physics:lowerLimit = -55
+                                            float physics:upperLimit = 105
+                                        }
+
+                                        def "right_ankle_roll_link" (
+                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                        )
+                                        {
+                                            double[] newton:inertia = [0.0000288034, 0.0000304307, 0.00000887438, 6.52846e-11, 0.00000212102, 2.65224e-10]
+                                            point3f physics:centerOfMass = (0.0358432, -7e-8, -0.0267229)
+                                            float3 physics:diagonalInertia = (0.0000304307, 0.000029026636, 0.000008651144)
+                                            float physics:mass = 0.039
+                                            quatf physics:principalAxes = (0.70615816, -0.037052535, -0.03706331, 0.70611197)
+
+                                            over "right_ankle_roll_link_collision" (
+                                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding:physics = </toddlerbot_2xm/Physics/PhysicsMaterial>
+                                                uniform int mjc:condim = 1
+                                                uniform int mjc:group = 3
+                                                uniform double[] mjc:solref = [0.02, 1]
+                                                float newton:contactGap = 0
+                                                uniform token physics:approximation = "convexHull"
+                                                float physics:density = 1000
+                                            }
+
+                                            over "right_foot_center" (
+                                                prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                                            )
+                                            {
+                                            }
+
+                                            def PhysicsRevoluteJoint "right_ankle_roll" (
+                                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                            )
+                                            {
+                                                uniform double mjc:damping = 0.0072
+                                                float newton:armature = 0.0044
+                                                float newton:damping = 0.0001256637
+                                                float newton:friction = 0.014
+                                                uniform token physics:axis = "X"
+                                                rel physics:body0 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link/right_ankle_pitch_link>
+                                                rel physics:body1 = </toddlerbot_2xm/Geometry/torso/waist_gears/pelvis_link/right_hip_pitch_link/right_hip_roll_link/right_hip_yaw_link/right_knee_link/right_ankle_pitch_link/right_ankle_roll_link>
+                                                point3f physics:localPos0 = (-0.023, -0.019, 0)
+                                                point3f physics:localPos1 = (0, 0, 0)
+                                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                                float physics:lowerLimit = -70
+                                                float physics:upperLimit = 70
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            def "left_shoulder_pitch_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.00000320331, 0.00000613264, 0.00000699606, -3.67555e-35, -9.42042e-35, -1.36172e-21]
+                point3f physics:centerOfMass = (0, 0.0129132, 0)
+                float3 physics:diagonalInertia = (0.00000699606, 0.00000613264, 0.00000320331)
+                float physics:mass = 0.015
+                quatf physics:principalAxes = (0, 0.70710677, 0, 0.70710677)
+
+                def PhysicsRevoluteJoint "left_shoulder_pitch" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:damping = 0.0072
+                    float newton:armature = 0.0044
+                    float newton:damping = 0.0001256637
+                    float newton:friction = 0.014
+                    uniform token physics:axis = "Y"
+                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso>
+                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link>
+                    point3f physics:localPos0 = (-0.0200079, 0.067, 0.10175)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (1, 0, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -270
+                    float physics:upperLimit = 270
+                }
+
+                def "left_shoulder_roll_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0000266052, 0.0000322099, 0.0000347029, -5.25219e-7, 3.29206e-8, -6.36632e-7]
+                    point3f physics:centerOfMass = (0.0185402, 0.0117736, -0.00203648)
+                    float3 physics:diagonalInertia = (0.000034859004, 0.000032102675, 0.000026556321)
+                    float physics:mass = 0.1152
+                    quatf physics:principalAxes = (-0.1174546, 0.7040509, -0.051919542, 0.6984419)
+
+                    def PhysicsRevoluteJoint "left_shoulder_roll" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:damping = 0.0028
+                        float newton:armature = 0.0044
+                        float newton:damping = 0.00004886922
+                        float newton:friction = 0.06
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link>
+                        rel physics:body1 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link>
+                        point3f physics:localPos0 = (-0.019, 0.027, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -25
+                        float physics:upperLimit = 90
+                    }
+
+                    def "left_shoulder_gear_drive" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [1.9527e-7, 1.9527e-7, 2.87762e-7, -2.80555e-15, 2.40741e-35, 4.81482e-35]
+                        point3f physics:centerOfMass = (0, 0, -0.00662386)
+                        float3 physics:diagonalInertia = (2.87762e-7, 1.9527e-7, 1.9526999e-7)
+                        float physics:mass = 0.004
+                        quatf physics:principalAxes = (0.6532815, 0.27059805, -0.6532815, 0.27059805)
+
+                        def PhysicsRevoluteJoint "left_shoulder_yaw_drive" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 0.0028
+                            float newton:armature = 0.0044
+                            float newton:damping = 0.00004886922
+                            float newton:friction = 0.06
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link>
+                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_gear_drive>
+                            point3f physics:localPos0 = (0.019, 0.024, -0.019)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -180
+                            float physics:upperLimit = 180
+                        }
+                    }
+
+                    def "left_shoulder_yaw_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.0000101509, 0.0000154063, 0.00000698608, 1.95305e-11, -9.97e-11, -1.11724e-10]
+                        point3f physics:centerOfMass = (-2.1e-7, 2.4e-7, -0.0257842)
+                        float3 physics:diagonalInertia = (0.0000154063, 0.0000101509, 0.00000698608)
+                        float physics:mass = 0.0247439
+                        quatf physics:principalAxes = (0.7071081, 0.000006446676, 0.000015828939, 0.70710546)
+
+                        def PhysicsRevoluteJoint "left_shoulder_yaw_driven" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 0.01
+                            float newton:damping = 0.00017453292
+                            float newton:friction = 0.01
+                            float newton:mimicCoef1 = -1
+                            rel newton:mimicJoint = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_gear_drive/left_shoulder_yaw_drive>
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link>
+                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link>
+                            point3f physics:localPos0 = (0.019, 0, -0.025)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (0, -1, 0, 0)
+                            quatf physics:localRot1 = (0, -1, 0, 0)
+                            float physics:lowerLimit = -180
+                            float physics:upperLimit = 180
+                        }
+
+                        def "left_elbow_roll_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.0000266052, 0.0000322099, 0.0000347029, -5.25219e-7, -3.29206e-8, 6.36632e-7]
+                            point3f physics:centerOfMass = (0.0185402, 0.0117736, -0.00203648)
+                            float3 physics:diagonalInertia = (0.000034859004, 0.000032102675, 0.000026556321)
+                            float physics:mass = 0.1152
+                            quatf physics:principalAxes = (0.051919542, 0.6984419, 0.1174546, 0.7040509)
+
+                            def PhysicsRevoluteJoint "left_elbow_roll" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:damping = 0.0028
+                                float newton:armature = 0.0044
+                                float newton:damping = 0.00004886922
+                                float newton:friction = 0.06
+                                uniform token physics:axis = "X"
+                                rel physics:body0 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link>
+                                rel physics:body1 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link>
+                                point3f physics:localPos0 = (-0.019, 0, -0.061)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = -130
+                                float physics:upperLimit = 110
+                            }
+
+                            def "left_elbow_gear_drive" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [1.9527e-7, 1.9527e-7, 2.87762e-7, -2.80555e-15, 1.30528e-35, -1.6104e-35]
+                                point3f physics:centerOfMass = (0, 0, -0.00662386)
+                                float3 physics:diagonalInertia = (2.87762e-7, 1.9527e-7, 1.9526999e-7)
+                                float physics:mass = 0.004
+                                quatf physics:principalAxes = (0.6532815, 0.27059805, -0.6532815, 0.27059805)
+
+                                def PhysicsRevoluteJoint "left_elbow_yaw_drive" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:damping = 0.0028
+                                    float newton:armature = 0.0044
+                                    float newton:damping = 0.00004886922
+                                    float newton:friction = 0.06
+                                    uniform token physics:axis = "Z"
+                                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link>
+                                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_gear_drive>
+                                    point3f physics:localPos0 = (0.019, 0.024, -0.019)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -180
+                                    float physics:upperLimit = 180
+                                }
+                            }
+
+                            def "left_elbow_yaw_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.0000289867, 0.0000172946, 0.0000138169, 3.5729e-10, -4.3313e-10, 7.28887e-7]
+                                point3f physics:centerOfMass = (2.3e-7, 0.00269789, -0.0333792)
+                                float3 physics:diagonalInertia = (0.0000289867, 0.000017441187, 0.000013670312)
+                                float physics:mass = 0.0302318
+                                quatf physics:principalAxes = (0.99508053, 0.0990694, 0.000014945595, 0.000013015758)
+
+                                def PhysicsRevoluteJoint "left_elbow_yaw_driven" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:damping = 0.01
+                                    float newton:damping = 0.00017453292
+                                    float newton:friction = 0.01
+                                    float newton:mimicCoef1 = -1
+                                    rel newton:mimicJoint = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_gear_drive/left_elbow_yaw_drive>
+                                    uniform token physics:axis = "Z"
+                                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link>
+                                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_yaw_link>
+                                    point3f physics:localPos0 = (0.019, 0, -0.025)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (0, -1, 0, 0)
+                                    quatf physics:localRot1 = (0, -1, 0, 0)
+                                    float physics:lowerLimit = -180
+                                    float physics:upperLimit = 180
+                                }
+
+                                def "left_wrist_pitch_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.0000329849, 0.0000415889, 0.0000357355, 1.85949e-8, -2.0082e-7, 5.35797e-7]
+                                    point3f physics:centerOfMass = (-0.00041505, -0.0218671, 0.011496)
+                                    float3 physics:diagonalInertia = (0.00004163754, 0.00003570183, 0.00003296993)
+                                    float physics:mass = 0.1276
+                                    quatf physics:principalAxes = (0.49588415, 0.50410306, 0.45718732, 0.53940594)
+
+                                    def PhysicsRevoluteJoint "left_wrist_pitch_driven" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:damping = 0.01
+                                        float newton:damping = 0.00017453292
+                                        float newton:friction = 0.01
+                                        float newton:mimicCoef1 = -1
+                                        rel newton:mimicJoint = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_yaw_link/left_wrist_pitch_link/left_wrist_gear_drive/left_wrist_pitch_drive>
+                                        uniform token physics:axis = "Y"
+                                        rel physics:body0 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_yaw_link>
+                                        rel physics:body1 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_yaw_link/left_wrist_pitch_link>
+                                        point3f physics:localPos0 = (0, 0.022, -0.061)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (0, -1, 0, 0)
+                                        quatf physics:localRot1 = (0, -1, 0, 0)
+                                        float physics:lowerLimit = -120
+                                        float physics:upperLimit = 120
+                                    }
+
+                                    def "left_wrist_gear_drive" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                    )
+                                    {
+                                        double[] newton:inertia = [1.33264e-7, 1.33264e-7, 2.24433e-7, 1.59295e-15, 1.27162e-37, -6.47459e-39]
+                                        point3f physics:centerOfMass = (0, 0.00503438, 0)
+                                        float3 physics:diagonalInertia = (2.24433e-7, 1.33264e-7, 1.33264e-7)
+                                        float physics:mass = 0.003
+                                        quatf physics:principalAxes = (0.27059805, 0.6532815, -0.27059805, 0.6532815)
+
+                                        def PhysicsRevoluteJoint "left_wrist_pitch_drive" (
+                                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:damping = 0.0028
+                                            float newton:armature = 0.0044
+                                            float newton:damping = 0.00004886922
+                                            float newton:friction = 0.06
+                                            uniform token physics:axis = "Y"
+                                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_yaw_link/left_wrist_pitch_link>
+                                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_yaw_link/left_wrist_pitch_link/left_wrist_gear_drive>
+                                            point3f physics:localPos0 = (0, -0.003, 0.024)
+                                            point3f physics:localPos1 = (0, 0, 0)
+                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                            float physics:lowerLimit = -120
+                                            float physics:upperLimit = 120
+                                        }
+                                    }
+
+                                    def "left_hand" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                    )
+                                    {
+                                        double[] newton:inertia = [0.0000298315, 0.0000266721, 0.0000170274, -0.00000104236, -7.6963e-8, -4.66231e-7]
+                                        point3f physics:centerOfMass = (0.0176215, 0.00315051, -0.0386545)
+                                        float3 physics:diagonalInertia = (0.000030144687, 0.000026382668, 0.000017003644)
+                                        float physics:mass = 0.043
+                                        quatf physics:principalAxes = (0.9890252, -0.025092287, 0.001358148, -0.14559457)
+
+                                        over "left_hand_center" (
+                                            prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                                        )
+                                        {
+                                        }
+
+                                        def PhysicsRevoluteJoint "left_wrist_roll" (
+                                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:damping = 0.0028
+                                            float newton:armature = 0.0044
+                                            float newton:damping = 0.00004886922
+                                            float newton:friction = 0.06
+                                            uniform token physics:axis = "X"
+                                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_yaw_link/left_wrist_pitch_link>
+                                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_roll_link/left_elbow_yaw_link/left_wrist_pitch_link/left_hand>
+                                            point3f physics:localPos0 = (-0.019, -0.022, 0)
+                                            point3f physics:localPos1 = (0, 0, 0)
+                                            quatf physics:localRot0 = (0, 0, -1, 0)
+                                            quatf physics:localRot1 = (0, 0, -1, 0)
+                                            float physics:lowerLimit = -90
+                                            float physics:upperLimit = 90
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            def "right_shoulder_pitch_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.00000320331, 0.00000613264, 0.00000699606, -3.55756e-22, 2.1054e-22, 1.71394e-21]
+                point3f physics:centerOfMass = (0, -0.0129132, 0)
+                float3 physics:diagonalInertia = (0.00000699606, 0.00000613264, 0.00000320331)
+                float physics:mass = 0.015
+                quatf physics:principalAxes = (0, 0.70710677, 0, 0.70710677)
+
+                def PhysicsRevoluteJoint "right_shoulder_pitch" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:damping = 0.0072
+                    float newton:armature = 0.0044
+                    float newton:damping = 0.0001256637
+                    float newton:friction = 0.014
+                    uniform token physics:axis = "Y"
+                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso>
+                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link>
+                    point3f physics:localPos0 = (-0.0200079, -0.067, 0.10175)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0, -1, 0, 0)
+                    quatf physics:localRot1 = (0, -1, 0, 0)
+                    float physics:lowerLimit = -270
+                    float physics:upperLimit = 270
+                }
+
+                def "right_shoulder_roll_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0000266052, 0.0000322099, 0.0000347029, -5.25219e-7, 3.29206e-8, -6.36632e-7]
+                    point3f physics:centerOfMass = (-0.0185402, -0.0117736, -0.00203648)
+                    float3 physics:diagonalInertia = (0.000034859004, 0.000032102675, 0.000026556321)
+                    float physics:mass = 0.1152
+                    quatf physics:principalAxes = (-0.1174546, 0.7040509, -0.051919542, 0.6984419)
+
+                    def PhysicsRevoluteJoint "right_shoulder_roll" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:damping = 0.0028
+                        float newton:armature = 0.0044
+                        float newton:damping = 0.00004886922
+                        float newton:friction = 0.06
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link>
+                        rel physics:body1 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link>
+                        point3f physics:localPos0 = (0.019, -0.027, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0, 0, -1, 0)
+                        quatf physics:localRot1 = (0, 0, -1, 0)
+                        float physics:lowerLimit = -25
+                        float physics:upperLimit = 90
+                    }
+
+                    def "right_shoulder_gear_drive" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [1.9527e-7, 1.9527e-7, 2.87762e-7, -2.80555e-15, -3.83769e-36, 4.37929e-35]
+                        point3f physics:centerOfMass = (0, 0, -0.00662386)
+                        float3 physics:diagonalInertia = (2.87762e-7, 1.9527e-7, 1.9526999e-7)
+                        float physics:mass = 0.004
+                        quatf physics:principalAxes = (0.6532815, 0.27059805, -0.6532815, 0.27059805)
+
+                        def PhysicsRevoluteJoint "right_shoulder_yaw_drive" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 0.0028
+                            float newton:armature = 0.0044
+                            float newton:damping = 0.00004886922
+                            float newton:friction = 0.06
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link>
+                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_gear_drive>
+                            point3f physics:localPos0 = (-0.019, -0.024, -0.019)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -180
+                            float physics:upperLimit = 180
+                        }
+                    }
+
+                    def "right_shoulder_yaw_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.0000101509, 0.0000154063, 0.00000698608, 1.95305e-11, -9.97e-11, -1.11724e-10]
+                        point3f physics:centerOfMass = (2.1e-7, -2.4e-7, -0.0257842)
+                        float3 physics:diagonalInertia = (0.0000154063, 0.0000101509, 0.00000698608)
+                        float physics:mass = 0.0247439
+                        quatf physics:principalAxes = (0.7071081, 0.000006446676, 0.000015828939, 0.70710546)
+
+                        def PhysicsRevoluteJoint "right_shoulder_yaw_driven" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
+                        )
+                        {
+                            uniform double mjc:damping = 0.01
+                            float newton:damping = 0.00017453292
+                            float newton:friction = 0.01
+                            float newton:mimicCoef1 = -1
+                            rel newton:mimicJoint = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_gear_drive/right_shoulder_yaw_drive>
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link>
+                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link>
+                            point3f physics:localPos0 = (-0.019, 0, -0.025)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (0, -1, 0, 0)
+                            quatf physics:localRot1 = (0, -1, 0, 0)
+                            float physics:lowerLimit = -180
+                            float physics:upperLimit = 180
+                        }
+
+                        def "right_elbow_roll_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.0000266052, 0.0000322099, 0.0000347029, -5.25219e-7, -3.29206e-8, 6.36632e-7]
+                            point3f physics:centerOfMass = (-0.0185402, -0.0117736, -0.00203648)
+                            float3 physics:diagonalInertia = (0.000034859004, 0.000032102675, 0.000026556321)
+                            float physics:mass = 0.1152
+                            quatf physics:principalAxes = (0.051919542, 0.6984419, 0.1174546, 0.7040509)
+
+                            def PhysicsRevoluteJoint "right_elbow_roll" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:damping = 0.0028
+                                float newton:armature = 0.0044
+                                float newton:damping = 0.00004886922
+                                float newton:friction = 0.06
+                                uniform token physics:axis = "X"
+                                rel physics:body0 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link>
+                                rel physics:body1 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link>
+                                point3f physics:localPos0 = (0.019, 0, -0.061)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (0, 0, -1, 0)
+                                quatf physics:localRot1 = (0, 0, -1, 0)
+                                float physics:lowerLimit = -130
+                                float physics:upperLimit = 110
+                            }
+
+                            def "right_elbow_gear_drive" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [1.9527e-7, 1.9527e-7, 2.87762e-7, -2.80555e-15, -2.85031e-35, -6.82882e-37]
+                                point3f physics:centerOfMass = (0, 0, -0.00662386)
+                                float3 physics:diagonalInertia = (2.87762e-7, 1.9527e-7, 1.9526999e-7)
+                                float physics:mass = 0.004
+                                quatf physics:principalAxes = (0.6532815, 0.27059805, -0.6532815, 0.27059805)
+
+                                def PhysicsRevoluteJoint "right_elbow_yaw_drive" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:damping = 0.0028
+                                    float newton:armature = 0.0044
+                                    float newton:damping = 0.00004886922
+                                    float newton:friction = 0.06
+                                    uniform token physics:axis = "Z"
+                                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link>
+                                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_gear_drive>
+                                    point3f physics:localPos0 = (-0.019, -0.024, -0.019)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -180
+                                    float physics:upperLimit = 180
+                                }
+                            }
+
+                            def "right_elbow_yaw_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.0000289867, 0.0000172946, 0.0000138169, 3.5729e-10, -4.3313e-10, 7.28887e-7]
+                                point3f physics:centerOfMass = (-2.3e-7, -0.00269789, -0.0333792)
+                                float3 physics:diagonalInertia = (0.0000289867, 0.000017441187, 0.000013670312)
+                                float physics:mass = 0.0302318
+                                quatf physics:principalAxes = (0.99508053, 0.0990694, 0.000014945595, 0.000013015758)
+
+                                def PhysicsRevoluteJoint "right_elbow_yaw_driven" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:damping = 0.01
+                                    float newton:damping = 0.00017453292
+                                    float newton:friction = 0.01
+                                    float newton:mimicCoef1 = -1
+                                    rel newton:mimicJoint = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_gear_drive/right_elbow_yaw_drive>
+                                    uniform token physics:axis = "Z"
+                                    rel physics:body0 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link>
+                                    rel physics:body1 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_yaw_link>
+                                    point3f physics:localPos0 = (-0.019, 0, -0.025)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (0, -1, 0, 0)
+                                    quatf physics:localRot1 = (0, -1, 0, 0)
+                                    float physics:lowerLimit = -180
+                                    float physics:upperLimit = 180
+                                }
+
+                                def "right_wrist_pitch_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.0000329849, 0.0000415889, 0.0000357355, 1.85949e-8, -2.0082e-7, 5.35797e-7]
+                                    point3f physics:centerOfMass = (0.00041505, 0.0218671, 0.011496)
+                                    float3 physics:diagonalInertia = (0.00004163754, 0.00003570183, 0.00003296993)
+                                    float physics:mass = 0.1276
+                                    quatf physics:principalAxes = (0.49588415, 0.50410306, 0.45718732, 0.53940594)
+
+                                    def PhysicsRevoluteJoint "right_wrist_pitch_driven" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI", "NewtonMimicAPI", "MjcEqualityJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:damping = 0.01
+                                        float newton:damping = 0.00017453292
+                                        float newton:friction = 0.01
+                                        float newton:mimicCoef1 = -1
+                                        rel newton:mimicJoint = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_yaw_link/right_wrist_pitch_link/right_wrist_gear_drive/right_wrist_pitch_drive>
+                                        uniform token physics:axis = "Y"
+                                        rel physics:body0 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_yaw_link>
+                                        rel physics:body1 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_yaw_link/right_wrist_pitch_link>
+                                        point3f physics:localPos0 = (0, -0.022, -0.061)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -120
+                                        float physics:upperLimit = 120
+                                    }
+
+                                    def "right_wrist_gear_drive" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                    )
+                                    {
+                                        double[] newton:inertia = [1.33264e-7, 1.33264e-7, 2.24433e-7, 1.59295e-15, -4.2934e-39, 5.32581e-39]
+                                        point3f physics:centerOfMass = (0, -0.00503438, 0)
+                                        float3 physics:diagonalInertia = (2.24433e-7, 1.33264e-7, 1.33264e-7)
+                                        float physics:mass = 0.003
+                                        quatf physics:principalAxes = (0.27059805, 0.6532815, -0.27059805, 0.6532815)
+
+                                        def PhysicsRevoluteJoint "right_wrist_pitch_drive" (
+                                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:damping = 0.0028
+                                            float newton:armature = 0.0044
+                                            float newton:damping = 0.00004886922
+                                            float newton:friction = 0.06
+                                            uniform token physics:axis = "Y"
+                                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_yaw_link/right_wrist_pitch_link>
+                                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_yaw_link/right_wrist_pitch_link/right_wrist_gear_drive>
+                                            point3f physics:localPos0 = (0, 0.003, 0.024)
+                                            point3f physics:localPos1 = (0, 0, 0)
+                                            quatf physics:localRot0 = (0, -1, 0, 0)
+                                            quatf physics:localRot1 = (0, -1, 0, 0)
+                                            float physics:lowerLimit = -120
+                                            float physics:upperLimit = 120
+                                        }
+                                    }
+
+                                    def "right_hand" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                    )
+                                    {
+                                        double[] newton:inertia = [0.0000298333, 0.0000266735, 0.0000170278, -0.00000104248, -7.75395e-8, -4.66192e-7]
+                                        point3f physics:centerOfMass = (-0.0203795, -0.00314939, -0.0386553)
+                                        float3 physics:diagonalInertia = (0.000030146515, 0.000026384047, 0.000017004038)
+                                        float physics:mass = 0.043
+                                        quatf physics:principalAxes = (0.9890258, -0.02509335, 0.001380295, -0.14559008)
+
+                                        over "right_hand_center" (
+                                            prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                                        )
+                                        {
+                                        }
+
+                                        def PhysicsRevoluteJoint "right_wrist_roll" (
+                                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:damping = 0.0028
+                                            float newton:armature = 0.0044
+                                            float newton:damping = 0.00004886922
+                                            float newton:friction = 0.06
+                                            uniform token physics:axis = "X"
+                                            rel physics:body0 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_yaw_link/right_wrist_pitch_link>
+                                            rel physics:body1 = </toddlerbot_2xm/Geometry/torso/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_roll_link/right_elbow_yaw_link/right_wrist_pitch_link/right_hand>
+                                            point3f physics:localPos0 = (0.019, 0.022, 0)
+                                            point3f physics:localPos1 = (0, 0, 0)
+                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                            float physics:lowerLimit = -90
+                                            float physics:upperLimit = 90
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["NewtonSceneAPI", "MjcSceneAPI"]
+)
+{
+    uniform token mjc:compiler:angle = "radian"
+    uniform int newton:maxSolverIterations = 100
+    uniform int newton:timeStepsPerSecond = 500
+    vector3f physics:gravityDirection = (0, 0, -1)
+    float physics:gravityMagnitude = 9.81
+}
+

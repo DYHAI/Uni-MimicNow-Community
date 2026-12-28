@@ -1,0 +1,680 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "berkeley_humanoid"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "berkeley_humanoid"
+{
+    def Scope "Physics"
+    {
+        def Material "PhysicsMaterial" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "NewtonMaterialAPI"]
+        )
+        {
+            float newton:contactDamping = 100
+            float newton:contactStiffness = 2500
+            float newton:rollingFriction = 0.0001
+            float newton:torsionalFriction = 0.005
+            float physics:dynamicFriction = 1
+            float physics:staticFriction = 1
+        }
+
+        def Material "PhysicsMaterial_1" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "NewtonMaterialAPI"]
+        )
+        {
+            float newton:contactDamping = 100
+            float newton:contactStiffness = 2500
+            float newton:rollingFriction = 0.01
+            float newton:torsionalFriction = 0.02
+            float physics:dynamicFriction = 0.8
+            float physics:staticFriction = 0.8
+        }
+
+        def MjcActuator "LL_HR"
+        {
+            uniform double[] mjc:biasPrm = [0, -10, -1.5, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/ll_hr/LL_HR>
+        }
+
+        def MjcActuator "LL_HAA"
+        {
+            uniform double[] mjc:biasPrm = [0, -10, -1.5, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/LL_HAA>
+        }
+
+        def MjcActuator "LL_HFE"
+        {
+            uniform double[] mjc:biasPrm = [0, -15, -1.5, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [15, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe/LL_HFE>
+        }
+
+        def MjcActuator "LL_KFE"
+        {
+            uniform double[] mjc:biasPrm = [0, -1, -0.1, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe/ll_kfe/LL_KFE>
+        }
+
+        def MjcActuator "LL_FFE"
+        {
+            uniform double[] mjc:biasPrm = [0, -1, -0.1, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe/ll_kfe/ll_ffe/LL_FFE>
+        }
+
+        def MjcActuator "LL_FAA"
+        {
+            uniform double[] mjc:biasPrm = [0, -1, -0.1, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe/ll_kfe/ll_ffe/ll_faa/LL_FAA>
+        }
+
+        def MjcActuator "LR_HR"
+        {
+            uniform double[] mjc:biasPrm = [0, -10, -1.5, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/lr_hr/LR_HR>
+        }
+
+        def MjcActuator "LR_HAA"
+        {
+            uniform double[] mjc:biasPrm = [0, -10, -1.5, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [10, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/LR_HAA>
+        }
+
+        def MjcActuator "LR_HFE"
+        {
+            uniform double[] mjc:biasPrm = [0, -15, -1.5, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double[] mjc:gainPrm = [15, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe/LR_HFE>
+        }
+
+        def MjcActuator "LR_KFE"
+        {
+            uniform double[] mjc:biasPrm = [0, -1, -0.1, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe/lr_kfe/LR_KFE>
+        }
+
+        def MjcActuator "LR_FFE"
+        {
+            uniform double[] mjc:biasPrm = [0, -1, -0.1, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe/lr_kfe/lr_ffe/LR_FFE>
+        }
+
+        def MjcActuator "LR_FAA"
+        {
+            uniform double[] mjc:biasPrm = [0, -1, -0.1, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:inheritRange = 1
+            rel mjc:target = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe/lr_kfe/lr_ffe/lr_faa/LR_FAA>
+        }
+    }
+
+    def "Geometry"
+    {
+        def "torso" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI"]
+        )
+        {
+            uniform bool newton:jointsAddMobility = 1
+            point3f physics:centerOfMass = (0.0123294, -0.0023557, 0.114047)
+            float3 physics:diagonalInertia = (0.0900564, 0.0815619, 0.0530251)
+            float physics:mass = 5.37812
+            quatf physics:principalAxes = (0.9973243, 0.0100377025, 0.005609832, -0.07219512)
+
+            over "Box" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                uniform int mjc:group = 3
+                uniform double[] mjc:solref = [0.02, 1]
+                float newton:contactGap = 0
+                float physics:density = 1000
+            }
+
+            over "imu" (
+                prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+            )
+            {
+                uniform int mjc:group = 4
+            }
+
+            def "ll_hr" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.00717501, 0.000638, -0.0603296)
+                float3 physics:diagonalInertia = (0.00165598, 0.00124847, 0.000774206)
+                float physics:mass = 0.797
+                quatf physics:principalAxes = (0.9977846, 0.0069926577, 0.06605298, 0.0037460686)
+
+                def PhysicsRevoluteJoint "LL_HR" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 20
+                    uniform double mjc:actuatorfrcrange:min = -20
+                    float newton:armature = 0.0056
+                    float newton:friction = 0.3
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </berkeley_humanoid/Geometry/torso>
+                    rel physics:body1 = </berkeley_humanoid/Geometry/torso/ll_hr>
+                    point3f physics:localPos0 = (0, 0.07, 0)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0.92387974, 0, 0.38268292, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -34.999985
+                    float physics:upperLimit = 34.999985
+                }
+
+                def "ll_haa" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.000606614, -0.009735, -0.0611092)
+                    float3 physics:diagonalInertia = (0.0018904, 0.0014613, 0.000923049)
+                    float physics:mass = 0.897
+                    quatf physics:principalAxes = (0.70299095, -0.061369993, 0.055451192, 0.7063729)
+
+                    over "Cylinder" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.02, 1]
+                        float newton:contactGap = 0
+                        float physics:density = 1000
+                    }
+
+                    def PhysicsRevoluteJoint "LL_HAA" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 20
+                        uniform double mjc:actuatorfrcrange:min = -20
+                        float newton:armature = 0.0056
+                        float newton:friction = 0.3
+                        uniform token physics:axis = "Z"
+                        rel physics:body0 = </berkeley_humanoid/Geometry/torso/ll_hr>
+                        rel physics:body1 = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa>
+                        point3f physics:localPos0 = (0.0158, -1.3877788e-17, -0.065)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0.70710677, 0, -0.70710677, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -34.999985
+                        float physics:upperLimit = 34.999985
+                    }
+
+                    def "ll_hfe" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.0596998, -0.000999287, 0.045473)
+                        float3 physics:diagonalInertia = (0.0191406, 0.0181903, 0.00583016)
+                        float physics:mass = 2.689
+                        quatf physics:principalAxes = (-0.0057222093, 0.74478894, -0.018253498, 0.6670259)
+
+                        over "Cylinder" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.02, 1]
+                            float newton:contactGap = 0
+                            float physics:density = 1000
+                        }
+
+                        over "Cylinder_1" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.02, 1]
+                            float newton:contactGap = 0
+                            float physics:density = 1000
+                        }
+
+                        def PhysicsRevoluteJoint "LL_HFE" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 30
+                            uniform double mjc:actuatorfrcrange:min = -30
+                            float newton:armature = 0.007614
+                            float newton:friction = 0.3
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa>
+                            rel physics:body1 = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe>
+                            point3f physics:localPos0 = (0, 0.0158, -0.065)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (-0.65328145, 0.65328145, 0.27059817, 0.27059817)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -100.000046
+                            float physics:upperLimit = 30.000013
+                        }
+
+                        def "ll_kfe" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.0856948, -0.00928029, -0.002232)
+                            float3 physics:diagonalInertia = (0.00161117, 0.00159463, 0.0000970556)
+                            float physics:mass = 0.35
+                            quatf physics:principalAxes = (-0.117729984, 0.7028229, -0.05595859, 0.69931996)
+
+                            over "Box" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                                uniform int mjc:group = 3
+                                uniform double[] mjc:solref = [0.02, 1]
+                                float newton:contactGap = 0
+                                float physics:density = 1000
+                            }
+
+                            def PhysicsRevoluteJoint "LL_KFE" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 30
+                                uniform double mjc:actuatorfrcrange:min = -30
+                                float newton:armature = 0.0056
+                                float newton:friction = 1
+                                uniform token physics:axis = "Z"
+                                rel physics:body0 = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe>
+                                rel physics:body1 = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe/ll_kfe>
+                                point3f physics:localPos0 = (-0.22, 0, 0.0742)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = 0
+                                float physics:upperLimit = 120.00028
+                            }
+
+                            def "ll_ffe" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (-0.00107817, 0.0237707, 0.000068)
+                                float3 physics:diagonalInertia = (0.0000820308, 0.0000784322, 0.00000934827)
+                                float physics:mass = 0.0993228
+                                quatf physics:principalAxes = (0.55325943, 0.45809132, -0.53254634, 0.44771734)
+
+                                def PhysicsRevoluteJoint "LL_FFE" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 20
+                                    uniform double mjc:actuatorfrcrange:min = -20
+                                    float newton:armature = 0.0056
+                                    float newton:friction = 1
+                                    uniform token physics:axis = "Z"
+                                    rel physics:body0 = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe/ll_kfe>
+                                    rel physics:body1 = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe/ll_kfe/ll_ffe>
+                                    point3f physics:localPos0 = (-0.18, 1.7347235e-18, -2.7755576e-17)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -30.000013
+                                    float physics:upperLimit = 40.000015
+                                }
+
+                                def "ll_faa" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (-0.000029, -0.0163978, 0.0153387)
+                                    float3 physics:diagonalInertia = (0.00109422, 0.000978734, 0.000375399)
+                                    float physics:mass = 0.507
+                                    quatf physics:principalAxes = (0.9852576, -0.17105794, -0.002559859, 0.00045534183)
+
+                                    over "Box" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial_1>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.02, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    over "Cylinder" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.02, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    over "LL_FOOT" (
+                                        prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                                    )
+                                    {
+                                        uniform int mjc:group = 4
+                                    }
+
+                                    def PhysicsRevoluteJoint "LL_FAA" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 5
+                                        uniform double mjc:actuatorfrcrange:min = -5
+                                        float newton:armature = 0.0004941
+                                        float newton:friction = 0.1
+                                        uniform token physics:axis = "Z"
+                                        rel physics:body0 = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe/ll_kfe/ll_ffe>
+                                        rel physics:body1 = </berkeley_humanoid/Geometry/torso/ll_hr/ll_haa/ll_hfe/ll_kfe/ll_ffe/ll_faa>
+                                        point3f physics:localPos0 = (-1.3877788e-17, 0.0175, -2.7755576e-17)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (0.5, -0.5, -0.5, -0.5)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -30.000013
+                                        float physics:upperLimit = 30.000013
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            def "lr_hr" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.00717501, -0.000638, -0.0603296)
+                float3 physics:diagonalInertia = (0.00165632, 0.00124845, 0.000774613)
+                float physics:mass = 0.797
+                quatf physics:principalAxes = (0.99780446, -0.0043368917, 0.06605703, 0.0019766008)
+
+                def PhysicsRevoluteJoint "LR_HR" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 20
+                    uniform double mjc:actuatorfrcrange:min = -20
+                    float newton:armature = 0.0056
+                    float newton:friction = 0.3
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </berkeley_humanoid/Geometry/torso>
+                    rel physics:body1 = </berkeley_humanoid/Geometry/torso/lr_hr>
+                    point3f physics:localPos0 = (0, -0.07, 0)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0.92387974, 0, 0.38268292, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -34.999985
+                    float physics:upperLimit = 34.999985
+                }
+
+                def "lr_haa" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.000606614, 0.009735, -0.0611092)
+                    float3 physics:diagonalInertia = (0.00189204, 0.00146613, 0.000918492)
+                    float physics:mass = 0.897
+                    quatf physics:principalAxes = (0.70479184, 0.058226686, -0.059756584, 0.70449084)
+
+                    over "Cylinder" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.02, 1]
+                        float newton:contactGap = 0
+                        float physics:density = 1000
+                    }
+
+                    def PhysicsRevoluteJoint "LR_HAA" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 20
+                        uniform double mjc:actuatorfrcrange:min = -20
+                        float newton:armature = 0.0056
+                        float newton:friction = 0.3
+                        uniform token physics:axis = "Z"
+                        rel physics:body0 = </berkeley_humanoid/Geometry/torso/lr_hr>
+                        rel physics:body1 = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa>
+                        point3f physics:localPos0 = (0.0158, 1.3877788e-17, -0.065)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0.70710677, 0, -0.70710677, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -34.999985
+                        float physics:upperLimit = 34.999985
+                    }
+
+                    def "lr_hfe" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.0596998, -0.000999287, -0.045473)
+                        float3 physics:diagonalInertia = (0.0191386, 0.0181883, 0.00582996)
+                        float physics:mass = 2.689
+                        quatf physics:principalAxes = (0.018407006, 0.6670062, 0.005795072, 0.74480224)
+
+                        over "Cylinder" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.02, 1]
+                            float newton:contactGap = 0
+                            float physics:density = 1000
+                        }
+
+                        over "Cylinder_1" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.02, 1]
+                            float newton:contactGap = 0
+                            float physics:density = 1000
+                        }
+
+                        def PhysicsRevoluteJoint "LR_HFE" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 30
+                            uniform double mjc:actuatorfrcrange:min = -30
+                            float newton:armature = 0.007614
+                            float newton:friction = 0.3
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa>
+                            rel physics:body1 = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe>
+                            point3f physics:localPos0 = (0, -0.0158, -0.065)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (-0.65328145, 0.65328145, 0.27059817, 0.27059817)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -100.000046
+                            float physics:upperLimit = 30.000013
+                        }
+
+                        def "lr_kfe" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.0856948, -0.00928029, 0.002232)
+                            float3 physics:diagonalInertia = (0.00161117, 0.00159463, 0.0000970556)
+                            float physics:mass = 0.35
+                            quatf physics:principalAxes = (0.05595799, 0.69931996, 0.117729984, 0.7028229)
+
+                            over "Box" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                                uniform int mjc:group = 3
+                                uniform double[] mjc:solref = [0.02, 1]
+                                float newton:contactGap = 0
+                                float physics:density = 1000
+                            }
+
+                            def PhysicsRevoluteJoint "LR_KFE" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 30
+                                uniform double mjc:actuatorfrcrange:min = -30
+                                float newton:armature = 0.0056
+                                float newton:friction = 1
+                                uniform token physics:axis = "Z"
+                                rel physics:body0 = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe>
+                                rel physics:body1 = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe/lr_kfe>
+                                point3f physics:localPos0 = (-0.22, 0, -0.0742)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = 0
+                                float physics:upperLimit = 120.00028
+                            }
+
+                            def "lr_ffe" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (-0.00107817, 0.0237707, -0.000068)
+                                float3 physics:diagonalInertia = (0.0000820306, 0.0000784321, 0.00000934825)
+                                float physics:mass = 0.0993223
+                                quatf physics:principalAxes = (0.532548, 0.447721, -0.553256, 0.45809)
+
+                                def PhysicsRevoluteJoint "LR_FFE" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 20
+                                    uniform double mjc:actuatorfrcrange:min = -20
+                                    float newton:armature = 0.0056
+                                    float newton:friction = 1
+                                    uniform token physics:axis = "Z"
+                                    rel physics:body0 = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe/lr_kfe>
+                                    rel physics:body1 = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe/lr_kfe/lr_ffe>
+                                    point3f physics:localPos0 = (-0.18, 0, 2.7755576e-17)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -30.000013
+                                    float physics:upperLimit = 40.000015
+                                }
+
+                                def "lr_faa" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (0.000029, -0.0163368, 0.0153387)
+                                    float3 physics:diagonalInertia = (0.00109488, 0.000978788, 0.000376011)
+                                    float physics:mass = 0.507
+                                    quatf physics:principalAxes = (0.98523116, -0.17120902, 0.0025190206, -0.0008080651)
+
+                                    over "Box" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial_1>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.02, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    over "Cylinder" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </berkeley_humanoid/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.02, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    over "LR_FOOT" (
+                                        prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                                    )
+                                    {
+                                        uniform int mjc:group = 4
+                                    }
+
+                                    def PhysicsRevoluteJoint "LR_FAA" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 5
+                                        uniform double mjc:actuatorfrcrange:min = -5
+                                        float newton:armature = 0.0004941
+                                        float newton:friction = 0.1
+                                        uniform token physics:axis = "Z"
+                                        rel physics:body0 = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe/lr_kfe/lr_ffe>
+                                        rel physics:body1 = </berkeley_humanoid/Geometry/torso/lr_hr/lr_haa/lr_hfe/lr_kfe/lr_ffe/lr_faa>
+                                        point3f physics:localPos0 = (0, 0.0175, 0)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (0.5, -0.5, -0.5, -0.5)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -30.000013
+                                        float physics:upperLimit = 30.000013
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["NewtonSceneAPI", "MjcSceneAPI"]
+)
+{
+    uniform token mjc:compiler:angle = "radian"
+    uniform int newton:maxSolverIterations = 100
+    uniform int newton:timeStepsPerSecond = 500
+    vector3f physics:gravityDirection = (0, 0, -1)
+    float physics:gravityMagnitude = 9.81
+}
+

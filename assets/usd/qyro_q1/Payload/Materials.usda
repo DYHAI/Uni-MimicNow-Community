@@ -1,0 +1,404 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "q1_v3"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "q1_v3"
+{
+    def Scope "Materials"
+    {
+        def Material "material_1" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_1>
+        )
+        {
+        }
+
+        def Material "material_2" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_2>
+        )
+        {
+        }
+
+        def Material "material_3" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_3>
+        )
+        {
+        }
+
+        def Material "material_4" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_4>
+        )
+        {
+        }
+
+        def Material "material_5" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_5>
+        )
+        {
+        }
+
+        def Material "material_6" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_6>
+        )
+        {
+        }
+
+        def Material "material_7" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_7>
+        )
+        {
+        }
+
+        def Material "material_8" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_8>
+        )
+        {
+        }
+
+        def Material "material_9" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_9>
+        )
+        {
+        }
+
+        def Material "material_10" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_10>
+        )
+        {
+        }
+
+        def Material "material_11" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_11>
+        )
+        {
+        }
+
+        def Material "material_12" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_12>
+        )
+        {
+        }
+
+        def Material "material_13" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_13>
+        )
+        {
+        }
+
+        def Material "material_14" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_14>
+        )
+        {
+        }
+
+        def Material "material_15" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_15>
+        )
+        {
+        }
+
+        def Material "material_16" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_16>
+        )
+        {
+        }
+
+        def Material "material_17" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_17>
+        )
+        {
+        }
+
+        def Material "material_18" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_18>
+        )
+        {
+        }
+
+        def Material "material_19" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_19>
+        )
+        {
+        }
+
+        def Material "material_20" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_20>
+        )
+        {
+        }
+
+        def Material "material_21" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_21>
+        )
+        {
+        }
+
+        def Material "material_22" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_22>
+        )
+        {
+        }
+
+        def Material "material_23" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_23>
+        )
+        {
+        }
+
+        def Material "material_24" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/material_24>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "pelvis"
+        {
+            over "pelvis" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </q1_v3/Materials/material_1>
+            }
+
+            over "left_hip_pitch_link"
+            {
+                over "left_hip_pitch_link" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </q1_v3/Materials/material_2>
+                }
+
+                over "left_hip_roll_link"
+                {
+                    over "left_hip_roll_link" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </q1_v3/Materials/material_3>
+                    }
+
+                    over "left_hip_yaw_link"
+                    {
+                        over "left_hip_yaw_link" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </q1_v3/Materials/material_4>
+                        }
+
+                        over "left_knee_link"
+                        {
+                            over "left_knee_link" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </q1_v3/Materials/material_5>
+                            }
+
+                            over "left_ankle_pitch_link"
+                            {
+                                over "left_ankle_pitch_link" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </q1_v3/Materials/material_6>
+                                }
+
+                                over "left_ankle_roll_link"
+                                {
+                                    over "left_ankle_roll_link" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </q1_v3/Materials/material_7>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "right_hip_pitch_link"
+            {
+                over "right_hip_pitch_link" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </q1_v3/Materials/material_8>
+                }
+
+                over "right_hip_roll_link"
+                {
+                    over "right_hip_roll_link" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </q1_v3/Materials/material_9>
+                    }
+
+                    over "right_hip_yaw_link"
+                    {
+                        over "right_hip_yaw_link" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </q1_v3/Materials/material_10>
+                        }
+
+                        over "right_knee_link"
+                        {
+                            over "right_knee_link" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </q1_v3/Materials/material_11>
+                            }
+
+                            over "right_ankle_pitch_link"
+                            {
+                                over "right_ankle_pitch_link" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </q1_v3/Materials/material_12>
+                                }
+
+                                over "right_ankle_roll_link"
+                                {
+                                    over "right_ankle_roll_link" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </q1_v3/Materials/material_13>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "waist_roll_link"
+            {
+                over "waist_roll_link" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </q1_v3/Materials/material_14>
+                }
+
+                over "torso_link"
+                {
+                    over "torso_link" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </q1_v3/Materials/material_15>
+                    }
+
+                    over "left_shoulder_pitch_link"
+                    {
+                        over "left_shoulder_pitch_link" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </q1_v3/Materials/material_16>
+                        }
+
+                        over "left_shoulder_roll_link"
+                        {
+                            over "left_shoulder_roll_link" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </q1_v3/Materials/material_17>
+                            }
+
+                            over "left_shoulder_yaw_link"
+                            {
+                                over "left_shoulder_yaw_link" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </q1_v3/Materials/material_18>
+                                }
+
+                                over "left_elbow_link"
+                                {
+                                    over "left_elbow_link" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </q1_v3/Materials/material_19>
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    over "right_shoulder_pitch_link"
+                    {
+                        over "right_shoulder_pitch_link" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </q1_v3/Materials/material_20>
+                        }
+
+                        over "right_shoulder_roll_link"
+                        {
+                            over "right_shoulder_roll_link" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </q1_v3/Materials/material_21>
+                            }
+
+                            over "right_shoulder_yaw_link"
+                            {
+                                over "right_shoulder_yaw_link" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </q1_v3/Materials/material_22>
+                                }
+
+                                over "right_elbow_link"
+                                {
+                                    over "right_elbow_link" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </q1_v3/Materials/material_23>
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    over "head_link"
+                    {
+                        over "head_link" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </q1_v3/Materials/material_24>
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

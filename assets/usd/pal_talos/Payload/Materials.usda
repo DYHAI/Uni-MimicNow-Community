@@ -1,0 +1,833 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "talos"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "talos"
+{
+    def Scope "Materials"
+    {
+        def Material "white" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/white>
+        )
+        {
+        }
+
+        def Material "black" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/black>
+        )
+        {
+        }
+
+        def Material "orange" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/orange>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "base_link"
+        {
+            over "base_link" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </talos/Materials/white>
+            }
+
+            over "base_link_collision" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </talos/Materials/white>
+            }
+
+            over "torso_1_link"
+            {
+                over "torso_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </talos/Materials/white>
+                }
+
+                over "torso_1_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </talos/Materials/white>
+                }
+
+                over "torso_2_link"
+                {
+                    over "torso_2" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </talos/Materials/white>
+                    }
+
+                    over "torso_2_collision" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </talos/Materials/white>
+                    }
+
+                    over "Box" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </talos/Materials/black>
+                    }
+
+                    over "head_1_link"
+                    {
+                        over "head_1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </talos/Materials/black>
+                        }
+
+                        over "head_1_collision" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </talos/Materials/black>
+                        }
+
+                        over "head_2_link"
+                        {
+                            over "head_2_default" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/white>
+                            }
+
+                            over "head_2_default_collision" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/white>
+                            }
+
+                            over "orbbec" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/black>
+                            }
+                        }
+                    }
+
+                    over "arm_left_1_link"
+                    {
+                        over "l_arm_1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </talos/Materials/black>
+                        }
+
+                        over "l_arm_1c" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </talos/Materials/black>
+                        }
+
+                        over "arm_left_2_link"
+                        {
+                            over "l_arm_2" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/black>
+                            }
+
+                            over "l_arm_2c" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/black>
+                            }
+
+                            over "arm_left_3_link"
+                            {
+                                over "l_arm_3" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </talos/Materials/black>
+                                }
+
+                                over "l_arm_3c" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </talos/Materials/black>
+                                }
+
+                                over "arm_left_4_link"
+                                {
+                                    over "l_arm_4" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </talos/Materials/black>
+                                    }
+
+                                    over "l_arm_4c" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </talos/Materials/black>
+                                    }
+
+                                    over "arm_left_5_link"
+                                    {
+                                        over "l_arm_5" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </talos/Materials/white>
+                                        }
+
+                                        over "l_arm_5c" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </talos/Materials/white>
+                                        }
+
+                                        over "arm_left_6_link"
+                                        {
+                                            over "l_arm_6" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </talos/Materials/white>
+                                            }
+
+                                            over "l_arm_6c" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </talos/Materials/white>
+                                            }
+
+                                            over "arm_left_7_link"
+                                            {
+                                                over "l_arm_7" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "l_arm_7c" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "Cylinder" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/white>
+                                                }
+
+                                                over "Cylinder_1" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/white>
+                                                }
+
+                                                over "Cylinder_2" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "Cylinder_3" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "gripper_base_link" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "gripper_base_link_collision" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "gripper_left_motor_double_link"
+                                                {
+                                                    over "gripper_motor_double" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "gripper_motor_double_collision" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+                                                }
+
+                                                over "gripper_left_inner_double_link"
+                                                {
+                                                    over "inner_double" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "inner_double_collision" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "gripper_left_fingertip_1_link"
+                                                    {
+                                                        over "fingertip" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+
+                                                        over "fingertip_collision" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+                                                    }
+
+                                                    over "gripper_left_fingertip_2_link"
+                                                    {
+                                                        over "fingertip" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+
+                                                        over "fingertip_collision" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+                                                    }
+                                                }
+
+                                                over "gripper_left_motor_single_link"
+                                                {
+                                                    over "gripper_motor_single" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "gripper_motor_single_collision" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+                                                }
+
+                                                over "gripper_left_inner_single_link"
+                                                {
+                                                    over "inner_single" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "inner_single_collision" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "gripper_left_fingertip_3_link"
+                                                    {
+                                                        over "fingertip" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+
+                                                        over "fingertip_collision" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    over "arm_right_1_link"
+                    {
+                        over "r_arm_1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </talos/Materials/black>
+                        }
+
+                        over "r_arm_1c" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </talos/Materials/black>
+                        }
+
+                        over "arm_right_2_link"
+                        {
+                            over "r_arm_2" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/black>
+                            }
+
+                            over "r_arm_2c" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/black>
+                            }
+
+                            over "arm_right_3_link"
+                            {
+                                over "r_arm_3" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </talos/Materials/black>
+                                }
+
+                                over "r_arm_3c" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </talos/Materials/black>
+                                }
+
+                                over "arm_right_4_link"
+                                {
+                                    over "r_arm_4" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </talos/Materials/black>
+                                    }
+
+                                    over "r_arm_4c" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </talos/Materials/black>
+                                    }
+
+                                    over "arm_right_5_link"
+                                    {
+                                        over "r_arm_5" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </talos/Materials/white>
+                                        }
+
+                                        over "r_arm_5c" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </talos/Materials/white>
+                                        }
+
+                                        over "arm_right_6_link"
+                                        {
+                                            over "r_arm_6" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </talos/Materials/white>
+                                            }
+
+                                            over "r_arm_6c" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </talos/Materials/white>
+                                            }
+
+                                            over "arm_right_7_link"
+                                            {
+                                                over "r_arm_7" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "r_arm_7c" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "Cylinder" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/white>
+                                                }
+
+                                                over "Cylinder_1" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/white>
+                                                }
+
+                                                over "Cylinder_2" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "Cylinder_3" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "gripper_base_link" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "gripper_base_link_collision" (
+                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                )
+                                                {
+                                                    rel material:binding = </talos/Materials/black>
+                                                }
+
+                                                over "gripper_right_motor_double_link"
+                                                {
+                                                    over "gripper_motor_double" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "gripper_motor_double_collision" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+                                                }
+
+                                                over "gripper_right_inner_double_link"
+                                                {
+                                                    over "inner_double" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "inner_double_collision" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "gripper_right_fingertip_1_link"
+                                                    {
+                                                        over "fingertip" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+
+                                                        over "fingertip_collision" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+                                                    }
+
+                                                    over "gripper_right_fingertip_2_link"
+                                                    {
+                                                        over "fingertip" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+
+                                                        over "fingertip_collision" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+                                                    }
+                                                }
+
+                                                over "gripper_right_motor_single_link"
+                                                {
+                                                    over "gripper_motor_single" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "gripper_motor_single_collision" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+                                                }
+
+                                                over "gripper_right_inner_single_link"
+                                                {
+                                                    over "inner_single" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "inner_single_collision" (
+                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                    )
+                                                    {
+                                                        rel material:binding = </talos/Materials/orange>
+                                                    }
+
+                                                    over "gripper_right_fingertip_3_link"
+                                                    {
+                                                        over "fingertip" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+
+                                                        over "fingertip_collision" (
+                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                        )
+                                                        {
+                                                            rel material:binding = </talos/Materials/black>
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "leg_left_1_link"
+            {
+                over "l_hip_z_lo_res" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </talos/Materials/black>
+                }
+
+                over "l_hip_z_collision" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </talos/Materials/black>
+                }
+
+                over "leg_left_2_link"
+                {
+                    over "l_hip_x_lo_res" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </talos/Materials/black>
+                    }
+
+                    over "l_hip_x_collision" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </talos/Materials/black>
+                    }
+
+                    over "leg_left_3_link"
+                    {
+                        over "l_hip_y_lo_res" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </talos/Materials/black>
+                        }
+
+                        over "l_hip_y_collision" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </talos/Materials/black>
+                        }
+
+                        over "leg_left_4_link"
+                        {
+                            over "l_knee_lo_res" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/black>
+                            }
+
+                            over "l_knee_collision" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/black>
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "leg_right_1_link"
+            {
+                over "r_hip_z_lo_res" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </talos/Materials/black>
+                }
+
+                over "r_hip_z_collision" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </talos/Materials/black>
+                }
+
+                over "leg_right_2_link"
+                {
+                    over "r_hip_x_lo_res" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </talos/Materials/black>
+                    }
+
+                    over "r_hip_x_collision" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </talos/Materials/black>
+                    }
+
+                    over "leg_right_3_link"
+                    {
+                        over "r_hip_y_lo_res" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </talos/Materials/black>
+                        }
+
+                        over "r_hip_y_collision" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </talos/Materials/black>
+                        }
+
+                        over "leg_right_4_link"
+                        {
+                            over "r_knee_lo_res" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/black>
+                            }
+
+                            over "r_knee_collision" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </talos/Materials/black>
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

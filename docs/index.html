@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Uni-MimicNow-Community: one robot-conditioned MimicNow-RL policy for 13 heterogeneous humanoid robots."
+    />
+    <title>Uni-MimicNow-Community · 13 Robots, One Policy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark">U</span>
+          <span>Uni-MimicNow</span>
+        </a>
+        <nav class="nav">
+          <a href="#playground">机器人游乐场</a>
+          <a href="#results">评测</a>
+          <a href="#rl">MimicNow-RL</a>
+          <a href="#limits">边界</a>
+        </nav>
+        <a
+          class="repo-link"
+          id="repo-link"
+          target="_blank"
+          rel="noreferrer"
+        >GitHub ↗</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <div class="hero-copy">
+          <p class="eyebrow">UNIFIED HUMANOID MOTION INTELLIGENCE</p>
+          <h1>一个策略，<br /><em>十三种身体。</em></h1>
+          <p class="hero-lead">
+            11 台 MuJoCo Menagerie 人形机器人，加上启元 Q1 与启元 T1 Pro。
+            共享 32 槽语义关节空间，用机器人 embedding 条件化，用 joint/actuator
+            mask 屏蔽不存在的自由度，并在 Newton / MuJoCo-Warp 真实物理中完成闭环
+            MimicNow-RL。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#playground">
+              选择机器人查看
+            </a>
+            <a class="button button-quiet" href="#rl">
+              查看 RL 训练流程
+            </a>
+          </div>
+          <div class="hero-tags" aria-label="Project facts">
+            <span>13 robots</span>
+            <span>129,514 motion clips</span>
+            <span>1 shared policy</span>
+            <span>real physics closed loop</span>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-panel-label">ROBOT-CONDITIONED POLICY</div>
+          <div class="hero-panel-number" id="hero-return">0.0401</div>
+          <div class="hero-panel-caption">
+            RL live held-out normalized return
+          </div>
+          <div class="hero-panel-rule"></div>
+          <div class="hero-panel-split">
+            <div>
+              <strong id="hero-improvement">+96.5%</strong>
+              <span>vs warm-start</span>
+            </div>
+            <div>
+              <strong id="hero-env-steps">532,480</strong>
+              <span>physics env steps</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="metric-strip shell" aria-label="Headline results">
+        <article class="metric-card">
+          <span class="metric-label">ROBOTS</span>
+          <strong>13</strong>
+          <p>11 Menagerie + 启元 Q1 + 启元 T1 Pro</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">ACTION LIBRARY</span>
+          <strong>129,514</strong>
+          <p>BONES-SEED clips, robot-conditioned retargeting</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">HELD-OUT EVAL</span>
+          <strong>1,664</strong>
+          <p>13 robots × 128 full-clip physics rollouts</p>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">LIVE RETURN</span>
+          <strong id="metric-live-return">0.0401</strong>
+          <p id="metric-live-caption">+96.5% over warm-start</p>
+        </article>
+      </section>
+
+      <section id="playground" class="section shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">INTERACTIVE ROBOT EXPLORER</p>
+            <h2>选择任意一台机器人</h2>
+          </div>
+          <p class="section-note">
+            用下拉框切换机器人，再切换 warm-start、RL live 与 RL EMA。
+            关节图会同步显示该机器人实际存在的 canonical slots。
+          </p>
+        </div>
+
+        <div class="playground-grid">
+          <aside class="panel selector-panel">
+            <div class="field">
+              <label for="robot-select">机器人型号</label>
+              <div class="select-wrap">
+                <select id="robot-select" aria-label="选择机器人"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="policy-select">策略版本</label>
+              <div class="select-wrap">
+                <select id="policy-select" aria-label="选择策略版本">
+                  <option value="warm_start">
+                    Warm-start · 监督动作先验
+                  </option>
+                  <option value="live">RL live · 实时策略权重</option>
+                  <option value="ema">RL EMA · 指数滑动平均</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="selector-rule"></div>
+            <dl class="robot-facts">
+              <div>
+                <dt>来源</dt>
+                <dd id="robot-source">—</dd>
+              </div>
+              <div>
+                <dt>可执行自由度</dt>
+                <dd id="robot-dofs">—</dd>
+              </div>
+              <div>
+                <dt>站立高度</dt>
+                <dd id="robot-height">—</dd>
+              </div>
+              <div>
+                <dt>整机质量</dt>
+                <dd id="robot-mass">—</dd>
+              </div>
+              <div>
+                <dt>许可 / 来源说明</dt>
+                <dd id="robot-license">—</dd>
+              </div>
+            </dl>
+
+            <a
+              class="button button-primary button-wide"
+              id="weight-link"
+              target="_blank"
+              rel="noreferrer"
+            >
+              下载当前策略权重 ↗
+            </a>
+            <p class="microcopy" id="weight-file">weights/unimimicnow_rl_policy.pt</p>
+          </aside>
+
+          <article class="panel morphology-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker" id="robot-group">—</span>
+                <h3 id="robot-title">启元 Q1</h3>
+              </div>
+              <span class="status-pill">Robot ID <b id="robot-id">11</b></span>
+            </div>
+
+            <div class="morphology-stage">
+              <svg
+                class="morphology-svg"
+                viewBox="0 0 320 300"
+                role="img"
+                aria-label="Canonical 32-slot humanoid joint map"
+              >
+                <g class="skeleton">
+                  <line x1="160" y1="28" x2="160" y2="72"></line>
+                  <line x1="160" y1="72" x2="160" y2="145"></line>
+                  <line x1="142" y1="88" x2="112" y2="92"></line>
+                  <line x1="112" y1="92" x2="90" y2="128"></line>
+                  <line x1="90" y1="128" x2="72" y2="170"></line>
+                  <line x1="178" y1="88" x2="208" y2="92"></line>
+                  <line x1="208" y1="92" x2="230" y2="128"></line>
+                  <line x1="230" y1="128" x2="248" y2="170"></line>
+                  <line x1="148" y1="145" x2="137" y2="202"></line>
+                  <line x1="137" y1="202" x2="133" y2="255"></line>
+                  <line x1="172" y1="145" x2="183" y2="202"></line>
+                  <line x1="183" y1="202" x2="187" y2="255"></line>
+                  <line x1="128" y1="260" x2="142" y2="260"></line>
+                  <line x1="178" y1="260" x2="192" y2="260"></line>
+                </g>
+
+                <!-- left leg: 0–5 -->
+                <circle class="joint-dot" data-slot="0" cx="140" cy="151" r="5"><title>left hip yaw</title></circle>
+                <circle class="joint-dot" data-slot="1" cx="150" cy="151" r="5"><title>left hip roll</title></circle>
+                <circle class="joint-dot" data-slot="2" cx="147" cy="163" r="5"><title>left hip pitch</title></circle>
+                <circle class="joint-dot" data-slot="3" cx="136" cy="205" r="5"><title>left knee</title></circle>
+                <circle class="joint-dot" data-slot="4" cx="127" cy="250" r="5"><title>left ankle pitch</title></circle>
+                <circle class="joint-dot" data-slot="5" cx="140" cy="250" r="5"><title>left ankle roll</title></circle>
+
+                <!-- right leg: 6–11 -->
+                <circle class="joint-dot" data-slot="6" cx="174" cy="151" r="5"><title>right hip yaw</title></circle>
+                <circle class="joint-dot" data-slot="7" cx="184" cy="151" r="5"><title>right hip roll</title></circle>
+                <circle class="joint-dot" data-slot="8" cx="177" cy="163" r="5"><title>right hip pitch</title></circle>
+                <circle class="joint-dot" data-slot="9" cx="184" cy="205" r="5"><title>right knee</title></circle>
+                <circle class="joint-dot" data-slot="10" cx="180" cy="250" r="5"><title>right ankle pitch</title></circle>
+                <circle class="joint-dot" data-slot="11" cx="193" cy="250" r="5"><title>right ankle roll</title></circle>
+
+                <!-- waist: 12–14 -->
+                <circle class="joint-dot" data-slot="12" cx="150" cy="120" r="5"><title>waist yaw</title></circle>
+                <circle class="joint-dot" data-slot="13" cx="160" cy="113" r="5"><title>waist roll</title></circle>
+                <circle class="joint-dot" data-slot="14" cx="170" cy="120" r="5"><title>waist pitch</title></circle>
+
+                <!-- left arm: 15–21 -->
+                <circle class="joint-dot" data-slot="15" cx="129" cy="84" r="5"><title>left shoulder pitch</title></circle>
+                <circle class="joint-dot" data-slot="16" cx="116" cy="80" r="5"><title>left shoulder roll</title></circle>
+                <circle class="joint-dot" data-slot="17" cx="117" cy="96" r="5"><title>left shoulder yaw</title></circle>
+                <circle class="joint-dot" data-slot="18" cx="90" cy="131" r="5"><title>left elbow</title></circle>
+                <circle class="joint-dot" data-slot="19" cx="72" cy="166" r="5"><title>left wrist roll</title></circle>
+                <circle class="joint-dot" data-slot="20" cx="62" cy="174" r="5"><title>left wrist pitch</title></circle>
+                <circle class="joint-dot" data-slot="21" cx="72" cy="183" r="5"><title>left wrist yaw</title></circle>
+
+                <!-- right arm: 22–28 -->
+                <circle class="joint-dot" data-slot="22" cx="191" cy="84" r="5"><title>right shoulder pitch</title></circle>
+                <circle class="joint-dot" data-slot="23" cx="204" cy="80" r="5"><title>right shoulder roll</title></circle>
+                <circle class="joint-dot" data-slot="24" cx="203" cy="96" r="5"><title>right shoulder yaw</title></circle>
+                <circle class="joint-dot" data-slot="25" cx="230" cy="131" r="5"><title>right elbow</title></circle>
+                <circle class="joint-dot" data-slot="26" cx="248" cy="166" r="5"><title>right wrist roll</title></circle>
+                <circle class="joint-dot" data-slot="27" cx="258" cy="174" r="5"><title>right wrist pitch</title></circle>
+                <circle class="joint-dot" data-slot="28" cx="248" cy="183" r="5"><title>right wrist yaw</title></circle>
+
+                <!-- head: 29–31 -->
+                <circle class="joint-dot" data-slot="29" cx="149" cy="34" r="5"><title>head yaw</title></circle>
+                <circle class="joint-dot" data-slot="30" cx="160" cy="34" r="5"><title>head roll</title></circle>
+                <circle class="joint-dot" data-slot="31" cx="171" cy="34" r="5"><title>head pitch</title></circle>
+              </svg>
+
+              <div class="morphology-legend">
+                <span><i class="legend-dot active"></i>当前机器人可执行槽位</span>
+                <span><i class="legend-dot inactive"></i>被 action mask 屏蔽</span>
+              </div>
+            </div>
+
+            <div class="morphology-footer">
+              <div>
+                <span>共享动作头</span>
+                <strong>32 canonical slots</strong>
+              </div>
+              <div>
+                <span>当前有效通道</span>
+                <strong id="mask-count">22 / 32</strong>
+              </div>
+              <div>
+                <span>输入条件</span>
+                <strong>robot_id → embedding</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel comparison-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">CLOSED-LOOP COMPARISON</span>
+                <h3>三种策略，同一批动作</h3>
+              </div>
+              <span class="delta-badge" id="return-delta">+0.0%</span>
+            </div>
+
+            <div class="policy-cards">
+              <button class="policy-card" data-policy="warm_start">
+                <span>Warm-start</span>
+                <strong data-value="warm_start">—</strong>
+                <small>监督动作先验</small>
+              </button>
+              <button class="policy-card" data-policy="live">
+                <span>RL live</span>
+                <strong data-value="live">—</strong>
+                <small>最终在线权重</small>
+              </button>
+              <button class="policy-card" data-policy="ema">
+                <span>RL EMA</span>
+                <strong data-value="ema">—</strong>
+                <small>平滑交付权重</small>
+              </button>
+            </div>
+
+            <div class="bar-chart" aria-label="Policy comparison chart">
+              <div class="chart-heading">
+                <span>Normalized return</span>
+                <span>越高越好</span>
+              </div>
+              <div class="bar-row" data-metric="normalized_return">
+                <span class="bar-label">Warm-start</span>
+                <div class="bar-track"><i data-bar="warm_start"></i></div>
+                <b data-number="warm_start">—</b>
+              </div>
+              <div class="bar-row" data-metric="normalized_return">
+                <span class="bar-label">RL live</span>
+                <div class="bar-track"><i data-bar="live"></i></div>
+                <b data-number="live">—</b>
+              </div>
+              <div class="bar-row" data-metric="normalized_return">
+                <span class="bar-label">RL EMA</span>
+                <div class="bar-track"><i data-bar="ema"></i></div>
+                <b data-number="ema">—</b>
+              </div>
+
+              <div class="chart-heading chart-heading-second">
+                <span>Mean clip survival fraction</span>
+                <span>越高越好</span>
+              </div>
+              <div class="bar-row" data-metric="mean_survival_fraction">
+                <span class="bar-label">Warm-start</span>
+                <div class="bar-track"><i data-bar="warm_start"></i></div>
+                <b data-number="warm_start">—</b>
+              </div>
+              <div class="bar-row" data-metric="mean_survival_fraction">
+                <span class="bar-label">RL live</span>
+                <div class="bar-track"><i data-bar="live"></i></div>
+                <b data-number="live">—</b>
+              </div>
+              <div class="bar-row" data-metric="mean_survival_fraction">
+                <span class="bar-label">RL EMA</span>
+                <div class="bar-track"><i data-bar="ema"></i></div>
+                <b data-number="ema">—</b>
+              </div>
+            </div>
+
+            <div class="selected-metric-grid">
+              <div>
+                <span>当前策略 early failure</span>
+                <strong id="selected-failure">—</strong>
+              </div>
+              <div>
+                <span>平均完整片段步数</span>
+                <strong id="selected-steps">—</strong>
+              </div>
+              <div>
+                <span>P10–P90 return</span>
+                <strong id="selected-range">—</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="results" class="section shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">REAL-PHYSICS HELD-OUT EVALUATION</p>
+            <h2>从动作先验到闭环控制</h2>
+          </div>
+          <p class="section-note">
+            每个机器人在同一批 128 个完整 held-out BONES-SEED 动作上，用
+            Newton / MuJoCo-Warp 物理从第一帧运行；三种策略共享初态、观测
+            协议与终止条件。
+          </p>
+        </div>
+
+        <figure class="plot-card">
+          <img
+            src="rl_per_robot_eval.png"
+            alt="Per-robot held-out normalized return comparison"
+          />
+          <figcaption>
+            左图为 normalized return；右图是实际跑完整段动作的比例（mean
+            survival fraction）。多数策略仍会提前终止，但这个指标能更清楚地区分提升。
+          </figcaption>
+        </figure>
+
+        <div class="table-card">
+          <div class="table-card-head">
+            <div>
+              <h3>13 台机器人完整对比</h3>
+              <p>点击任意一行，会自动回到上方切换该机器人。</p>
+            </div>
+            <span class="table-chip">RL live vs warm-start</span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>机器人</th>
+                  <th>DoF</th>
+                  <th>Warm return</th>
+                  <th>Live return</th>
+                  <th>EMA return</th>
+                  <th>Live Δ</th>
+                  <th>Live survival fraction</th>
+                </tr>
+              </thead>
+              <tbody id="robot-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="rl" class="section shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MIMICNOW-RL PIPELINE</p>
+            <h2>共享世界模型，真实物理闭环</h2>
+          </div>
+          <p class="section-note">
+            不是单步监督拟合，而是采集真实 transition、拟合多步动力学、
+            在想象 rollout 中做 BPTT，再用 twin critic 的 ordered λ-return
+            训练价值函数。
+          </p>
+        </div>
+
+        <div class="pipeline">
+          <article>
+            <span>01</span>
+            <h3>真实物理采集</h3>
+            <p>
+              128 并行 Newton worlds，半数为带噪探索，半数为确定性采集；
+              transition 跨机器人写入同一个 host replay。
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Robot-conditioned world model</h3>
+            <p>
+              半隐式 0.625 积分、running normalization、robot embedding
+              与 32 槽 mask；训练 8 步自回归窗口。
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Imagined BPTT actor</h3>
+            <p>
+              从 replay 重建真实 10 帧观测历史，在冻结的 world model 中
+              rollout 8 步，优化跟踪回报、软存活与可容许性 barrier。
+            </p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Twin critic & exam</h3>
+            <p>
+              twin critic 拟合 ordered λ-return；world-model exam 和
+              hard-fragment Thompson reset 把失败片段持续送回复习池。
+            </p>
+          </article>
+        </div>
+
+        <div class="training-layout">
+          <figure class="plot-card training-plot">
+            <img
+              src="rl_training_curve.png"
+              alt="MimicNow-RL training curves"
+            />
+            <figcaption>
+              正式本地训练：1,040 次更新、4,160 vector steps、
+              532,480 环境步、870.7 秒（RTX 5060 Ti 16 GB）。
+            </figcaption>
+          </figure>
+          <div class="panel training-facts">
+            <h3>实际训练配置</h3>
+            <dl>
+              <div><dt>并行环境</dt><dd>128</dd></div>
+              <div><dt>机器人 block</dt><dd>13 × 80 iterations</dd></div>
+              <div><dt>每轮真实向量步</dt><dd>4</dd></div>
+              <div><dt>World-model 预训练</dt><dd>每台 80 extra batches</dd></div>
+              <div><dt>WM batch × window</dt><dd>256 × 8</dd></div>
+              <div><dt>Policy imagination</dt><dd>batch 64 × horizon 8</dd></div>
+              <div><dt>Policy / WM / critic LR</dt><dd>3e-6 / 5e-5 / 5e-5</dd></div>
+              <div><dt>保护机制</dt><dd>pseudo-Huber、finite gate、EMA</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits" class="section shell">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HONEST BOUNDARIES</p>
+            <h2>已经完成什么，还差什么</h2>
+          </div>
+        </div>
+        <div class="limit-grid">
+          <article class="limit-card good">
+            <span>已实测</span>
+            <h3>完整共享 RL 链路</h3>
+            <p>
+              13 套 USD 物理资产、共享 replay、world model、critic、
+              actor BPTT、exam、hard reset、EMA 与 checkpoint 均已跑通。
+            </p>
+          </article>
+          <article class="limit-card good">
+            <span>已实测</span>
+            <h3>闭环回报显著提升</h3>
+            <p>
+              held-out 1,664 个完整动作上，live normalized return
+              平均提升约 96.5%，13 台中有 12 台提升。
+            </p>
+          </article>
+          <article class="limit-card warn">
+            <span>当前边界</span>
+            <h3>仍不是全库零失败</h3>
+            <p>
+              训练预算为 53.2 万环境步，不等于原论文单 G1 的 5,500 万步；
+              多数完整片段仍会提前失败。
+            </p>
+          </article>
+          <article class="limit-card warn">
+            <span>当前边界</span>
+            <h3>想象碰撞使用代理代价</h3>
+            <p>
+              真实物理开启 self-collision；world model 内部尚用关节限位与
+              action-rate barrier，而不是逐机器人精确 capsule clearance。
+            </p>
+          </article>
+          <article class="limit-card warn">
+            <span>当前边界</span>
+            <h3>T1 轮端通道仍为位置目标</h3>
+            <p>
+              启元 T1 Pro 的 2 个轮电机在本通用环境中仍通过 position-target
+              通道控制，真机需要专门的速度 / torque adapter。
+            </p>
+          </article>
+          <article class="limit-card warn">
+            <span>下一步</span>
+            <h3>扩大预算与并行规模</h3>
+            <p>
+              继续增加每台机器人步数、精确自碰撞 SDF、真机域随机化，
+              并补每个机器人的最终策略视频。
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <div>
+          <strong>Uni-MimicNow-Community</strong>
+          <p>13 heterogeneous humanoids, one robot-conditioned RL policy.</p>
+        </div>
+        <div class="footer-links">
+          <a id="footer-repo" target="_blank" rel="noreferrer">GitHub</a>
+          <a
+            href="https://mimicnow.github.io"
+            target="_blank"
+            rel="noreferrer"
+          >MimicNow</a>
+          <a
+            href="https://github.com/google-deepmind/mujoco_menagerie"
+            target="_blank"
+            rel="noreferrer"
+          >MuJoCo Menagerie</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="rl_data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

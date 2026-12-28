@@ -1,0 +1,1041 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "adam_lite"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "adam_lite"
+{
+    def Scope "Physics"
+    {
+        def Material "PhysicsMaterial" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "NewtonMaterialAPI"]
+        )
+        {
+            float newton:contactDamping = 100
+            float newton:contactStiffness = 2500
+            float newton:rollingFriction = 0.0001
+            float newton:torsionalFriction = 0.005
+            float physics:dynamicFriction = 1
+            float physics:staticFriction = 1
+        }
+
+        def MjcActuator "hipPitch_Left"
+        {
+            uniform double mjc:ctrlRange:max = 230
+            uniform double mjc:ctrlRange:min = -230
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchLeft/hipPitch_Left>
+        }
+
+        def MjcActuator "hipRoll_Left"
+        {
+            uniform double mjc:ctrlRange:max = 160
+            uniform double mjc:ctrlRange:min = -160
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/hipRoll_Left>
+        }
+
+        def MjcActuator "hipYaw_Left"
+        {
+            uniform double mjc:ctrlRange:max = 105
+            uniform double mjc:ctrlRange:min = -105
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft/hipYaw_Left>
+        }
+
+        def MjcActuator "kneePitch_Left"
+        {
+            uniform double mjc:ctrlRange:max = 230
+            uniform double mjc:ctrlRange:min = -230
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft/shinLeft/kneePitch_Left>
+        }
+
+        def MjcActuator "anklePitch_Left"
+        {
+            uniform double mjc:ctrlRange:max = 40
+            uniform double mjc:ctrlRange:min = -40
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft/shinLeft/anklePitchLeft/anklePitch_Left>
+        }
+
+        def MjcActuator "ankleRoll_Left"
+        {
+            uniform double mjc:ctrlRange:max = 12
+            uniform double mjc:ctrlRange:min = -12
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft/shinLeft/anklePitchLeft/toeLeft/ankleRoll_Left>
+        }
+
+        def MjcActuator "hipPitch_Right"
+        {
+            uniform double mjc:ctrlRange:max = 230
+            uniform double mjc:ctrlRange:min = -230
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchRight/hipPitch_Right>
+        }
+
+        def MjcActuator "hipRoll_Right"
+        {
+            uniform double mjc:ctrlRange:max = 160
+            uniform double mjc:ctrlRange:min = -160
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/hipRoll_Right>
+        }
+
+        def MjcActuator "hipYaw_Right"
+        {
+            uniform double mjc:ctrlRange:max = 105
+            uniform double mjc:ctrlRange:min = -105
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight/hipYaw_Right>
+        }
+
+        def MjcActuator "kneePitch_Right"
+        {
+            uniform double mjc:ctrlRange:max = 230
+            uniform double mjc:ctrlRange:min = -230
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight/shinRight/kneePitch_Right>
+        }
+
+        def MjcActuator "anklePitch_Right"
+        {
+            uniform double mjc:ctrlRange:max = 40
+            uniform double mjc:ctrlRange:min = -40
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight/shinRight/anklePitchRight/anklePitch_Right>
+        }
+
+        def MjcActuator "ankleRoll_Right"
+        {
+            uniform double mjc:ctrlRange:max = 12
+            uniform double mjc:ctrlRange:min = -12
+            rel mjc:target = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight/shinRight/anklePitchRight/toeRight/ankleRoll_Right>
+        }
+
+        def MjcActuator "waistRoll"
+        {
+            uniform double mjc:ctrlRange:max = 110
+            uniform double mjc:ctrlRange:min = -110
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistRoll>
+        }
+
+        def MjcActuator "waistPitch"
+        {
+            uniform double mjc:ctrlRange:max = 110
+            uniform double mjc:ctrlRange:min = -110
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/waistPitch>
+        }
+
+        def MjcActuator "waistYaw"
+        {
+            uniform double mjc:ctrlRange:max = 110
+            uniform double mjc:ctrlRange:min = -110
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/waistYaw>
+        }
+
+        def MjcActuator "shoulderPitch_Left"
+        {
+            uniform double mjc:ctrlRange:max = 65
+            uniform double mjc:ctrlRange:min = -65
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderPitch_Left>
+        }
+
+        def MjcActuator "shoulderRoll_Left"
+        {
+            uniform double mjc:ctrlRange:max = 65
+            uniform double mjc:ctrlRange:min = -65
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft/shoulderRoll_Left>
+        }
+
+        def MjcActuator "shoulderYaw_Left"
+        {
+            uniform double mjc:ctrlRange:max = 65
+            uniform double mjc:ctrlRange:min = -65
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft/shoulderYawLeft/shoulderYaw_Left>
+        }
+
+        def MjcActuator "elbow_Left"
+        {
+            uniform double mjc:ctrlRange:max = 30
+            uniform double mjc:ctrlRange:min = -30
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft/shoulderYawLeft/elbowLeft/elbow_Left>
+        }
+
+        def MjcActuator "wristYaw_Left"
+        {
+            uniform double mjc:ctrlRange:max = 6.4
+            uniform double mjc:ctrlRange:min = -6.4
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft/shoulderYawLeft/elbowLeft/wristYawLeft/wristYaw_Left>
+        }
+
+        def MjcActuator "shoulderPitch_Right"
+        {
+            uniform double mjc:ctrlRange:max = 65
+            uniform double mjc:ctrlRange:min = -65
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderPitch_Right>
+        }
+
+        def MjcActuator "shoulderRoll_Right"
+        {
+            uniform double mjc:ctrlRange:max = 65
+            uniform double mjc:ctrlRange:min = -65
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight/shoulderRoll_Right>
+        }
+
+        def MjcActuator "shoulderYaw_Right"
+        {
+            uniform double mjc:ctrlRange:max = 65
+            uniform double mjc:ctrlRange:min = -65
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight/shoulderYawRight/shoulderYaw_Right>
+        }
+
+        def MjcActuator "elbow_Right"
+        {
+            uniform double mjc:ctrlRange:max = 30
+            uniform double mjc:ctrlRange:min = -30
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight/shoulderYawRight/elbowRight/elbow_Right>
+        }
+
+        def MjcActuator "wristYaw_Right"
+        {
+            uniform double mjc:ctrlRange:max = 6.4
+            uniform double mjc:ctrlRange:min = -6.4
+            rel mjc:target = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight/shoulderYawRight/elbowRight/wristYawRight/wristYaw_Right>
+        }
+    }
+
+    def "Geometry"
+    {
+        def "pelvis" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI"]
+        )
+        {
+            uniform bool newton:jointsAddMobility = 1
+            point3f physics:centerOfMass = (-0.00120281, -0.00000119, -0.00802155)
+            float3 physics:diagonalInertia = (0.0751974, 0.068395, 0.0375323)
+            float physics:mass = 10.1873
+            quatf physics:principalAxes = (0.49848828, 0.49834028, -0.5016683, 0.5014933)
+
+            over "Cylinder" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                uniform int mjc:group = 3
+                uniform double[] mjc:solref = [0.02, 1]
+                float newton:contactGap = 0
+                float physics:density = 1000
+            }
+
+            over "imu" (
+                prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+            )
+            {
+                uniform int mjc:group = 4
+            }
+
+            def "hipPitchLeft" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.0581819, 0.0588948, -0.00031205)
+                float3 physics:diagonalInertia = (0.00511936, 0.00508028, 0.00314942)
+                float physics:mass = 2.15125
+                quatf physics:principalAxes = (0.25419313, 0.3766862, 0.6065303, 0.6523913)
+
+                def PhysicsRevoluteJoint "hipPitch_Left" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 230
+                    uniform double mjc:actuatorfrcrange:min = -230
+                    uniform token physics:axis = "Y"
+                    rel physics:body0 = </adam_lite/Geometry/pelvis>
+                    rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchLeft>
+                    point3f physics:localPos0 = (0, 0.096192, -0.033241)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0.9537163, -0.30070794, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -119.74818
+                    float physics:upperLimit = 119.74818
+                }
+
+                def "hipRollLeft" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.0399541, -0.00011618, -0.011021)
+                    float3 physics:diagonalInertia = (0.001475, 0.001371, 0.00131215)
+                    float physics:mass = 1.29422
+                    quatf physics:principalAxes = (-0.106212966, 0.5355638, 0.044111986, 0.8366267)
+
+                    def PhysicsRevoluteJoint "hipRoll_Left" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 160
+                        uniform double mjc:actuatorfrcrange:min = -160
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </adam_lite/Geometry/pelvis/hipPitchLeft>
+                        rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft>
+                        point3f physics:localPos0 = (-0.0255, 0.069, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0.9537163, 0.30070794, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -44.69071
+                        float physics:upperLimit = 89.95438
+                    }
+
+                    def "thighLeft" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0.00331195, -0.0111247, -0.135198)
+                        float3 physics:diagonalInertia = (0.0628071, 0.056896, 0.0145546)
+                        float physics:mass = 6.6475
+                        quatf physics:principalAxes = (0.67518306, 0.05073971, -0.028677104, 0.73534405)
+
+                        def PhysicsRevoluteJoint "hipYaw_Left" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 105
+                            uniform double mjc:actuatorfrcrange:min = -105
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft>
+                            rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft>
+                            point3f physics:localPos0 = (0.044, 0, -0.0525)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -44.69071
+                            float physics:upperLimit = 44.69071
+                        }
+
+                        def "shinLeft" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.00080913, 0.00097265, -0.145408)
+                            float3 physics:diagonalInertia = (0.0194116, 0.0193296, 0.00136517)
+                            float physics:mass = 2.19866
+                            quatf physics:principalAxes = (0.6612004, -0.0030180018, -0.005843833, 0.7501805)
+
+                            over "Box" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                                uniform int mjc:group = 3
+                                uniform double[] mjc:solref = [0.02, 1]
+                                float newton:contactGap = 0
+                                float physics:density = 1000
+                            }
+
+                            def PhysicsRevoluteJoint "kneePitch_Left" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 230
+                                uniform double mjc:actuatorfrcrange:min = -230
+                                uniform token physics:axis = "Y"
+                                rel physics:body0 = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft>
+                                rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft/shinLeft>
+                                point3f physics:localPos0 = (0, -0.0355, -0.369)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = -5.15662
+                                float physics:upperLimit = 137.50987
+                            }
+
+                            def "anklePitchLeft" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (0, 0, 0)
+                                float3 physics:diagonalInertia = (0.00000323, 0.00000323, 0.0000021)
+                                float physics:mass = 0.031
+                                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                                def PhysicsRevoluteJoint "anklePitch_Left" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 40
+                                    uniform double mjc:actuatorfrcrange:min = -40
+                                    float newton:armature = 0.001
+                                    uniform token physics:axis = "Y"
+                                    rel physics:body0 = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft/shinLeft>
+                                    rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft/shinLeft/anklePitchLeft>
+                                    point3f physics:localPos0 = (0, 0, -0.37)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -57.29578
+                                    float physics:upperLimit = 20.053522
+                                }
+
+                                def "toeLeft" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (0.0370066, -0.00002063, -0.0419868)
+                                    float3 physics:diagonalInertia = (0.00159292, 0.00152195, 0.000273726)
+                                    float physics:mass = 0.4758
+                                    quatf physics:principalAxes = (0.004694691, 0.6739631, -0.0029481405, 0.73874414)
+
+                                    over "toe1_left" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.02, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    over "toe2_left" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.02, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    def PhysicsRevoluteJoint "ankleRoll_Left" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 12
+                                        uniform double mjc:actuatorfrcrange:min = -12
+                                        uniform token physics:axis = "X"
+                                        rel physics:body0 = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft/shinLeft/anklePitchLeft>
+                                        rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchLeft/hipRollLeft/thighLeft/shinLeft/anklePitchLeft/toeLeft>
+                                        point3f physics:localPos0 = (0, 0, 0)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -20.001957
+                                        float physics:upperLimit = 20.001957
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            def "hipPitchRight" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (-0.0581816, -0.0588696, -0.00032981)
+                float3 physics:diagonalInertia = (0.0051141, 0.0050828, 0.00314994)
+                float physics:mass = 2.15124
+                quatf physics:principalAxes = (0.64863074, 0.61193573, 0.36799487, 0.2634249)
+
+                def PhysicsRevoluteJoint "hipPitch_Right" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 230
+                    uniform double mjc:actuatorfrcrange:min = -230
+                    uniform token physics:axis = "Y"
+                    rel physics:body0 = </adam_lite/Geometry/pelvis>
+                    rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchRight>
+                    point3f physics:localPos0 = (0, -0.096192, -0.033241)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (0.9537163, 0.30070794, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -119.74818
+                    float physics:upperLimit = 119.74818
+                }
+
+                def "hipRollRight" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.0398817, 0.00011594, -0.0110209)
+                    float3 physics:diagonalInertia = (0.00147637, 0.00137013, 0.00131019)
+                    float physics:mass = 1.29423
+                    quatf physics:principalAxes = (0.102657005, 0.53073806, -0.041491903, 0.84027207)
+
+                    def PhysicsRevoluteJoint "hipRoll_Right" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 160
+                        uniform double mjc:actuatorfrcrange:min = -160
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </adam_lite/Geometry/pelvis/hipPitchRight>
+                        rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight>
+                        point3f physics:localPos0 = (-0.0255, -0.069, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (0.9537163, -0.30070794, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -89.95438
+                        float physics:upperLimit = 44.69071
+                    }
+
+                    def "thighRight" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0.00332701, 0.0111027, -0.13529)
+                        float3 physics:diagonalInertia = (0.0630598, 0.0571586, 0.0145332)
+                        float physics:mass = 6.64755
+                        quatf physics:principalAxes = (0.7342682, -0.028584108, 0.05022671, 0.6763952)
+
+                        def PhysicsRevoluteJoint "hipYaw_Right" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 105
+                            uniform double mjc:actuatorfrcrange:min = -105
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight>
+                            rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight>
+                            point3f physics:localPos0 = (0.044, 0, -0.0525)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -44.69071
+                            float physics:upperLimit = 44.69071
+                        }
+
+                        def "shinRight" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.00079979, -0.00097288, -0.146351)
+                            float3 physics:diagonalInertia = (0.0198783, 0.0197996, 0.00136891)
+                            float physics:mass = 2.20809
+                            quatf physics:principalAxes = (0.7505513, -0.0057419823, -0.0028110412, 0.6607813)
+
+                            over "Box" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                                uniform int mjc:group = 3
+                                uniform double[] mjc:solref = [0.02, 1]
+                                float newton:contactGap = 0
+                                float physics:density = 1000
+                            }
+
+                            def PhysicsRevoluteJoint "kneePitch_Right" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 230
+                                uniform double mjc:actuatorfrcrange:min = -230
+                                uniform token physics:axis = "Y"
+                                rel physics:body0 = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight>
+                                rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight/shinRight>
+                                point3f physics:localPos0 = (0, 0.0355, -0.369)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = -5.15662
+                                float physics:upperLimit = 137.50987
+                            }
+
+                            def "anklePitchRight" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (0, 0, 0)
+                                float3 physics:diagonalInertia = (0.00000323, 0.00000323, 0.0000021)
+                                float physics:mass = 0.031
+                                quatf physics:principalAxes = (1, 0, 0, 0)
+
+                                def PhysicsRevoluteJoint "anklePitch_Right" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 40
+                                    uniform double mjc:actuatorfrcrange:min = -40
+                                    float newton:armature = 0.001
+                                    uniform token physics:axis = "Y"
+                                    rel physics:body0 = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight/shinRight>
+                                    rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight/shinRight/anklePitchRight>
+                                    point3f physics:localPos0 = (0, 0, -0.37)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -57.29578
+                                    float physics:upperLimit = 20.053522
+                                }
+
+                                def "toeRight" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (0.037003, 0.00002151, -0.0419756)
+                                    float3 physics:diagonalInertia = (0.00159272, 0.00152205, 0.000274003)
+                                    float physics:mass = 0.4758
+                                    quatf physics:principalAxes = (-0.004704089, 0.6739198, 0.0029083292, 0.73878384)
+
+                                    over "toe1_right" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.02, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    over "toe2_right" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.02, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    def PhysicsRevoluteJoint "ankleRoll_Right" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 12
+                                        uniform double mjc:actuatorfrcrange:min = -12
+                                        uniform token physics:axis = "X"
+                                        rel physics:body0 = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight/shinRight/anklePitchRight>
+                                        rel physics:body1 = </adam_lite/Geometry/pelvis/hipPitchRight/hipRollRight/thighRight/shinRight/anklePitchRight/toeRight>
+                                        point3f physics:localPos0 = (0, 0, 0)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -20.001957
+                                        float physics:upperLimit = 20.001957
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            def "waistRoll" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.00212014, 0.00212051, 0.0399999)
+                float3 physics:diagonalInertia = (0.0049266, 0.00489447, 0.00200283)
+                float physics:mass = 2.18431
+                quatf physics:principalAxes = (0.92303765, 0.013850096, 0.033499688, -0.38299784)
+
+                def PhysicsRevoluteJoint "waistRoll" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 110
+                    uniform double mjc:actuatorfrcrange:min = -110
+                    uniform token physics:axis = "X"
+                    rel physics:body0 = </adam_lite/Geometry/pelvis>
+                    rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll>
+                    point3f physics:localPos0 = (0, 0, 0.044)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (1, 0, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -29.793806
+                    float physics:upperLimit = 29.793806
+                }
+
+                def "waistPitch" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.00066627, 0.00070478, 0.0250655)
+                    float3 physics:diagonalInertia = (0.00144147, 0.0013606, 0.000609845)
+                    float physics:mass = 0.4987
+                    quatf physics:principalAxes = (0.4902751, 0.5057911, -0.5095431, 0.4941371)
+
+                    def PhysicsRevoluteJoint "waistPitch" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 110
+                        uniform double mjc:actuatorfrcrange:min = -110
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll>
+                        rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch>
+                        point3f physics:localPos0 = (0, 0, 0.08)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -44.69071
+                        float physics:upperLimit = 44.69071
+                    }
+
+                    def "torso" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0.00080019, -0.00003149, 0.183003)
+                        float3 physics:diagonalInertia = (0.199038, 0.161154, 0.0724599)
+                        float physics:mass = 13.286
+                        quatf physics:principalAxes = (0.99989164, -0.00059602875, -0.014710494, 0.0003331879)
+
+                        over "Sphere" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.02, 1]
+                            float newton:contactGap = 0
+                            float physics:density = 1000
+                        }
+
+                        def PhysicsRevoluteJoint "waistYaw" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 110
+                            uniform double mjc:actuatorfrcrange:min = -110
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch>
+                            rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso>
+                            point3f physics:localPos0 = (0, 0.0005, 0.053)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -44.69071
+                            float physics:upperLimit = 44.69071
+                        }
+
+                        def "shoulderPitchLeft" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.00150404, 0.0268884, 0.00010848)
+                            float3 physics:diagonalInertia = (0.000343856, 0.000289125, 0.000170019)
+                            float physics:mass = 0.2031
+                            quatf physics:principalAxes = (-0.010840706, 0.70564437, 0.016533207, 0.70829034)
+
+                            def PhysicsRevoluteJoint "shoulderPitch_Left" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 65
+                                uniform double mjc:actuatorfrcrange:min = -65
+                                uniform token physics:axis = "Y"
+                                rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso>
+                                rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft>
+                                point3f physics:localPos0 = (0, 0.16011, 0.25742)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (0.98480743, 0.17365, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = -154.69861
+                                float physics:upperLimit = 57.29578
+                            }
+
+                            def "shoulderRollLeft" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (-0.0286045, 0.0110425, -0.0140531)
+                                float3 physics:diagonalInertia = (0.000958643, 0.000867101, 0.000403886)
+                                float physics:mass = 0.7248
+                                quatf physics:principalAxes = (0.37673703, -0.14770001, 0.30048004, 0.86369306)
+
+                                over "Cylinder" (
+                                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                                    uniform int mjc:group = 3
+                                    uniform double[] mjc:solref = [0.02, 1]
+                                    float newton:contactGap = 0
+                                    float physics:density = 1000
+                                }
+
+                                def PhysicsRevoluteJoint "shoulderRoll_Left" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 65
+                                    uniform double mjc:actuatorfrcrange:min = -65
+                                    uniform token physics:axis = "X"
+                                    rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft>
+                                    rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft>
+                                    point3f physics:localPos0 = (0.0335, 0.0435, -4.440892e-16)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (0.98480743, -0.17365, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -17.188734
+                                    float physics:upperLimit = 179.90875
+                                }
+
+                                def "shoulderYawLeft" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (-0.00069813, 0.00102049, -0.0684231)
+                                    float3 physics:diagonalInertia = (0.00317999, 0.00310761, 0.000390118)
+                                    float physics:mass = 0.6963
+                                    quatf physics:principalAxes = (0.99975765, -0.017349795, -0.010066996, -0.009076227)
+
+                                    over "Cylinder" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.02, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    def PhysicsRevoluteJoint "shoulderYaw_Left" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 65
+                                        uniform double mjc:actuatorfrcrange:min = -65
+                                        uniform token physics:axis = "Z"
+                                        rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft>
+                                        rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft/shoulderYawLeft>
+                                        point3f physics:localPos0 = (-0.0335, 0.034, -0.0585)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -91.67325
+                                        float physics:upperLimit = 91.67325
+                                    }
+
+                                    def "elbowLeft" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                    )
+                                    {
+                                        point3f physics:centerOfMass = (-0.0216442, 0.0277621, -0.0446964)
+                                        float3 physics:diagonalInertia = (0.000828975, 0.000780354, 0.000400291)
+                                        float physics:mass = 0.854
+                                        quatf physics:principalAxes = (0.8979232, 0.06319431, -0.21078604, -0.38119507)
+
+                                        def PhysicsRevoluteJoint "elbow_Left" (
+                                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:actuatorfrcrange:max = 30
+                                            uniform double mjc:actuatorfrcrange:min = -30
+                                            uniform token physics:axis = "Y"
+                                            rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft/shoulderYawLeft>
+                                            rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft/shoulderYawLeft/elbowLeft>
+                                            point3f physics:localPos0 = (0, -0.0285, -0.20415)
+                                            point3f physics:localPos1 = (0, 0, 0)
+                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                            float physics:lowerLimit = -114.59156
+                                            float physics:upperLimit = 0
+                                        }
+
+                                        def "wristYawLeft" (
+                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                        )
+                                        {
+                                            point3f physics:centerOfMass = (0.00001826, -0.00013856, -0.156089)
+                                            float3 physics:diagonalInertia = (0.00772314, 0.00772306, 0.000299893)
+                                            float physics:mass = 0.7346
+                                            quatf physics:principalAxes = (0.724287, 0.000597867, -0.000753285, 0.689498)
+
+                                            def PhysicsRevoluteJoint "wristYaw_Left" (
+                                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                            )
+                                            {
+                                                uniform double mjc:actuatorfrcrange:max = 6.4
+                                                uniform double mjc:actuatorfrcrange:min = -6.4
+                                                uniform token physics:axis = "Z"
+                                                rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft/shoulderYawLeft/elbowLeft>
+                                                rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchLeft/shoulderRollLeft/shoulderYawLeft/elbowLeft/wristYawLeft>
+                                                point3f physics:localPos0 = (-0.025, 0.0285, -0.0729)
+                                                point3f physics:localPos1 = (0, 0, 0)
+                                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        def "shoulderPitchRight" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.00150404, -0.0268723, 0.00010766)
+                            float3 physics:diagonalInertia = (0.000343746, 0.000289114, 0.00016992)
+                            float physics:mass = 0.2031
+                            quatf physics:principalAxes = (0.010348203, 0.70565224, -0.016172206, 0.70829827)
+
+                            def PhysicsRevoluteJoint "shoulderPitch_Right" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 65
+                                uniform double mjc:actuatorfrcrange:min = -65
+                                uniform token physics:axis = "Y"
+                                rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso>
+                                rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight>
+                                point3f physics:localPos0 = (0, -0.16011, 0.25742)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (0.98480743, -0.17365, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = -154.69861
+                                float physics:upperLimit = 63.025356
+                            }
+
+                            def "shoulderRollRight" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (-0.0286045, -0.0110459, -0.0140499)
+                                float3 physics:diagonalInertia = (0.000958654, 0.000867086, 0.00040393)
+                                float physics:mass = 0.7248
+                                quatf physics:principalAxes = (0.8636712, 0.30066007, -0.14763203, 0.3766701)
+
+                                over "Cylinder" (
+                                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                                    uniform int mjc:group = 3
+                                    uniform double[] mjc:solref = [0.02, 1]
+                                    float newton:contactGap = 0
+                                    float physics:density = 1000
+                                }
+
+                                def PhysicsRevoluteJoint "shoulderRoll_Right" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 65
+                                    uniform double mjc:actuatorfrcrange:min = -65
+                                    uniform token physics:axis = "X"
+                                    rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight>
+                                    rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight>
+                                    point3f physics:localPos0 = (0.0335, -0.0435, -2.220446e-16)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (0.98480743, 0.17365, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -179.90875
+                                    float physics:upperLimit = 17.188734
+                                }
+
+                                def "shoulderYawRight" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (-0.00089274, -0.00096643, -0.0698052)
+                                    float3 physics:diagonalInertia = (0.00304741, 0.00298071, 0.000413386)
+                                    float physics:mass = 0.6963
+                                    quatf physics:principalAxes = (0.9997673, 0.017272906, -0.010035403, 0.008144113)
+
+                                    over "Cylinder" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </adam_lite/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.02, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    def PhysicsRevoluteJoint "shoulderYaw_Right" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 65
+                                        uniform double mjc:actuatorfrcrange:min = -65
+                                        uniform token physics:axis = "Z"
+                                        rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight>
+                                        rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight/shoulderYawRight>
+                                        point3f physics:localPos0 = (-0.0335, -0.034, -0.0585)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -91.67325
+                                        float physics:upperLimit = 91.67325
+                                    }
+
+                                    def "elbowRight" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                    )
+                                    {
+                                        point3f physics:centerOfMass = (-0.0121233, -0.0262957, -0.026584)
+                                        float3 physics:diagonalInertia = (0.00116315, 0.00108042, 0.000405614)
+                                        float physics:mass = 0.854
+                                        quatf physics:principalAxes = (0.9131889, -0.05379379, -0.21306597, 0.34321296)
+
+                                        def PhysicsRevoluteJoint "elbow_Right" (
+                                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:actuatorfrcrange:max = 30
+                                            uniform double mjc:actuatorfrcrange:min = -30
+                                            uniform token physics:axis = "Y"
+                                            rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight/shoulderYawRight>
+                                            rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight/shoulderYawRight/elbowRight>
+                                            point3f physics:localPos0 = (0, 0.0285, -0.20415)
+                                            point3f physics:localPos1 = (0, 0, 0)
+                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                            float physics:lowerLimit = -114.59156
+                                            float physics:upperLimit = 0
+                                        }
+
+                                        def "wristYawRight" (
+                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                        )
+                                        {
+                                            point3f physics:centerOfMass = (0.0000164, 0.00018166, -0.177952)
+                                            float3 physics:diagonalInertia = (0.00788006, 0.00787989, 0.000312547)
+                                            float physics:mass = 0.7346
+                                            quatf physics:principalAxes = (0.6984723, -0.00081683235, 0.0006458193, 0.7156363)
+
+                                            def PhysicsRevoluteJoint "wristYaw_Right" (
+                                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                            )
+                                            {
+                                                uniform double mjc:actuatorfrcrange:max = 6.4
+                                                uniform double mjc:actuatorfrcrange:min = -6.4
+                                                uniform token physics:axis = "Z"
+                                                rel physics:body0 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight/shoulderYawRight/elbowRight>
+                                                rel physics:body1 = </adam_lite/Geometry/pelvis/waistRoll/waistPitch/torso/shoulderPitchRight/shoulderRollRight/shoulderYawRight/elbowRight/wristYawRight>
+                                                point3f physics:localPos0 = (-0.025, -0.0285, -0.0729)
+                                                point3f physics:localPos1 = (0, 0, 0)
+                                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["NewtonSceneAPI", "MjcSceneAPI"]
+)
+{
+    uniform token mjc:compiler:angle = "radian"
+    uniform int newton:maxSolverIterations = 100
+    uniform int newton:timeStepsPerSecond = 500
+    vector3f physics:gravityDirection = (0, 0, -1)
+    float physics:gravityMagnitude = 9.81
+}
+

@@ -225,6 +225,10 @@ def _extract(robot, model_path, mapping, license_name, source, known_defaults=No
             "canonical_limit": [min(ca, cb), max(ca, cb)],
             "ctrl_limited": bool(m.actuator_ctrllimited[actuator_id]),
             "ctrl_range": m.actuator_ctrlrange[actuator_id].tolist(),
+            "force_limited": bool(m.actuator_forcelimited[actuator_id]),
+            "force_range": m.actuator_forcerange[actuator_id].tolist(),
+            "joint_force_limited": bool(m.jnt_actfrclimited[joint_id]),
+            "joint_force_range": m.jnt_actfrcrange[joint_id].tolist(),
         })
     height = float(root_height if root_height is not None else default_qpos[2])
     mass = float(m.body_subtreemass[1])

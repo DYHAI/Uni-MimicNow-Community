@@ -1,0 +1,156 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "berkeley_humanoid"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "berkeley_humanoid"
+{
+    def Scope "Materials"
+    {
+        def Material "metal" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/metal>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "torso"
+        {
+            over "torso" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </berkeley_humanoid/Materials/metal>
+            }
+
+            over "ll_hr"
+            {
+                over "ll_hr" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </berkeley_humanoid/Materials/metal>
+                }
+
+                over "ll_haa"
+                {
+                    over "ll_haa" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </berkeley_humanoid/Materials/metal>
+                    }
+
+                    over "ll_hfe"
+                    {
+                        over "ll_hfe" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </berkeley_humanoid/Materials/metal>
+                        }
+
+                        over "ll_kfe"
+                        {
+                            over "ll_kfe" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </berkeley_humanoid/Materials/metal>
+                            }
+
+                            over "ll_ffe"
+                            {
+                                over "ll_ffe" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </berkeley_humanoid/Materials/metal>
+                                }
+
+                                over "ll_faa"
+                                {
+                                    over "ll_faa" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </berkeley_humanoid/Materials/metal>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "lr_hr"
+            {
+                over "lr_hr" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </berkeley_humanoid/Materials/metal>
+                }
+
+                over "lr_haa"
+                {
+                    over "lr_haa" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </berkeley_humanoid/Materials/metal>
+                    }
+
+                    over "lr_hfe"
+                    {
+                        over "lr_hfe" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </berkeley_humanoid/Materials/metal>
+                        }
+
+                        over "lr_kfe"
+                        {
+                            over "lr_kfe" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </berkeley_humanoid/Materials/metal>
+                            }
+
+                            over "lr_ffe"
+                            {
+                                over "lr_ffe" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </berkeley_humanoid/Materials/metal>
+                                }
+
+                                over "lr_faa"
+                                {
+                                    over "lr_faa" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </berkeley_humanoid/Materials/metal>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

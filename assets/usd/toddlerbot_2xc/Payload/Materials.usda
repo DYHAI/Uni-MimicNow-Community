@@ -1,0 +1,820 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "toddlerbot_2xc"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "toddlerbot_2xc"
+{
+    def Scope "Materials"
+    {
+        def Material "torso_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/torso_visual_material>
+        )
+        {
+        }
+
+        def Material "neck_yaw_gear_drive_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/neck_yaw_gear_drive_visual_material>
+        )
+        {
+        }
+
+        def Material "neck_yaw_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/neck_yaw_link_visual_material>
+        )
+        {
+        }
+
+        def Material "head_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/head_visual_material>
+        )
+        {
+        }
+
+        def Material "neck_pitch_plate_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/neck_pitch_plate_visual_material>
+        )
+        {
+        }
+
+        def Material "neck_rod_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/neck_rod_visual_material>
+        )
+        {
+        }
+
+        def Material "neck_rod_2_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/neck_rod_2_visual_material>
+        )
+        {
+        }
+
+        def Material "waist_gears_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/waist_gears_visual_material>
+        )
+        {
+        }
+
+        def Material "pelvis_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/pelvis_link_visual_material>
+        )
+        {
+        }
+
+        def Material "waist_gear_drive_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/waist_gear_drive_visual_material>
+        )
+        {
+        }
+
+        def Material "waist_gear_drive_2_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/waist_gear_drive_2_visual_material>
+        )
+        {
+        }
+
+        def Material "hip_pitch_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/hip_pitch_link_visual_material>
+        )
+        {
+        }
+
+        def Material "hip_roll_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/hip_roll_link_visual_material>
+        )
+        {
+        }
+
+        def Material "hip_yaw_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/hip_yaw_link_visual_material>
+        )
+        {
+        }
+
+        def Material "hip_yaw_gear_drive_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/hip_yaw_gear_drive_visual_material>
+        )
+        {
+        }
+
+        def Material "knee_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/knee_link_visual_material>
+        )
+        {
+        }
+
+        def Material "ankle_pitch_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/ankle_pitch_link_visual_material>
+        )
+        {
+        }
+
+        def Material "ankle_roll_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/ankle_roll_link_visual_material>
+        )
+        {
+        }
+
+        def Material "shoulder_pitch_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/shoulder_pitch_link_visual_material>
+        )
+        {
+        }
+
+        def Material "shoulder_roll_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/shoulder_roll_link_visual_material>
+        )
+        {
+        }
+
+        def Material "shoulder_gear_drive_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/shoulder_gear_drive_visual_material>
+        )
+        {
+        }
+
+        def Material "shoulder_yaw_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/shoulder_yaw_link_visual_material>
+        )
+        {
+        }
+
+        def Material "elbow_roll_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/elbow_roll_link_visual_material>
+        )
+        {
+        }
+
+        def Material "elbow_gear_drive_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/elbow_gear_drive_visual_material>
+        )
+        {
+        }
+
+        def Material "elbow_yaw_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/elbow_yaw_link_visual_material>
+        )
+        {
+        }
+
+        def Material "wrist_pitch_link_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/wrist_pitch_link_visual_material>
+        )
+        {
+        }
+
+        def Material "wrist_gear_drive_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/wrist_gear_drive_visual_material>
+        )
+        {
+        }
+
+        def Material "hand_visual_material" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/hand_visual_material>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "torso"
+        {
+            over "torso_visual" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </toddlerbot_2xc/Materials/torso_visual_material>
+            }
+
+            over "torso_collision_0" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </toddlerbot_2xc/Materials/torso_visual_material>
+            }
+
+            over "torso_collision_1" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </toddlerbot_2xc/Materials/torso_visual_material>
+            }
+
+            over "neck_yaw_gear_drive"
+            {
+                over "neck_yaw_gear_drive_visual" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </toddlerbot_2xc/Materials/neck_yaw_gear_drive_visual_material>
+                }
+            }
+
+            over "neck_yaw_link"
+            {
+                over "neck_yaw_link_visual" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </toddlerbot_2xc/Materials/neck_yaw_link_visual_material>
+                }
+
+                over "head"
+                {
+                    over "head_visual" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </toddlerbot_2xc/Materials/head_visual_material>
+                    }
+
+                    over "head_collision" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </toddlerbot_2xc/Materials/head_visual_material>
+                    }
+
+                    over "neck_pitch_plate"
+                    {
+                        over "neck_pitch_plate_visual" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/neck_pitch_plate_visual_material>
+                        }
+
+                        over "neck_rod"
+                        {
+                            over "neck_rod_visual" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </toddlerbot_2xc/Materials/neck_rod_visual_material>
+                            }
+                        }
+
+                        over "neck_rod_2"
+                        {
+                            over "neck_rod_2_visual" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </toddlerbot_2xc/Materials/neck_rod_2_visual_material>
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "waist_gears"
+            {
+                over "waist_gears_visual" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </toddlerbot_2xc/Materials/waist_gears_visual_material>
+                }
+
+                over "pelvis_link"
+                {
+                    over "pelvis_link_visual" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </toddlerbot_2xc/Materials/pelvis_link_visual_material>
+                    }
+
+                    over "pelvis_link_collision" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </toddlerbot_2xc/Materials/pelvis_link_visual_material>
+                    }
+
+                    over "waist_gear_drive"
+                    {
+                        over "waist_gear_drive_visual" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/waist_gear_drive_visual_material>
+                        }
+                    }
+
+                    over "waist_gear_drive_2"
+                    {
+                        over "waist_gear_drive_2_visual" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/waist_gear_drive_2_visual_material>
+                        }
+                    }
+
+                    over "left_hip_pitch_link"
+                    {
+                        over "left_hip_pitch_link_visual" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/hip_pitch_link_visual_material>
+                        }
+
+                        over "left_hip_pitch_link_collision" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/hip_pitch_link_visual_material>
+                        }
+
+                        over "left_hip_roll_link"
+                        {
+                            over "left_hip_roll_link_visual" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </toddlerbot_2xc/Materials/hip_roll_link_visual_material>
+                            }
+
+                            over "left_hip_yaw_link"
+                            {
+                                over "left_hip_yaw_link_visual" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </toddlerbot_2xc/Materials/hip_yaw_link_visual_material>
+                                }
+
+                                over "left_hip_yaw_link_collision" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </toddlerbot_2xc/Materials/hip_yaw_link_visual_material>
+                                }
+
+                                over "left_hip_yaw_gear_drive"
+                                {
+                                    over "left_hip_yaw_gear_drive_visual" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </toddlerbot_2xc/Materials/hip_yaw_gear_drive_visual_material>
+                                    }
+                                }
+
+                                over "left_knee_link"
+                                {
+                                    over "left_knee_link_visual" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </toddlerbot_2xc/Materials/knee_link_visual_material>
+                                    }
+
+                                    over "left_knee_link_collision" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </toddlerbot_2xc/Materials/knee_link_visual_material>
+                                    }
+
+                                    over "left_ankle_pitch_link"
+                                    {
+                                        over "left_ankle_pitch_link_visual" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </toddlerbot_2xc/Materials/ankle_pitch_link_visual_material>
+                                        }
+
+                                        over "left_ankle_pitch_link_collision" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </toddlerbot_2xc/Materials/ankle_pitch_link_visual_material>
+                                        }
+
+                                        over "left_ankle_roll_link"
+                                        {
+                                            over "left_ankle_roll_link_visual" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </toddlerbot_2xc/Materials/ankle_roll_link_visual_material>
+                                            }
+
+                                            over "left_ankle_roll_link_collision" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </toddlerbot_2xc/Materials/ankle_roll_link_visual_material>
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    over "right_hip_pitch_link"
+                    {
+                        over "right_hip_pitch_link_visual" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/hip_pitch_link_visual_material>
+                        }
+
+                        over "right_hip_pitch_link_collision" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/hip_pitch_link_visual_material>
+                        }
+
+                        over "right_hip_roll_link"
+                        {
+                            over "right_hip_roll_link_visual" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </toddlerbot_2xc/Materials/hip_roll_link_visual_material>
+                            }
+
+                            over "right_hip_yaw_link"
+                            {
+                                over "right_hip_yaw_link_visual" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </toddlerbot_2xc/Materials/hip_yaw_link_visual_material>
+                                }
+
+                                over "right_hip_yaw_link_collision" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </toddlerbot_2xc/Materials/hip_yaw_link_visual_material>
+                                }
+
+                                over "right_hip_yaw_gear_drive"
+                                {
+                                    over "right_hip_yaw_gear_drive_visual" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </toddlerbot_2xc/Materials/hip_yaw_gear_drive_visual_material>
+                                    }
+                                }
+
+                                over "right_knee_link"
+                                {
+                                    over "right_knee_link_visual" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </toddlerbot_2xc/Materials/knee_link_visual_material>
+                                    }
+
+                                    over "right_knee_link_collision" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </toddlerbot_2xc/Materials/knee_link_visual_material>
+                                    }
+
+                                    over "right_ankle_pitch_link"
+                                    {
+                                        over "right_ankle_pitch_link_visual" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </toddlerbot_2xc/Materials/ankle_pitch_link_visual_material>
+                                        }
+
+                                        over "right_ankle_pitch_link_collision" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </toddlerbot_2xc/Materials/ankle_pitch_link_visual_material>
+                                        }
+
+                                        over "right_ankle_roll_link"
+                                        {
+                                            over "right_ankle_roll_link_visual" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </toddlerbot_2xc/Materials/ankle_roll_link_visual_material>
+                                            }
+
+                                            over "right_ankle_roll_link_collision" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </toddlerbot_2xc/Materials/ankle_roll_link_visual_material>
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "left_shoulder_pitch_link"
+            {
+                over "left_shoulder_pitch_link_visual" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </toddlerbot_2xc/Materials/shoulder_pitch_link_visual_material>
+                }
+
+                over "left_shoulder_roll_link"
+                {
+                    over "left_shoulder_roll_link_visual" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </toddlerbot_2xc/Materials/shoulder_roll_link_visual_material>
+                    }
+
+                    over "left_shoulder_roll_link_collision" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </toddlerbot_2xc/Materials/shoulder_roll_link_visual_material>
+                    }
+
+                    over "left_shoulder_gear_drive"
+                    {
+                        over "left_shoulder_gear_drive_visual" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/shoulder_gear_drive_visual_material>
+                        }
+                    }
+
+                    over "left_shoulder_yaw_link"
+                    {
+                        over "left_shoulder_yaw_link_visual" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/shoulder_yaw_link_visual_material>
+                        }
+
+                        over "left_shoulder_yaw_link_collision" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/shoulder_yaw_link_visual_material>
+                        }
+
+                        over "left_elbow_roll_link"
+                        {
+                            over "left_elbow_roll_link_visual" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </toddlerbot_2xc/Materials/elbow_roll_link_visual_material>
+                            }
+
+                            over "left_elbow_roll_link_collision" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </toddlerbot_2xc/Materials/elbow_roll_link_visual_material>
+                            }
+
+                            over "left_elbow_gear_drive"
+                            {
+                                over "left_elbow_gear_drive_visual" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </toddlerbot_2xc/Materials/elbow_gear_drive_visual_material>
+                                }
+                            }
+
+                            over "left_elbow_yaw_link"
+                            {
+                                over "left_elbow_yaw_link_visual" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </toddlerbot_2xc/Materials/elbow_yaw_link_visual_material>
+                                }
+
+                                over "left_elbow_yaw_link_collision" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </toddlerbot_2xc/Materials/elbow_yaw_link_visual_material>
+                                }
+
+                                over "left_wrist_pitch_link"
+                                {
+                                    over "left_wrist_pitch_link_visual" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </toddlerbot_2xc/Materials/wrist_pitch_link_visual_material>
+                                    }
+
+                                    over "left_wrist_pitch_link_collision" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </toddlerbot_2xc/Materials/wrist_pitch_link_visual_material>
+                                    }
+
+                                    over "left_wrist_gear_drive"
+                                    {
+                                        over "left_wrist_gear_drive_visual" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </toddlerbot_2xc/Materials/wrist_gear_drive_visual_material>
+                                        }
+                                    }
+
+                                    over "left_hand"
+                                    {
+                                        over "left_hand_visual" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </toddlerbot_2xc/Materials/hand_visual_material>
+                                        }
+
+                                        over "left_hand_collision" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </toddlerbot_2xc/Materials/hand_visual_material>
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "right_shoulder_pitch_link"
+            {
+                over "right_shoulder_pitch_link_visual" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </toddlerbot_2xc/Materials/shoulder_pitch_link_visual_material>
+                }
+
+                over "right_shoulder_roll_link"
+                {
+                    over "right_shoulder_roll_link_visual" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </toddlerbot_2xc/Materials/shoulder_roll_link_visual_material>
+                    }
+
+                    over "right_shoulder_roll_link_collision" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </toddlerbot_2xc/Materials/shoulder_roll_link_visual_material>
+                    }
+
+                    over "right_shoulder_gear_drive"
+                    {
+                        over "right_shoulder_gear_drive_visual" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/shoulder_gear_drive_visual_material>
+                        }
+                    }
+
+                    over "right_shoulder_yaw_link"
+                    {
+                        over "right_shoulder_yaw_link_visual" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/shoulder_yaw_link_visual_material>
+                        }
+
+                        over "right_shoulder_yaw_link_collision" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </toddlerbot_2xc/Materials/shoulder_yaw_link_visual_material>
+                        }
+
+                        over "right_elbow_roll_link"
+                        {
+                            over "right_elbow_roll_link_visual" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </toddlerbot_2xc/Materials/elbow_roll_link_visual_material>
+                            }
+
+                            over "right_elbow_roll_link_collision" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </toddlerbot_2xc/Materials/elbow_roll_link_visual_material>
+                            }
+
+                            over "right_elbow_gear_drive"
+                            {
+                                over "right_elbow_gear_drive_visual" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </toddlerbot_2xc/Materials/elbow_gear_drive_visual_material>
+                                }
+                            }
+
+                            over "right_elbow_yaw_link"
+                            {
+                                over "right_elbow_yaw_link_visual" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </toddlerbot_2xc/Materials/elbow_yaw_link_visual_material>
+                                }
+
+                                over "right_elbow_yaw_link_collision" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </toddlerbot_2xc/Materials/elbow_yaw_link_visual_material>
+                                }
+
+                                over "right_wrist_pitch_link"
+                                {
+                                    over "right_wrist_pitch_link_visual" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </toddlerbot_2xc/Materials/wrist_pitch_link_visual_material>
+                                    }
+
+                                    over "right_wrist_pitch_link_collision" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </toddlerbot_2xc/Materials/wrist_pitch_link_visual_material>
+                                    }
+
+                                    over "right_wrist_gear_drive"
+                                    {
+                                        over "right_wrist_gear_drive_visual" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </toddlerbot_2xc/Materials/wrist_gear_drive_visual_material>
+                                        }
+                                    }
+
+                                    over "right_hand"
+                                    {
+                                        over "right_hand_visual" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </toddlerbot_2xc/Materials/hand_visual_material>
+                                        }
+
+                                        over "right_hand_collision" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </toddlerbot_2xc/Materials/hand_visual_material>
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+

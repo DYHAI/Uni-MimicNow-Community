@@ -1,0 +1,627 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "adam_lite"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "adam_lite"
+{
+    def Scope "Materials"
+    {
+        def Material "black" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/black>
+        )
+        {
+        }
+
+        def Material "sliver" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/sliver>
+        )
+        {
+        }
+
+        def Material "pnd_logo" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/pnd_logo>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "pelvis"
+        {
+            over "pelvis_0" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </adam_lite/Materials/black>
+            }
+
+            over "pelvis_1" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </adam_lite/Materials/sliver>
+            }
+
+            over "pelvis_2" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </adam_lite/Materials/sliver>
+            }
+
+            over "hipPitchLeft"
+            {
+                over "hipPitchLeft_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </adam_lite/Materials/pnd_logo>
+                }
+
+                over "hipPitchLeft_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </adam_lite/Materials/sliver>
+                }
+
+                over "hipRollLeft"
+                {
+                    over "hipRollLeft_0" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </adam_lite/Materials/sliver>
+                    }
+
+                    over "hipRollLeft_1" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </adam_lite/Materials/black>
+                    }
+
+                    over "hipRollLeft_2" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </adam_lite/Materials/black>
+                    }
+
+                    over "hipRollLeft_3" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </adam_lite/Materials/pnd_logo>
+                    }
+
+                    over "thighLeft"
+                    {
+                        over "thighLeft_0" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/pnd_logo>
+                        }
+
+                        over "thighLeft_1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/sliver>
+                        }
+
+                        over "thighLeft_2" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/black>
+                        }
+
+                        over "shinLeft"
+                        {
+                            over "shinLeft_0" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </adam_lite/Materials/sliver>
+                            }
+
+                            over "shinLeft_1" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </adam_lite/Materials/black>
+                            }
+
+                            over "shinLeft_2" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </adam_lite/Materials/pnd_logo>
+                            }
+
+                            over "shinLeft_3" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </adam_lite/Materials/black>
+                            }
+
+                            over "anklePitchLeft"
+                            {
+                                over "anklePitchLeft" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/sliver>
+                                }
+
+                                over "toeLeft"
+                                {
+                                    over "toeLeft_0" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/pnd_logo>
+                                    }
+
+                                    over "toeLeft_1" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/sliver>
+                                    }
+
+                                    over "toeLeft_2" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/pnd_logo>
+                                    }
+
+                                    over "toeLeft_3" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/sliver>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "hipPitchRight"
+            {
+                over "hipPitchRight_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </adam_lite/Materials/pnd_logo>
+                }
+
+                over "hipPitchRight_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </adam_lite/Materials/sliver>
+                }
+
+                over "hipRollRight"
+                {
+                    over "hipRollRight_0" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </adam_lite/Materials/black>
+                    }
+
+                    over "hipRollRight_1" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </adam_lite/Materials/black>
+                    }
+
+                    over "hipRollRight_2" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </adam_lite/Materials/sliver>
+                    }
+
+                    over "hipRollRight_3" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </adam_lite/Materials/black>
+                    }
+
+                    over "thighRight"
+                    {
+                        over "thighRight_0" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/pnd_logo>
+                        }
+
+                        over "thighRight_1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/sliver>
+                        }
+
+                        over "thighRight_2" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/black>
+                        }
+
+                        over "shinRight"
+                        {
+                            over "shinRight_0" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </adam_lite/Materials/pnd_logo>
+                            }
+
+                            over "shinRight_1" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </adam_lite/Materials/sliver>
+                            }
+
+                            over "shinRight_2" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </adam_lite/Materials/black>
+                            }
+
+                            over "shinRight_3" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </adam_lite/Materials/black>
+                            }
+
+                            over "anklePitchRight"
+                            {
+                                over "anklePitchRight" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/sliver>
+                                }
+
+                                over "toeRight"
+                                {
+                                    over "toeRight_0" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/pnd_logo>
+                                    }
+
+                                    over "toeRight_1" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/pnd_logo>
+                                    }
+
+                                    over "toeRight_2" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/sliver>
+                                    }
+
+                                    over "toeRight_3" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/pnd_logo>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "waistRoll"
+            {
+                over "waistRoll_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </adam_lite/Materials/black>
+                }
+
+                over "waistRoll_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </adam_lite/Materials/sliver>
+                }
+
+                over "waistRoll_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </adam_lite/Materials/sliver>
+                }
+
+                over "waistPitch"
+                {
+                    over "waistPitch_0" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </adam_lite/Materials/black>
+                    }
+
+                    over "waistPitch_1" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </adam_lite/Materials/sliver>
+                    }
+
+                    over "torso"
+                    {
+                        over "torso_0" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/pnd_logo>
+                        }
+
+                        over "torso_1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/pnd_logo>
+                        }
+
+                        over "torso_2" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/sliver>
+                        }
+
+                        over "torso_3" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/sliver>
+                        }
+
+                        over "torso_4" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </adam_lite/Materials/black>
+                        }
+
+                        over "shoulderPitchLeft"
+                        {
+                            over "shoulderPitchLeft" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </adam_lite/Materials/sliver>
+                            }
+
+                            over "shoulderRollLeft"
+                            {
+                                over "shoulderRollLeft_0" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/sliver>
+                                }
+
+                                over "shoulderRollLeft_1" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/sliver>
+                                }
+
+                                over "shoulderRollLeft_2" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/black>
+                                }
+
+                                over "shoulderRollLeft_3" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/sliver>
+                                }
+
+                                over "shoulderRollLeft_4" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/sliver>
+                                }
+
+                                over "shoulderYawLeft"
+                                {
+                                    over "shoulderYawLeft_0" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/sliver>
+                                    }
+
+                                    over "shoulderYawLeft_1" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/black>
+                                    }
+
+                                    over "elbowLeft"
+                                    {
+                                        over "elbowLeft_0" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </adam_lite/Materials/sliver>
+                                        }
+
+                                        over "elbowLeft_1" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </adam_lite/Materials/sliver>
+                                        }
+
+                                        over "wristYawLeft"
+                                        {
+                                            over "wristYawLeft_0" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </adam_lite/Materials/black>
+                                            }
+
+                                            over "wristYawLeft_1" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </adam_lite/Materials/sliver>
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        over "shoulderPitchRight"
+                        {
+                            over "shoulderPitchRight" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </adam_lite/Materials/sliver>
+                            }
+
+                            over "shoulderRollRight"
+                            {
+                                over "shoulderRollRight_0" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/sliver>
+                                }
+
+                                over "shoulderRollRight_1" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/black>
+                                }
+
+                                over "shoulderRollRight_2" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/sliver>
+                                }
+
+                                over "shoulderRollRight_3" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/sliver>
+                                }
+
+                                over "shoulderRollRight_4" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </adam_lite/Materials/sliver>
+                                }
+
+                                over "shoulderYawRight"
+                                {
+                                    over "shoulderYawRight_0" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/black>
+                                    }
+
+                                    over "shoulderYawRight_1" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </adam_lite/Materials/sliver>
+                                    }
+
+                                    over "elbowRight"
+                                    {
+                                        over "elbowRight_0" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </adam_lite/Materials/sliver>
+                                        }
+
+                                        over "elbowRight_1" (
+                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                        )
+                                        {
+                                            rel material:binding = </adam_lite/Materials/sliver>
+                                        }
+
+                                        over "wristYawRight"
+                                        {
+                                            over "wristYawRight_0" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </adam_lite/Materials/black>
+                                            }
+
+                                            over "wristYawRight_1" (
+                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                            )
+                                            {
+                                                rel material:binding = </adam_lite/Materials/sliver>
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
