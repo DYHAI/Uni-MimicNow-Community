@@ -1,6 +1,6 @@
-# Multi-Robot MimicNow Community
+# Uni-MimicNow-Community
 
-把 **13 台异构人形机器人** 放进同一个神经策略：11 台 MuJoCo Menagerie 人形机器人，
+Uni-MimicNow 把 **13 台异构人形机器人** 放进同一个神经策略：11 台 MuJoCo Menagerie 人形机器人，
 再加启元 Q1 和启元 T1 Pro。所有机器人共享一套 32 槽语义关节空间，通过
 `robot_id` embedding 条件化，并用 joint/actuator mask 屏蔽不存在或不适用的自由度。
 

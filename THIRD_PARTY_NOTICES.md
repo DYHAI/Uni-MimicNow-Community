@@ -1,6 +1,6 @@
 # Third-party notices
 
-This repository is a multi-robot extension of MimicNow and the community
+This repository is the Uni-MimicNow extension of MimicNow and the community
 Q1/T1 adaptations. Method and base training code are derived from MimicNow
 (Wang et al., arXiv:2612.39768), under Apache License 2.0 in `LICENSE`.
 
