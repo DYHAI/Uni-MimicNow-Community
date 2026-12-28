@@ -1,0 +1,26 @@
+{
+  "checkpoint_path": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/07_apptronik_apollo/final.pt",
+  "policy_source": "ema half-life 150",
+  "process_to_checkpoint_s": 5888.9660074329,
+  "checkpoint_s": 0.4640185050666332,
+  "deadline_s": 24000.0,
+  "deadline_met": true,
+  "seed": 0,
+  "iteration": 5100,
+  "sim_steps": 55356480,
+  "phase_timings": {
+    "initial_collection": 43.38430687808432,
+    "simulator_collection_reset_observation": 1699.8231052241754,
+    "replay_windows": 592.0058722398244,
+    "world_model_forward_backward_optimizer": 57.296558489790186,
+    "replay_starts_history": 111.53772943979129,
+    "actor_graph_forward_backward_clip": 2283.207167188637,
+    "actor_optimizer_finite_gate": 43.60380974574946,
+    "critic_features_targets_optimizer": 814.2673684752081,
+    "actor_and_critic": 3265.7112606922165
+  },
+  "t0_s": null,
+  "t1_s": 723.5294117647059,
+  "peak_torch_allocated_bytes": 11767026688,
+  "phase_accounting": "CPU enqueue wall times; subphases overlap their parents."
+}
