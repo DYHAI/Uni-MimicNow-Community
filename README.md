@@ -39,17 +39,17 @@
 
 | 图片 | 机器人 | 源资产与官方文档 | 独立训练配置与权重 |
 |---|---|---|---|
-| <img src="docs/robots/unitree_h1.png" width="84" alt="Unitree H1"> | **Unitree H1** | [MuJoCo Menagerie · H1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1) | 19 执行器 · 51.44 kg · `runs/mimicnow_13x5100/00_unitree_h1/final.pt` |
-| <img src="docs/robots/robotis_op3.png" width="84" alt="Robotis OP3"> | **Robotis OP3** | [MuJoCo Menagerie · OP3](https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_op3) | 20 执行器 · 3.15 kg · `runs/mimicnow_13x5100/01_robotis_op3/final.pt` |
-| <img src="docs/robots/unitree_g1.png" width="84" alt="Unitree G1"> | **Unitree G1** | [MuJoCo Menagerie · G1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1) | 29 执行器 · 33.34 kg · `runs/mimicnow_13x5100/02_unitree_g1/final.pt` |
-| <img src="docs/robots/pal_talos.png" width="84" alt="PAL TALOS"> | **PAL TALOS** | [MuJoCo Menagerie · TALOS](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_talos) | 30 身体执行器 · 94.00 kg · `runs/mimicnow_13x5100/03_pal_talos/final.pt` |
-| <img src="docs/robots/booster_t1.png" width="84" alt="Booster T1"> | **Booster T1** | [MuJoCo Menagerie · Booster T1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1) | 23 执行器 · 31.61 kg · `runs/mimicnow_13x5100/04_booster_t1/final.pt` |
-| <img src="docs/robots/toddlerbot_2xc.png" width="84" alt="ToddlerBot 2XC"> | **ToddlerBot 2XC** | [MuJoCo Menagerie · ToddlerBot 2XC](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xc) | 30 驱动关节 · 3.45 kg · `runs/mimicnow_13x5100/05_toddlerbot_2xc/final.pt` |
-| <img src="docs/robots/pndbotics_adam_lite.png" width="84" alt="PNDbotics Adam Lite"> | **PNDbotics Adam Lite** | [MuJoCo Menagerie · Adam Lite](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pndbotics_adam_lite) | 25 执行器 · 58.19 kg · `runs/mimicnow_13x5100/06_pndbotics_adam_lite/final.pt` |
-| <img src="docs/robots/apptronik_apollo.png" width="84" alt="Apptronik Apollo"> | **Apptronik Apollo** | [MuJoCo Menagerie · Apollo](https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo) | 32 执行器 · 80.90 kg · `runs/mimicnow_13x5100/07_apptronik_apollo/final.pt` |
-| <img src="docs/robots/berkeley_humanoid.png" width="84" alt="Berkeley Humanoid"> | **Berkeley Humanoid** | [MuJoCo Menagerie · Berkeley Humanoid](https://github.com/google-deepmind/mujoco_menagerie/tree/main/berkeley_humanoid) | 12 执行器 · 16.06 kg · `runs/mimicnow_13x5100/08_berkeley_humanoid/final.pt` |
-| <img src="docs/robots/fourier_n1.png" width="84" alt="Fourier N1"> | **Fourier N1** | [MuJoCo Menagerie · Fourier N1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1) | 23 执行器 · 39.73 kg · `runs/mimicnow_13x5100/09_fourier_n1/final.pt` |
-| <img src="docs/robots/toddlerbot_2xm.png" width="84" alt="ToddlerBot 2XM"> | **ToddlerBot 2XM** | [MuJoCo Menagerie · ToddlerBot 2XM](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xm) | 30 驱动关节 · 3.77 kg · `runs/mimicnow_13x5100/10_toddlerbot_2xm/final.pt` |
+| <img src="docs/robots/unitree_h1.png" width="84" alt="Unitree H1"> | **Unitree H1** | [MuJoCo Menagerie · H1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1) | 19 执行器 · 51.44 kg · [独立权重](weights/unitree_h1_mimicnow_5100.pt) |
+| <img src="docs/robots/robotis_op3.png" width="84" alt="Robotis OP3"> | **Robotis OP3** | [MuJoCo Menagerie · OP3](https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_op3) | 20 执行器 · 3.15 kg · [独立权重](weights/robotis_op3_mimicnow_5100.pt) |
+| <img src="docs/robots/unitree_g1.png" width="84" alt="Unitree G1"> | **Unitree G1** | [MuJoCo Menagerie · G1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1) | 29 执行器 · 33.34 kg · [独立权重](weights/unitree_g1_mimicnow_5100.pt) |
+| <img src="docs/robots/pal_talos.png" width="84" alt="PAL TALOS"> | **PAL TALOS** | [MuJoCo Menagerie · TALOS](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_talos) | 30 身体执行器 · 94.00 kg · `weights/pal_talos_mimicnow_5100.pt`（待发布） |
+| <img src="docs/robots/booster_t1.png" width="84" alt="Booster T1"> | **Booster T1** | [MuJoCo Menagerie · Booster T1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1) | 23 执行器 · 31.61 kg · [独立权重](weights/booster_t1_mimicnow_5100.pt) |
+| <img src="docs/robots/toddlerbot_2xc.png" width="84" alt="ToddlerBot 2XC"> | **ToddlerBot 2XC** | [MuJoCo Menagerie · ToddlerBot 2XC](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xc) | 30 驱动关节 · 3.45 kg · `weights/toddlerbot_2xc_mimicnow_5100.pt`（待发布） |
+| <img src="docs/robots/pndbotics_adam_lite.png" width="84" alt="PNDbotics Adam Lite"> | **PNDbotics Adam Lite** | [MuJoCo Menagerie · Adam Lite](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pndbotics_adam_lite) | 25 执行器 · 58.19 kg · `weights/pndbotics_adam_lite_mimicnow_5100.pt`（训练中） |
+| <img src="docs/robots/apptronik_apollo.png" width="84" alt="Apptronik Apollo"> | **Apptronik Apollo** | [MuJoCo Menagerie · Apollo](https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo) | 32 执行器 · 80.90 kg · `weights/apptronik_apollo_mimicnow_5100.pt` |
+| <img src="docs/robots/berkeley_humanoid.png" width="84" alt="Berkeley Humanoid"> | **Berkeley Humanoid** | [MuJoCo Menagerie · Berkeley Humanoid](https://github.com/google-deepmind/mujoco_menagerie/tree/main/berkeley_humanoid) | 12 执行器 · 16.06 kg · `weights/berkeley_humanoid_mimicnow_5100.pt` |
+| <img src="docs/robots/fourier_n1.png" width="84" alt="Fourier N1"> | **Fourier N1** | [MuJoCo Menagerie · Fourier N1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1) | 23 执行器 · 39.73 kg · `weights/fourier_n1_mimicnow_5100.pt` |
+| <img src="docs/robots/toddlerbot_2xm.png" width="84" alt="ToddlerBot 2XM"> | **ToddlerBot 2XM** | [MuJoCo Menagerie · ToddlerBot 2XM](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xm) | 30 驱动关节 · 3.77 kg · `weights/toddlerbot_2xm_mimicnow_5100.pt` |
 | <img src="docs/robots/qyro_q1.png" width="84" alt="启元 Q1"> | **启元 Q1** | [QyroTech Q1 URDF](https://github.com/QyroTech/qyro-q1-urdf)、[Q1 SDK](https://github.com/QyroTech/qyro-q1-sdk)、[Q1-MimicNow-Community](https://github.com/DYHAI/Q1-MimicNow-Community) | 22 执行器 · 16.92 kg · [Q1 独立权重](https://github.com/DYHAI/Q1-MimicNow-Community/blob/main/weights/q1_5100steps_129514.pt) |
 | <img src="docs/robots/qyro_t1_pro.png" width="84" alt="启元 T1 Pro"> | **启元 T1 Pro** | [QyroTech T1 URDF](https://github.com/QyroTech/qyro-t1-urdf)、[T1 SDK](https://github.com/QyroTech/qyro-t1-sdk)、[T1-MimicNow-Community](https://github.com/DYHAI/t1-mimicnow-community) | 14 执行器 · 16.19 kg · [T1 Pro 独立权重](https://github.com/DYHAI/t1-mimicnow-community/blob/main/weights/t1_5100steps_129514.pt) |
 
@@ -67,6 +67,16 @@ runs/mimicnow_13x5100/<序号>_<机器人>/
 ├── final_evaluation.json    # 129,514 段真实物理评测
 ├── timing.json              # 训练与显存记录
 └── train_log.csv            # 训练曲线
+```
+
+训练和 129,514 段评测完成后，发布产物为：
+
+```text
+weights/<robot>_mimicnow_5100.pt
+results/mimicnow_13x5100/evaluations/<robot>.json
+results/mimicnow_13x5100/summaries/<robot>.json
+results/mimicnow_13x5100/timings/<robot>.json
+results/mimicnow_13x5100/train_logs/<robot>.csv
 ```
 
 汇总结果写入：
