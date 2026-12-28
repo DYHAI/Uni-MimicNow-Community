@@ -80,6 +80,9 @@ def save_checkpoint(
     history_summary,
     started,
     final=False,
+    progress=None,
+    optimizers=None,
+    wall_offset=0.0,
 ):
     arch = policy_architecture(policy)
     common = {
@@ -87,7 +90,7 @@ def save_checkpoint(
         "iteration": counts["iteration"],
         "vector_steps": counts["vector_steps"],
         "env_steps": counts["env_steps"],
-        "wall_seconds": time.monotonic() - started,
+        "wall_seconds": wall_offset + time.monotonic() - started,
         "args": vars(args),
         "profiles": profiles,
         "policy_architecture": arch,
@@ -97,6 +100,8 @@ def save_checkpoint(
         "critic": critic.state_dict(),
         "target_critic": target_critic.state_dict(),
         "history_summary": history_summary,
+        "progress": progress or {},
+        "optimizers": optimizers or {},
     }
     torch.save(common, out / "latest.pt")
     snapshot_dir = out / "checkpoints"
@@ -136,6 +141,19 @@ def update_policy_ema(ema_policy, policy, halflife):
         policy.parameters(),
     ):
         dst.lerp_(src, 1.0 - decay)
+
+
+def learning_rate_factor(
+    schedule,
+    iteration,
+    total_iterations,
+    floor,
+):
+    if schedule == "constant" or total_iterations <= 0:
+        return 1.0
+    progress = min(max(iteration / total_iterations, 0.0), 1.0)
+    cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
+    return floor + (1.0 - floor) * cosine
 
 
 def state_vector_valid(x):
@@ -830,6 +848,14 @@ def main():
     )
     p.add_argument("--resume", default=None)
     p.add_argument(
+        "--init-full-checkpoint",
+        default=None,
+        help=(
+            "Initialize policy/EMA/world-model/critic from a full RL "
+            "checkpoint while starting a new iteration budget and progress."
+        ),
+    )
+    p.add_argument(
         "--output-dir",
         default=str(ROOT / "runs/unimimicnow_rl"),
     )
@@ -872,6 +898,12 @@ def main():
     p.add_argument("--policy-lr", type=float, default=5e-5)
     p.add_argument("--wm-lr", type=float, default=1e-4)
     p.add_argument("--critic-lr", type=float, default=1e-4)
+    p.add_argument(
+        "--lr-schedule",
+        choices=("constant", "cosine"),
+        default="constant",
+    )
+    p.add_argument("--lr-floor", type=float, default=0.1)
     p.add_argument("--exam-every", type=int, default=25)
     p.add_argument("--exam-clips", type=int, default=256)
     p.add_argument("--exam-horizon", type=int, default=32)
@@ -884,22 +916,34 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     args = p.parse_args()
     if args.replay_steps <= 0:
-        args.replay_steps = max(
-            args.block_iters * args.vector_steps * len(args.robots) + 16,
-            args.wm_length,
-            HISTORY,
+        args.replay_steps = min(
+            max(
+                args.block_iters
+                * args.vector_steps
+                * len(args.robots)
+                + 16,
+                args.wm_length,
+                HISTORY,
+            ),
+            8192,
         )
     torch.manual_seed(args.seed)
     torch.cuda.manual_seed_all(args.seed)
-    torch.backends.cuda.matmul.allow_tf32 = False
-    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cudnn.allow_tf32 = True
+    torch.set_float32_matmul_precision("high")
     dev = "cuda:0"
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "args.json").write_text(json.dumps(vars(args), indent=2) + "\n")
 
     log_path = out / "train_log.csv"
-    log_f = log_path.open("w", buffering=1)
+    append_log = (
+        args.resume is not None
+        and log_path.exists()
+        and log_path.stat().st_size > 0
+    )
+    log_f = log_path.open("a" if append_log else "w", buffering=1)
     fieldnames = [
         "global_iter",
         "robot",
@@ -924,7 +968,8 @@ def main():
         "eval_survival_rate",
     ]
     writer = csv.DictWriter(log_f, fieldnames=fieldnames)
-    writer.writeheader()
+    if not append_log:
+        writer.writeheader()
 
     profiles = json.loads(Path(args.profiles).read_text())["robots"]
     by_name = {x["name"]: x for x in profiles}
@@ -934,9 +979,24 @@ def main():
     bank = RobotTensorBank(args.profiles, args.motion_dir, dev)
 
     started = time.monotonic()
+    if args.resume and args.init_full_checkpoint:
+        p.error("--resume and --init-full-checkpoint are mutually exclusive")
     resume_ck = (
         torch.load(args.resume, map_location=dev, weights_only=False)
         if args.resume else None
+    )
+    init_full_ck = (
+        torch.load(
+            args.init_full_checkpoint,
+            map_location=dev,
+            weights_only=False,
+        )
+        if args.init_full_checkpoint else None
+    )
+    source_ck = resume_ck if resume_ck is not None else init_full_ck
+    wall_offset = (
+        float(resume_ck.get("wall_seconds", 0.0))
+        if resume_ck is not None else 0.0
     )
     if resume_ck is not None:
         policy = make_policy(
@@ -952,23 +1012,42 @@ def main():
         history_summary = dict(
             resume_ck.get("history_summary", {}),
         )
+        progress = dict(resume_ck.get("progress", {}))
+    elif init_full_ck is not None:
+        policy = make_policy(
+            init_full_ck["policy_architecture"],
+            dev,
+        )
+        policy.load_state_dict(init_full_ck["policy"])
+        counts = {"iteration": 0, "vector_steps": 0, "env_steps": 0}
+        history_summary = {}
+        progress = {}
     else:
         policy = load_policy(args.init_policy, dev)
         counts = {"iteration": 0, "vector_steps": 0, "env_steps": 0}
         history_summary = {}
+        progress = {}
+    completed_robots = set(
+        progress.get(
+            "completed_robots",
+            list(history_summary) if resume_ck is not None else [],
+        ),
+    )
+    resume_robot = progress.get("current_robot")
+    resume_local_iter = int(progress.get("current_local_iter", 0))
     ema_policy = copy.deepcopy(policy)
-    if resume_ck is not None and "ema_policy" in resume_ck:
-        ema_policy.load_state_dict(resume_ck["ema_policy"])
+    if source_ck is not None and "ema_policy" in source_ck:
+        ema_policy.load_state_dict(source_ck["ema_policy"])
     ema_policy.requires_grad_(False)
     ema_policy.eval()
 
     wm = RobotConditionedWorldModel(bank).to(dev)
     critic = RobotValueCritic(bank).to(dev)
-    if resume_ck is not None:
-        wm.load_state_dict(resume_ck["world_model"])
-        critic.load_state_dict(resume_ck["critic"])
+    if source_ck is not None:
+        wm.load_state_dict(source_ck["world_model"])
+        critic.load_state_dict(source_ck["critic"])
         target_critic = copy.deepcopy(critic)
-        target_critic.load_state_dict(resume_ck["target_critic"])
+        target_critic.load_state_dict(source_ck["target_critic"])
         target_critic.requires_grad_(False)
     else:
         target_critic = copy.deepcopy(critic)
@@ -988,13 +1067,48 @@ def main():
         lr=args.critic_lr,
         weight_decay=0.0,
     )
+    if resume_ck is not None and resume_ck.get("optimizers"):
+        optimizers_state = resume_ck["optimizers"]
+        for key, opt, lr in (
+            ("policy", opt_pi, args.policy_lr),
+            ("world_model", opt_wm, args.wm_lr),
+            ("critic", opt_v, args.critic_lr),
+        ):
+            if key in optimizers_state:
+                opt.load_state_dict(optimizers_state[key])
+                for group in opt.param_groups:
+                    group["lr"] = lr
+    def optimizer_snapshot():
+        return {
+            "policy": opt_pi.state_dict(),
+            "world_model": opt_wm.state_dict(),
+            "critic": opt_v.state_dict(),
+        }
+
+    def progress_snapshot(
+        current_robot=None,
+        current_local_iter=0,
+    ):
+        return {
+            "completed_robots": [
+                name for name in args.robots
+                if name in completed_robots
+            ],
+            "current_robot": current_robot,
+            "current_local_iter": int(current_local_iter),
+        }
     replay = MetaReplay(args.replay_steps, args.num_envs)
-    initialized = True
     exam_recent = []
 
     for robot_name in args.robots:
         if args.time_limit_sec > 0 and time.monotonic() - started >= args.time_limit_sec:
             break
+        if robot_name in completed_robots:
+            print(
+                f"skip completed robot {robot_name}",
+                flush=True,
+            )
+            continue
         profile = by_name[robot_name]
         replay.begin_segment()
         exam_recent = []
@@ -1017,7 +1131,17 @@ def main():
                 carry_share=args.carry_share,
             )
             hist = None
-            for local_it in range(args.block_iters):
+            local_start = (
+                resume_local_iter
+                if robot_name == resume_robot else 0
+            )
+            if local_start:
+                print(
+                    f"resume {robot_name} at local iteration "
+                    f"{local_start}/{args.block_iters}",
+                    flush=True,
+                )
+            for local_it in range(local_start, args.block_iters):
                 if (
                     args.time_limit_sec > 0
                     and time.monotonic() - started >= args.time_limit_sec
@@ -1025,6 +1149,19 @@ def main():
                     break
                 counts["iteration"] += 1
                 global_it = counts["iteration"]
+                lr_factor = learning_rate_factor(
+                    args.lr_schedule,
+                    global_it,
+                    args.block_iters * len(args.robots),
+                    args.lr_floor,
+                )
+                for opt, base_lr in (
+                    (opt_pi, args.policy_lr),
+                    (opt_wm, args.wm_lr),
+                    (opt_v, args.critic_lr),
+                ):
+                    for group in opt.param_groups:
+                        group["lr"] = base_lr * lr_factor
                 hist, collect = collect_phase(
                     policy,
                     env,
@@ -1189,7 +1326,9 @@ def main():
                     "robot": robot_name,
                     "vector_step": counts["vector_steps"],
                     "env_steps": counts["env_steps"],
-                    "wall_seconds": time.monotonic() - started,
+                    "wall_seconds": (
+                        wall_offset + time.monotonic() - started
+                    ),
                     "collect_reward": collect["reward"],
                     "collect_term_rate": collect["term_rate"],
                     "collect_done_rate": collect["done_rate"],
@@ -1241,6 +1380,12 @@ def main():
                         counts,
                         history_summary,
                         started,
+                        progress=progress_snapshot(
+                            robot_name,
+                            local_it + 1,
+                        ),
+                        optimizers=optimizer_snapshot(),
+                        wall_offset=wall_offset,
                     )
 
             result = rollout_eval(
@@ -1256,7 +1401,9 @@ def main():
                     "robot": robot_name,
                     "vector_step": counts["vector_steps"],
                     "env_steps": counts["env_steps"],
-                    "wall_seconds": time.monotonic() - started,
+                    "wall_seconds": (
+                        wall_offset + time.monotonic() - started
+                    ),
                     "collect_reward": "",
                     "collect_term_rate": "",
                     "collect_done_rate": "",
@@ -1281,6 +1428,7 @@ def main():
                 f"termination {result['termination_rate']:.4f}",
                 flush=True,
             )
+            completed_robots.add(robot_name)
             save_checkpoint(
                 out,
                 policy,
@@ -1293,6 +1441,9 @@ def main():
                 counts,
                 history_summary,
                 started,
+                progress=progress_snapshot(),
+                optimizers=optimizer_snapshot(),
+                wall_offset=wall_offset,
             )
 
     save_checkpoint(
@@ -1308,22 +1459,32 @@ def main():
         history_summary,
         started,
         final=True,
+        progress=progress_snapshot(),
+        optimizers=optimizer_snapshot(),
+        wall_offset=wall_offset,
     )
     summary = {
         "iterations": counts["iteration"],
         "vector_steps": counts["vector_steps"],
         "environment_steps": counts["env_steps"],
-        "wall_seconds": time.monotonic() - started,
+        "wall_seconds": wall_offset + time.monotonic() - started,
         "robots": args.robots,
         "eval": history_summary,
         "checkpoint": str(out / "final.pt"),
         "policy_checkpoint": str(out / "final_policy.pt"),
         "ema_policy_checkpoint": str(out / "final_ema_policy.pt"),
         "complete_robot_blocks": len(history_summary),
+        "completed_robots": progress_snapshot()["completed_robots"],
+        "target_iterations": args.block_iters * len(args.robots),
+        "remaining_iterations": max(
+            args.block_iters * len(args.robots)
+            - counts["iteration"],
+            0,
+        ),
         "note": (
-            "The bounded local run trains shared policy/world-model/critic "
-            "on real Newton/MuJoCo-Warp physics. It does not claim the full "
-            "55M-step single-G1 benchmark budget."
+            "Shared policy/world-model/critic RL on real "
+            "Newton/MuJoCo-Warp physics. Iterations and environment steps "
+            "reported here are measured, not projected."
         ),
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
