@@ -40,6 +40,7 @@ ITERATIONS = 5100
 NUM_ENVS = 4320
 EXPECTED_ENV_STEPS = 55_356_480
 EXPECTED_CLIPS = 129_514
+CHECKPOINT_SECONDS = tuple(range(1800, 24000, 1800))
 
 # Memory-only batching adaptation. Gradient accumulation over these
 # micro-batches still forms the same pi_batch=1024 update.
@@ -489,6 +490,8 @@ def main() -> None:
                     "900",
                     "--schedule-end-iteration",
                     str(ITERATIONS),
+                    "--checkpoint-seconds",
+                    *map(str, CHECKPOINT_SECONDS),
                 ]
                 returncode = run_logged(
                     command,
