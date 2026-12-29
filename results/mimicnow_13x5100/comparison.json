@@ -1,7 +1,7 @@
 {
   "format": "mimicnow_13x5100_comparison_v1",
-  "snapshot_at": "2026-12-30 05:54:48 CST",
-  "completed": 11,
+  "snapshot_at": "2026-12-30 07:53:33 CST",
+  "completed": 12,
   "expected": 23,
   "complete": false,
   "missing": [
@@ -15,7 +15,6 @@
     "agibot_x2_ultra",
     "agibot_x2_edu",
     "agibot_x1",
-    "pal_talos",
     "apptronik_apollo"
   ],
   "status": [
@@ -97,7 +96,7 @@
     {
       "robot": "pal_talos",
       "display_name": "PAL TALOS",
-      "status": "failed"
+      "status": "completed"
     },
     {
       "robot": "booster_t1",
@@ -122,7 +121,7 @@
     {
       "robot": "apptronik_apollo",
       "display_name": "Apptronik Apollo",
-      "status": "completed"
+      "status": "queued"
     },
     {
       "robot": "berkeley_humanoid",
@@ -395,6 +394,29 @@
       "peak_torch_allocated_bytes": 11260285952,
       "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/05_toddlerbot_2xc/final.pt",
       "checkpoint_sha256": "f121d43a83eced22d490d8e8f91414e60d17e301963d4362aa7a2b4b0faaa573"
+    },
+    {
+      "robot": "pal_talos",
+      "display_name": "PAL TALOS",
+      "plot_name": "PAL TALOS",
+      "active_actuators": 30,
+      "canonical_slots": 30,
+      "mass_kg": 94.00318999999999,
+      "root_height_m": 1.025,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 128456,
+      "failure_rate": 0.9918309989653629,
+      "norm_return": -0.05529688484181328,
+      "mean_body_position_rmse_m": 0.22761144416358514,
+      "n_margin_over_0p8": 128790,
+      "n_margin_over_0p9": 128628,
+      "training_wall_seconds": 6816.074140952005,
+      "evaluation_wall_seconds": 192.03013153600477,
+      "peak_torch_allocated_bytes": 11259807744,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/03_pal_talos/final.pt",
+      "checkpoint_sha256": "02a29bb1a9f7fcdbe99520ac76d99d0723850a8ebde63222f76dd79e27549333"
     }
   ],
   "correlations": {},
@@ -429,14 +451,15 @@
       },
       {
         "label": ">=30",
-        "n": 2,
+        "n": 3,
         "robots": [
           "toddlerbot_2xm",
-          "toddlerbot_2xc"
+          "toddlerbot_2xc",
+          "pal_talos"
         ],
-        "mean_failure_rate": 0.4928038667634387,
-        "mean_norm_return": 0.5808642814022249,
-        "mean_rmse_m": 0.05373774421515398
+        "mean_failure_rate": 0.6591462441640801,
+        "mean_norm_return": 0.3688105593208788,
+        "mean_rmse_m": 0.11169564419796436
       }
     ],
     "mass": [
@@ -469,14 +492,15 @@
       },
       {
         "label": ">=40 kg",
-        "n": 2,
+        "n": 3,
         "robots": [
           "pndbotics_adam_lite",
-          "unitree_h1"
+          "unitree_h1",
+          "pal_talos"
         ],
-        "mean_failure_rate": 0.003501551955773121,
-        "mean_norm_return": 0.8599163116248656,
-        "mean_rmse_m": 0.07016743934023452
+        "mean_failure_rate": 0.3329447009589697,
+        "mean_norm_return": 0.5548452461359726,
+        "mean_rmse_m": 0.12264877428135139
       }
     ],
     "height": [
@@ -510,13 +534,14 @@
       },
       {
         "label": ">=1.0 m",
-        "n": 1,
+        "n": 2,
         "robots": [
-          "unitree_h1"
+          "unitree_h1",
+          "pal_talos"
         ],
-        "mean_failure_rate": 0.006053399632472165,
-        "mean_norm_return": 0.8333727067380239,
-        "mean_rmse_m": 0.0831429536480425
+        "mean_failure_rate": 0.49894219929891753,
+        "mean_norm_return": 0.3890379109481053,
+        "mean_rmse_m": 0.1553771989058138
       }
     ]
   }

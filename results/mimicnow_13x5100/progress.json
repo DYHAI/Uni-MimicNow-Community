@@ -3,9 +3,37 @@
   "pipeline_reference": "t1-mimicnow-community: 5100 iter, 4320 envs, 55,356,480 env steps, 129,514-clip evaluation",
   "config": "/home/ding/main/Program/Uni-MimicNow-Community/configs/mimicnow_full_budget.yaml",
   "started_at": "2026-12-28T14:57:17+0800",
-  "resumed_at": "2026-12-30T02:47:13+0800",
-  "pid": 281832,
+  "resumed_at": "2026-12-30T07:52:54+0800",
+  "pid": 495958,
   "robots": {
+    "apptronik_apollo": {
+      "status": "queued"
+    },
+    "pal_talos": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/03_pal_talos",
+      "started_at": "2026-12-30T05:55:56+0800",
+      "training_wall_seconds": 6824.773,
+      "completed_at": "2026-12-30T07:52:53+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/03_pal_talos/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/pal_talos.json",
+      "norms": {
+        "robot": "pal_talos",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 128456,
+        "norm_return": -0.05529688484181328,
+        "mean_body_position_rmse_m": 0.22761144416358514,
+        "n_margin_over_0p8": 128790,
+        "n_margin_over_0p9": 128628,
+        "evaluation_wall_seconds": 192.03013153600477,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/03_pal_talos/final.pt",
+        "checkpoint_sha256": "02a29bb1a9f7fcdbe99520ac76d99d0723850a8ebde63222f76dd79e27549333"
+      }
+    },
     "toddlerbot_2xc": {
       "status": "completed",
       "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
@@ -55,14 +83,6 @@
         "checkpoint_sha256": "9fbef5325fa1bdbd5c65511d82e891a5b10d88935b13aeaa22cf906a0607f706"
       }
     },
-    "pal_talos": {
-      "status": "failed",
-      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
-      "motion_source": "retargeted-from-q1",
-      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/03_pal_talos",
-      "started_at": "2026-12-29T20:11:01+0800",
-      "failed_at": "2026-12-29T20:29:11+0800"
-    },
     "fourier_n1": {
       "status": "completed",
       "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
@@ -111,31 +131,6 @@
         "evaluation_wall_seconds": 1122.134570477996,
         "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/08_berkeley_humanoid/final.pt",
         "checkpoint_sha256": "fe1f6a80488fc41d67ac483bfa1a62edf412c5d279a2fefa8d5a5f36a6aa5e3a"
-      }
-    },
-    "apptronik_apollo": {
-      "status": "completed",
-      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
-      "motion_source": "retargeted-from-q1",
-      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/07_apptronik_apollo",
-      "started_at": "2026-12-29T00:53:00+0800",
-      "training_wall_seconds": 5916.573,
-      "completed_at": "2026-12-29T02:32:37+0800",
-      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/07_apptronik_apollo/final.pt",
-      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/apptronik_apollo.json",
-      "norms": {
-        "robot": "apptronik_apollo",
-        "iterations": 5100,
-        "environment_steps": 55356480,
-        "evaluated_clips": 129514,
-        "n_failed": 129514,
-        "norm_return": 0.03341143943885287,
-        "mean_body_position_rmse_m": 0.15040630241344705,
-        "n_margin_over_0p8": 129514,
-        "n_margin_over_0p9": 129514,
-        "evaluation_wall_seconds": 60.015529490076005,
-        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/07_apptronik_apollo/final.pt",
-        "checkpoint_sha256": "98f06f17dd8a521589131dcc5162808880d5ceb54a27721f4ff35239d032de48"
       }
     },
     "pndbotics_adam_lite": {
@@ -269,7 +264,5 @@
     "qyro_t1_pro": {
       "status": "queued"
     }
-  },
-  "finished_at": "2026-12-30T05:54:44+0800",
-  "success": true
+  }
 }

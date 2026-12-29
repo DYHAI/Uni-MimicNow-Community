@@ -1,0 +1,26 @@
+{
+  "checkpoint_path": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/03_pal_talos/final.pt",
+  "policy_source": "ema half-life 150",
+  "process_to_checkpoint_s": 6816.074140952005,
+  "checkpoint_s": 0.04090572299901396,
+  "deadline_s": 24000.0,
+  "deadline_met": true,
+  "seed": 0,
+  "iteration": 5100,
+  "sim_steps": 55356480,
+  "phase_timings": {
+    "initial_collection": 20.25822370199603,
+    "simulator_collection_reset_observation": 2890.5548189324472,
+    "replay_windows": 595.9877134097478,
+    "world_model_forward_backward_optimizer": 26.73417756883282,
+    "replay_starts_history": 87.50179735903657,
+    "actor_graph_forward_backward_clip": 1892.2421216469447,
+    "actor_optimizer_finite_gate": 34.723208094867005,
+    "critic_features_targets_optimizer": 643.5032085008934,
+    "actor_and_critic": 2668.5759501000066
+  },
+  "t0_s": 705.8823529411765,
+  "t1_s": 723.5294117647059,
+  "peak_torch_allocated_bytes": 11259807744,
+  "phase_accounting": "CPU enqueue wall times; subphases overlap their parents."
+}

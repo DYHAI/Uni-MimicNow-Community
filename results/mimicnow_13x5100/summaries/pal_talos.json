@@ -1,0 +1,14 @@
+{
+  "robot": "pal_talos",
+  "iterations": 5100,
+  "environment_steps": 55356480,
+  "evaluated_clips": 129514,
+  "n_failed": 128456,
+  "norm_return": -0.05529688484181328,
+  "mean_body_position_rmse_m": 0.22761144416358514,
+  "n_margin_over_0p8": 128790,
+  "n_margin_over_0p9": 128628,
+  "evaluation_wall_seconds": 192.03013153600477,
+  "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/03_pal_talos/final.pt",
+  "checkpoint_sha256": "02a29bb1a9f7fcdbe99520ac76d99d0723850a8ebde63222f76dd79e27549333"
+}
