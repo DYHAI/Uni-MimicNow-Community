@@ -110,7 +110,11 @@ class ActorCriticLearner:
     # ---- compiled pieces -------------------------------------------------------------
     def _imag_step(self, S, o_hist, a_prev, f, xi, xi_n, g):
         """One imagined step: act, predict the next state with the world model, observe (with noise)."""
-        a = self.pi(o_hist, g)
+        # Collection and evaluation execute the policy through the same [-20, 20]
+        # action clamp.  Keep the imagined rollout in that action domain too;
+        # otherwise an unconstrained policy can exploit world-model
+        # extrapolation and drive the critic to extreme returns.
+        a = self.pi(o_hist, g).clamp(-20.0, 20.0)
         S1 = self.wm.step(S, a, xi_n)
         f1 = f + 1
         o1 = self.mdp.add_noise(self.mdp.obs(S1, a, xi, f1))

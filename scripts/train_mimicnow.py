@@ -57,6 +57,12 @@ def main():
     p.add_argument("--search-groups", type=int)
     p.add_argument("--utd", type=float)
     p.add_argument("--warmup-steps", type=int)
+    p.add_argument("--wm-only-iters", type=float)
+    p.add_argument("--lr-boost", type=float)
+    p.add_argument("--policy-lr", type=float)
+    p.add_argument("--critic-lr-multiplier", type=float)
+    p.add_argument("--actor-spike-window", type=int)
+    p.add_argument("--actor-spike-scale", type=float)
     args = p.parse_args()
     run_dir = Path(args.run_dir).resolve()
     if (run_dir / "final.pt").exists():
@@ -158,6 +164,18 @@ def main():
         config["utd"] = args.utd
     if args.warmup_steps is not None:
         config["warmup_steps"] = args.warmup_steps
+    if args.wm_only_iters is not None:
+        config["wm_only_iters"] = args.wm_only_iters
+    if args.lr_boost is not None:
+        config["lr_boost"] = args.lr_boost
+    if args.policy_lr is not None:
+        config["policy_lr"] = args.policy_lr
+    if args.critic_lr_multiplier is not None:
+        config["critic_lr_multiplier"] = args.critic_lr_multiplier
+    if args.actor_spike_window is not None:
+        config["actor_spike_window"] = args.actor_spike_window
+    if args.actor_spike_scale is not None:
+        config["actor_spike_scale"] = args.actor_spike_scale
     argv = [
         str(ROOT / "mimicnow/train.py"),
         *yaml_to_argv(config),

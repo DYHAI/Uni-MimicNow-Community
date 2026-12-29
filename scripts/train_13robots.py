@@ -119,6 +119,15 @@ TRAIN_CONFIG_OVERRIDES["pal_talos"] = {
     "search_groups": 8,
     "utd": 1.0 / 15.0,
     "warmup_steps": 384,
+    # TALOS is the heaviest 30-DOF model and has the largest height/velocity
+    # retargeting scale.  Give the world model more time before actor updates,
+    # avoid the initial 3x boost, and keep actor/critic updates conservative.
+    "wm_only_iters": 1800,
+    "lr_boost": 1.0,
+    "policy_lr": 1.0e-4,
+    "critic_lr_multiplier": 1.5,
+    "actor_spike_window": 20,
+    "actor_spike_scale": 1.5,
 }
 
 
@@ -476,6 +485,21 @@ def main() -> None:
                             ("search_groups", "--search-groups"),
                             ("utd", "--utd"),
                             ("warmup_steps", "--warmup-steps"),
+                            ("wm_only_iters", "--wm-only-iters"),
+                            ("lr_boost", "--lr-boost"),
+                            ("policy_lr", "--policy-lr"),
+                            (
+                                "critic_lr_multiplier",
+                                "--critic-lr-multiplier",
+                            ),
+                            (
+                                "actor_spike_window",
+                                "--actor-spike-window",
+                            ),
+                            (
+                                "actor_spike_scale",
+                                "--actor-spike-scale",
+                            ),
                         )
                         if key in config_override
                         for value in (flag, str(config_override[key]))

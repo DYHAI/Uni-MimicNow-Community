@@ -118,11 +118,18 @@ TALOS 与两个 ToddlerBot 的官方资产包含 44 个关节，但 BONES-SEED �
 线搜索，ToddlerBot 使用默认 100 / 50。简化资产、被动关节烘焙和自碰撞关闭清单记录在
 各资产目录的 `simplification.json` 中。
 
+TALOS 的训练重定向尺度和速度范围是三台简化模型中最大的，因此 actor 阶段使用专门的稳定性
+配置：前 1,800 轮仅训练 world model，取消初期 3 倍学习率 boost，actor / world-model 学习率
+分别使用 `1e-4 / 2e-4`，critic 乘数为 `1.5`，并把 actor 梯度尖峰窗口缩短到 20 轮。actor
+的想象 rollout 同时执行与采集、评测一致的 `[-20, 20]` action 限幅，避免策略利用 world
+model 的动作外推区间。
+
 完整配置见
 [`configs/mimicnow_full_budget.yaml`](../configs/mimicnow_full_budget.yaml)。
-该配置的 48 个共享字段与
+该配置的 48 个共享字段保持与
 [`t1-mimicnow-community/configs/mimicnow.yaml`](https://github.com/DYHAI/t1-mimicnow-community/blob/main/configs/mimicnow.yaml)
-完全一致，仅 `robot` 与 `motion_dir` 按型号替换。
+一致；`robot`、`motion_dir`、显存分块以及上文的 TALOS 稳定性参数由
+[`scripts/train_13robots.py`](../scripts/train_13robots.py) 按型号覆盖。
 
 ## 性能结果
 
