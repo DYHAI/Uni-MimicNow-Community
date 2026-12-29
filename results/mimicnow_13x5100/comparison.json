@@ -1,18 +1,22 @@
 {
   "format": "mimicnow_13x5100_comparison_v1",
-  "snapshot_at": "2026-12-30 03:11:57 CST",
-  "completed": 10,
-  "expected": 18,
+  "snapshot_at": "2026-12-30 05:54:48 CST",
+  "completed": 11,
+  "expected": 23,
   "complete": false,
   "missing": [
-    "pal_talos",
-    "apptronik_apollo",
-    "toddlerbot_2xm",
+    "unitree_g1_plus",
+    "unitree_h1_2",
+    "unitree_h2",
+    "unitree_h2_plus",
+    "unitree_r1",
     "agibot_a3",
     "agibot_a3_ultra",
     "agibot_x2_ultra",
     "agibot_x2_edu",
-    "agibot_x1"
+    "agibot_x1",
+    "pal_talos",
+    "apptronik_apollo"
   ],
   "status": [
     {
@@ -21,53 +25,33 @@
       "status": "completed"
     },
     {
-      "robot": "robotis_op3",
-      "display_name": "Robotis OP3",
-      "status": "completed"
-    },
-    {
       "robot": "unitree_g1",
       "display_name": "Unitree G1",
       "status": "completed"
     },
     {
-      "robot": "pal_talos",
-      "display_name": "PAL TALOS",
-      "status": "failed"
+      "robot": "unitree_g1_plus",
+      "display_name": "Unitree G1+",
+      "status": "queued"
     },
     {
-      "robot": "booster_t1",
-      "display_name": "Booster T1",
-      "status": "completed"
+      "robot": "unitree_h1_2",
+      "display_name": "Unitree H1-2",
+      "status": "queued"
     },
     {
-      "robot": "toddlerbot_2xc",
-      "display_name": "ToddlerBot 2XC",
-      "status": "completed"
+      "robot": "unitree_h2",
+      "display_name": "Unitree H2",
+      "status": "queued"
     },
     {
-      "robot": "pndbotics_adam_lite",
-      "display_name": "PNDbotics Adam Lite",
-      "status": "completed"
+      "robot": "unitree_h2_plus",
+      "display_name": "Unitree H2 Plus",
+      "status": "queued"
     },
     {
-      "robot": "apptronik_apollo",
-      "display_name": "Apptronik Apollo",
-      "status": "completed"
-    },
-    {
-      "robot": "berkeley_humanoid",
-      "display_name": "Berkeley Humanoid",
-      "status": "completed"
-    },
-    {
-      "robot": "fourier_n1",
-      "display_name": "Fourier N1",
-      "status": "completed"
-    },
-    {
-      "robot": "toddlerbot_2xm",
-      "display_name": "ToddlerBot 2XM",
+      "robot": "unitree_r1",
+      "display_name": "Unitree R1",
       "status": "queued"
     },
     {
@@ -104,6 +88,51 @@
       "robot": "agibot_x1",
       "display_name": "AgiBot X1",
       "status": "queued"
+    },
+    {
+      "robot": "robotis_op3",
+      "display_name": "Robotis OP3",
+      "status": "completed"
+    },
+    {
+      "robot": "pal_talos",
+      "display_name": "PAL TALOS",
+      "status": "failed"
+    },
+    {
+      "robot": "booster_t1",
+      "display_name": "Booster T1",
+      "status": "completed"
+    },
+    {
+      "robot": "toddlerbot_2xc",
+      "display_name": "ToddlerBot 2XC",
+      "status": "completed"
+    },
+    {
+      "robot": "toddlerbot_2xm",
+      "display_name": "ToddlerBot 2XM",
+      "status": "completed"
+    },
+    {
+      "robot": "pndbotics_adam_lite",
+      "display_name": "PNDbotics Adam Lite",
+      "status": "completed"
+    },
+    {
+      "robot": "apptronik_apollo",
+      "display_name": "Apptronik Apollo",
+      "status": "completed"
+    },
+    {
+      "robot": "berkeley_humanoid",
+      "display_name": "Berkeley Humanoid",
+      "status": "completed"
+    },
+    {
+      "robot": "fourier_n1",
+      "display_name": "Fourier N1",
+      "status": "completed"
     }
   ],
   "config_alignment": "48 shared fields identical to t1-mimicnow-community/configs/mimicnow.yaml; robot and motion_dir are selected per run",
@@ -322,6 +351,29 @@
       "checkpoint_sha256": "4b69ff01fc5ae72b145f9863cac43534defa419bba0b99875366ee63e2ea345a"
     },
     {
+      "robot": "toddlerbot_2xm",
+      "display_name": "ToddlerBot 2XM",
+      "plot_name": "ToddlerBot 2XM",
+      "active_actuators": 30,
+      "canonical_slots": 30,
+      "mass_kg": 3.76887188,
+      "root_height_m": 0.310053,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 51226,
+      "failure_rate": 0.39552480812885094,
+      "norm_return": 0.6291862472723869,
+      "mean_body_position_rmse_m": 0.050910183029263666,
+      "n_margin_over_0p8": 51462,
+      "n_margin_over_0p9": 51267,
+      "training_wall_seconds": 8050.294891871999,
+      "evaluation_wall_seconds": 1676.2720951680021,
+      "peak_torch_allocated_bytes": 11260491776,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/10_toddlerbot_2xm/final.pt",
+      "checkpoint_sha256": "9fbef5325fa1bdbd5c65511d82e891a5b10d88935b13aeaa22cf906a0607f706"
+    },
+    {
       "robot": "toddlerbot_2xc",
       "display_name": "ToddlerBot 2XC",
       "plot_name": "ToddlerBot 2XC",
@@ -377,26 +429,28 @@
       },
       {
         "label": ">=30",
-        "n": 1,
+        "n": 2,
         "robots": [
+          "toddlerbot_2xm",
           "toddlerbot_2xc"
         ],
-        "mean_failure_rate": 0.5900829253980264,
-        "mean_norm_return": 0.5325423155320628,
-        "mean_rmse_m": 0.056565305401044305
+        "mean_failure_rate": 0.4928038667634387,
+        "mean_norm_return": 0.5808642814022249,
+        "mean_rmse_m": 0.05373774421515398
       }
     ],
     "mass": [
       {
         "label": "<15 kg",
-        "n": 2,
+        "n": 3,
         "robots": [
           "robotis_op3",
+          "toddlerbot_2xm",
           "toddlerbot_2xc"
         ],
-        "mean_failure_rate": 0.31137174359528696,
-        "mean_norm_return": 0.6132167622890402,
-        "mean_rmse_m": 0.0550839970015026
+        "mean_failure_rate": 0.33942276510647496,
+        "mean_norm_return": 0.6185399239501558,
+        "mean_rmse_m": 0.053692725677422955
       },
       {
         "label": "15-40 kg",
@@ -428,16 +482,17 @@
     "height": [
       {
         "label": "<0.6 m",
-        "n": 4,
+        "n": 5,
         "robots": [
           "berkeley_humanoid",
           "qyro_q1",
           "robotis_op3",
+          "toddlerbot_2xm",
           "toddlerbot_2xc"
         ],
-        "mean_failure_rate": 0.16057530460027486,
-        "mean_norm_return": 0.7357273352503624,
-        "mean_rmse_m": 0.0502774104743766
+        "mean_failure_rate": 0.20756520530599007,
+        "mean_norm_return": 0.7144191176547672,
+        "mean_rmse_m": 0.05040396498535402
       },
       {
         "label": "0.6-1.0 m",

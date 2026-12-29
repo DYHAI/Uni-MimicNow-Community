@@ -1,0 +1,26 @@
+{
+  "checkpoint_path": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/10_toddlerbot_2xm/final.pt",
+  "policy_source": "ema half-life 150",
+  "process_to_checkpoint_s": 8050.294891871999,
+  "checkpoint_s": 0.07904573300038464,
+  "deadline_s": 24000.0,
+  "deadline_met": true,
+  "seed": 0,
+  "iteration": 5100,
+  "sim_steps": 55356480,
+  "phase_timings": {
+    "initial_collection": 17.087739157002943,
+    "simulator_collection_reset_observation": 2767.690089602962,
+    "replay_windows": 606.3308619685122,
+    "world_model_forward_backward_optimizer": 26.272500120088807,
+    "replay_starts_history": 105.26432390284026,
+    "actor_graph_forward_backward_clip": 2238.696270154229,
+    "actor_optimizer_finite_gate": 41.040892059900216,
+    "critic_features_targets_optimizer": 756.8022384219294,
+    "actor_and_critic": 3155.5365812061136
+  },
+  "t0_s": 264.70588235294116,
+  "t1_s": 405.88235294117646,
+  "peak_torch_allocated_bytes": 11260491776,
+  "phase_accounting": "CPU enqueue wall times; subphases overlap their parents."
+}
