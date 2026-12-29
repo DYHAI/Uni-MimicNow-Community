@@ -1,0 +1,1835 @@
+#usda 1.0
+(
+    "Simplified 30-DOF passive-chain variant of pal_talos"
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "talos"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "talos"
+{
+    def Scope "Physics"
+    {
+        def Material "PhysicsMaterial" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "NewtonMaterialAPI"]
+        )
+        {
+            float newton:contactDamping = 2000
+            float newton:contactStiffness = 1000000
+            float newton:rollingFriction = 0.0001
+            float newton:torsionalFriction = 0.005
+            float physics:dynamicFriction = 1
+            float physics:staticFriction = 1
+        }
+
+        def MjcActuator "torso_1_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -2000, -38.483, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 1.25664
+            uniform double mjc:ctrlRange:min = -1.25664
+            uniform double[] mjc:gainPrm = [2000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_1_joint>
+        }
+
+        def MjcActuator "torso_2_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -500, -23.2334, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.733038
+            uniform double mjc:ctrlRange:min = -0.226893
+            uniform double[] mjc:gainPrm = [500, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/torso_2_joint>
+        }
+
+        def MjcActuator "head_1_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -200, -5.1531, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.785398
+            uniform double mjc:ctrlRange:min = -0.20944
+            uniform double[] mjc:gainPrm = [200, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/head_1_link/head_1_joint>
+        }
+
+        def MjcActuator "head_2_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -1000, -4.85928, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 1.309
+            uniform double mjc:ctrlRange:min = -1.309
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/head_1_link/head_2_link/head_2_joint>
+        }
+
+        def MjcActuator "arm_left_1_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -4.57583, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.785398
+            uniform double mjc:ctrlRange:min = -1.5708
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_1_joint>
+        }
+
+        def MjcActuator "arm_left_2_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -17.4868, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 2.87107
+            uniform double mjc:ctrlRange:min = 0.00872665
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_2_joint>
+        }
+
+        def MjcActuator "arm_left_3_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -1.49316, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 2.42601
+            uniform double mjc:ctrlRange:min = -2.42601
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_3_joint>
+        }
+
+        def MjcActuator "arm_left_4_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -5.39104, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = -0.00349066
+            uniform double mjc:ctrlRange:min = -2.23402
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_4_joint>
+        }
+
+        def MjcActuator "arm_left_5_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -1.04708, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 2.51327
+            uniform double mjc:ctrlRange:min = -2.51327
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_5_joint>
+        }
+
+        def MjcActuator "arm_left_6_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -2.0252, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 1.37008
+            uniform double mjc:ctrlRange:min = -1.37008
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_6_joint>
+        }
+
+        def MjcActuator "arm_left_7_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -1.88073, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.680678
+            uniform double mjc:ctrlRange:min = -0.680678
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/arm_left_7_joint>
+        }
+
+        def MjcActuator "arm_right_1_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -4.5666, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 1.5708
+            uniform double mjc:ctrlRange:min = -0.785398
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_1_joint>
+        }
+
+        def MjcActuator "arm_right_2_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -17.4821, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = -0.00872665
+            uniform double mjc:ctrlRange:min = -2.87107
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_2_joint>
+        }
+
+        def MjcActuator "arm_right_3_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -1.44322, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 2.42601
+            uniform double mjc:ctrlRange:min = -2.42601
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_3_joint>
+        }
+
+        def MjcActuator "arm_right_4_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -5.37115, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = -0.00349066
+            uniform double mjc:ctrlRange:min = -2.23402
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_4_joint>
+        }
+
+        def MjcActuator "arm_right_5_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -1.04137, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 2.51327
+            uniform double mjc:ctrlRange:min = -2.51327
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_5_joint>
+        }
+
+        def MjcActuator "arm_right_6_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -2.02464, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 1.37008
+            uniform double mjc:ctrlRange:min = -1.37008
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_6_joint>
+        }
+
+        def MjcActuator "arm_right_7_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -100, -1.87533, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.680678
+            uniform double mjc:ctrlRange:min = -0.680678
+            uniform double[] mjc:gainPrm = [100, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/arm_right_7_joint>
+        }
+
+        def MjcActuator "leg_left_1_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -1000, -16.4063, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 1.5708
+            uniform double mjc:ctrlRange:min = -0.349066
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_left_1_link/leg_left_1_joint>
+        }
+
+        def MjcActuator "leg_left_2_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -1000, -65.4327, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.5236
+            uniform double mjc:ctrlRange:min = -0.5236
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_2_joint>
+        }
+
+        def MjcActuator "leg_left_3_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -1000, -27.7727, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.7
+            uniform double mjc:ctrlRange:min = -2.095
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_3_joint>
+        }
+
+        def MjcActuator "leg_left_4_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -1000, -17.8006, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 2.618
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link/leg_left_4_joint>
+        }
+
+        def MjcActuator "leg_left_5_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -10000, -28.2299, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.68
+            uniform double mjc:ctrlRange:min = -1.27
+            uniform double[] mjc:gainPrm = [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link/leg_left_5_link/leg_left_5_joint>
+        }
+
+        def MjcActuator "leg_left_6_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -10000, -18.1177, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.5236
+            uniform double mjc:ctrlRange:min = -0.5236
+            uniform double[] mjc:gainPrm = [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link/leg_left_5_link/leg_left_6_link/leg_left_6_joint>
+        }
+
+        def MjcActuator "leg_right_1_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -1000, -16.3872, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.349066
+            uniform double mjc:ctrlRange:min = -1.5708
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_right_1_link/leg_right_1_joint>
+        }
+
+        def MjcActuator "leg_right_2_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -1000, -65.4343, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.5236
+            uniform double mjc:ctrlRange:min = -0.5236
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_2_joint>
+        }
+
+        def MjcActuator "leg_right_3_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -1000, -27.7696, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.7
+            uniform double mjc:ctrlRange:min = -2.095
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_3_joint>
+        }
+
+        def MjcActuator "leg_right_4_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -1000, -17.7979, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 2.618
+            uniform double[] mjc:gainPrm = [1000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link/leg_right_4_joint>
+        }
+
+        def MjcActuator "leg_right_5_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -10000, -28.2296, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.68
+            uniform double mjc:ctrlRange:min = -1.27
+            uniform double[] mjc:gainPrm = [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link/leg_right_5_link/leg_right_5_joint>
+        }
+
+        def MjcActuator "leg_right_6_joint_position"
+        {
+            uniform double[] mjc:biasPrm = [0, -10000, -18.1177, 0, 0, 0, 0, 0, 0, 0]
+            uniform token mjc:biasType = "affine"
+            uniform double mjc:ctrlRange:max = 0.5236
+            uniform double mjc:ctrlRange:min = -0.5236
+            uniform double[] mjc:gainPrm = [10000, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            rel mjc:target = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link/leg_right_5_link/leg_right_6_link/leg_right_6_joint>
+        }
+    }
+
+    def "Geometry"
+    {
+        def "base_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsFilteredPairsAPI"]
+        )
+        {
+            uniform bool newton:jointsAddMobility = 1
+            point3f physics:centerOfMass = (-0.0570942, 0.00153054, -0.0762521)
+            float3 physics:diagonalInertia = (0.23241, 0.200537, 0.0841093)
+            prepend rel physics:filteredPairs = [
+                </talos/Geometry/base_link/torso_1_link/torso_2_link>,
+                </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link>,
+                </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link>,
+            ]
+            float physics:mass = 15.3628
+            quatf physics:principalAxes = (0.52870506, 0.53289306, -0.46798003, 0.46635902)
+
+            over "base_link_collision" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                uniform int mjc:group = 3
+                uniform double[] mjc:solref = [0.001, 1]
+                float newton:contactGap = 0
+                uniform token physics:approximation = "convexHull"
+                float physics:density = 1000
+            }
+
+            def "torso_1_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.00078223, 0.00003528, -0.0178246)
+                float3 physics:diagonalInertia = (0.00639091, 0.00622386, 0.00410256)
+                float physics:mass = 2.29466
+                quatf physics:principalAxes = (0.70374376, 0.70423275, 0.06634518, -0.06632778)
+
+                over "torso_1_1" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                    uniform int mjc:group = 3
+                    uniform double[] mjc:solref = [0.001, 1]
+                    float newton:contactGap = 0
+                    uniform token physics:approximation = "convexHull"
+                    float physics:density = 1000
+                }
+
+                def PhysicsRevoluteJoint "torso_1_joint" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 200
+                    uniform double mjc:actuatorfrcrange:min = -200
+                    uniform double mjc:damping = 1
+                    float newton:damping = 0.017453292
+                    float newton:friction = 2
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </talos/Geometry/base_link>
+                    rel physics:body1 = </talos/Geometry/base_link/torso_1_link>
+                    point3f physics:localPos0 = (0, 0, 0.0722)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (1, 0, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -72.00017
+                    float physics:upperLimit = 72.00017
+                }
+
+                def "torso_2_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.0463, -0.000989647, 0.145241)
+                    float3 physics:diagonalInertia = (0.444971, 0.320913, 0.299991)
+                    float physics:mass = 16.984
+                    quatf physics:principalAxes = (0.704021, 0.708473, 0.0363665, -0.0331367)
+
+                    over "torso_2_collision" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.001, 1]
+                        float newton:contactGap = 0
+                        uniform token physics:approximation = "convexHull"
+                        float physics:density = 1000
+                    }
+
+                    def PhysicsRevoluteJoint "torso_2_joint" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 200
+                        uniform double mjc:actuatorfrcrange:min = -200
+                        uniform double mjc:damping = 1
+                        float newton:damping = 0.017453292
+                        float newton:friction = 2
+                        uniform token physics:axis = "Y"
+                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link>
+                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link>
+                        point3f physics:localPos0 = (0, 0, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -13.000011
+                        float physics:upperLimit = 41.999985
+                    }
+
+                    def "head_1_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.00157211, -0.00157919, 0.0217577)
+                        float3 physics:diagonalInertia = (0.0022809, 0.00202202, 0.00110971)
+                        float physics:mass = 0.73746
+                        quatf physics:principalAxes = (0.679576, 0.71147, -0.126684, 0.126246)
+
+                        over "head_1_collision" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.001, 1]
+                            float newton:contactGap = 0
+                            uniform token physics:approximation = "convexHull"
+                            float physics:density = 1000
+                        }
+
+                        def PhysicsRevoluteJoint "head_1_joint" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 8
+                            uniform double mjc:actuatorfrcrange:min = -8
+                            uniform double mjc:damping = 0.5
+                            float newton:damping = 0.008726646
+                            float newton:friction = 1
+                            uniform token physics:axis = "Y"
+                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link>
+                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/head_1_link>
+                            point3f physics:localPos0 = (0, 0, 0.316)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -12.000028
+                            float physics:upperLimit = 44.999992
+                        }
+
+                        def "head_2_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (0.0108233, 0.000630364, 0.142045)
+                            float3 physics:diagonalInertia = (0.0110721, 0.0109715, 0.00581517)
+                            float physics:mass = 1.46795
+                            quatf physics:principalAxes = (0.5849271, -0.029460104, -0.020192701, 0.8102991)
+
+                            over "head_2_default_collision" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                                uniform int mjc:group = 3
+                                uniform double[] mjc:solref = [0.001, 1]
+                                float newton:contactGap = 0
+                                uniform token physics:approximation = "convexHull"
+                                float physics:density = 1000
+                            }
+
+                            over "head" (
+                                prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                            )
+                            {
+                                uniform int mjc:group = 5
+                            }
+
+                            def PhysicsRevoluteJoint "head_2_joint" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 4
+                                uniform double mjc:actuatorfrcrange:min = -4
+                                uniform double mjc:damping = 0.5
+                                float newton:damping = 0.008726646
+                                float newton:friction = 1
+                                uniform token physics:axis = "Z"
+                                rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/head_1_link>
+                                rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/head_1_link/head_2_link>
+                                point3f physics:localPos0 = (0, 0, 0)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = -75.000175
+                                float physics:upperLimit = 75.000175
+                            }
+                        }
+                    }
+
+                    def "arm_left_1_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.0002762, 0.100602, 0.0443742)
+                        float3 physics:diagonalInertia = (0.0135919, 0.012374, 0.00418528)
+                        float physics:mass = 2.71457
+                        quatf physics:principalAxes = (0.5091871, 0.5200761, -0.49201608, 0.4776711)
+
+                        def PhysicsRevoluteJoint "arm_left_1_joint" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 100
+                            uniform double mjc:actuatorfrcrange:min = -100
+                            uniform double mjc:damping = 1
+                            float newton:damping = 0.017453292
+                            float newton:friction = 1
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link>
+                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link>
+                            point3f physics:localPos0 = (0, 0.1575, 0.232)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -90.00021
+                            float physics:upperLimit = 44.999992
+                        }
+
+                        def "arm_left_2_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (0.0143883, 0.00092938, -0.0868427)
+                            float3 physics:diagonalInertia = (0.0140925, 0.0138001, 0.00368288)
+                            float physics:mass = 2.42509
+                            quatf physics:principalAxes = (0.9819136, 0.009645026, 0.16499893, 0.09234757)
+
+                            def PhysicsRevoluteJoint "arm_left_2_joint" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 100
+                                uniform double mjc:actuatorfrcrange:min = -100
+                                uniform double mjc:damping = 1
+                                float newton:damping = 0.017453292
+                                float newton:friction = 1
+                                uniform token physics:axis = "X"
+                                rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link>
+                                rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link>
+                                point3f physics:localPos0 = (0.00493, 0.1365, 0.04673)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = 0.50000024
+                                float physics:upperLimit = 164.5002
+                            }
+
+                            def "arm_left_3_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (0.0136084, 0.0124162, -0.2499)
+                                float3 physics:diagonalInertia = (0.00735601, 0.00699198, 0.0036592)
+                                float physics:mass = 2.20874
+                                quatf physics:principalAxes = (0.99171776, 0.06910718, -0.105591975, -0.023884794)
+
+                                def PhysicsRevoluteJoint "arm_left_3_joint" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 70
+                                    uniform double mjc:actuatorfrcrange:min = -70
+                                    uniform double mjc:damping = 1
+                                    float newton:damping = 0.017453292
+                                    float newton:friction = 1
+                                    uniform token physics:axis = "Z"
+                                    rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link>
+                                    rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link>
+                                    point3f physics:localPos0 = (0, 0, 0)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -139.00014
+                                    float physics:upperLimit = 139.00014
+                                }
+
+                                def "arm_left_4_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (-0.00810404, -0.0194433, -0.0332924)
+                                    float3 physics:diagonalInertia = (0.00326211, 0.002924, 0.00111543)
+                                    prepend rel physics:filteredPairs = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link>
+                                    float physics:mass = 0.815675
+                                    quatf physics:principalAxes = (0.42858604, -0.11894001, 0.057285003, 0.8938041)
+
+                                    def PhysicsRevoluteJoint "arm_left_4_joint" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 70
+                                        uniform double mjc:actuatorfrcrange:min = -70
+                                        uniform double mjc:damping = 1
+                                        float newton:damping = 0.017453292
+                                        float newton:friction = 1
+                                        uniform token physics:axis = "Y"
+                                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link>
+                                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link>
+                                        point3f physics:localPos0 = (0.02, 0, -0.2782)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -127.999916
+                                        float physics:upperLimit = -0.20000009
+                                    }
+
+                                    def "arm_left_5_link" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                    )
+                                    {
+                                        point3f physics:centerOfMass = (-0.00006, 0.003262, 0.079625)
+                                        float3 physics:diagonalInertia = (0.004373, 0.003495, 0.002278)
+                                        prepend rel physics:filteredPairs = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link>
+                                        float physics:mass = 1.87792
+                                        quatf physics:principalAxes = (0.71171224, -0.019748008, 0.013153604, 0.70207024)
+
+                                        def PhysicsRevoluteJoint "arm_left_5_joint" (
+                                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:actuatorfrcrange:max = 20
+                                            uniform double mjc:actuatorfrcrange:min = -20
+                                            uniform double mjc:damping = 1
+                                            float newton:damping = 0.017453292
+                                            float newton:friction = 1
+                                            uniform token physics:axis = "Z"
+                                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link>
+                                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link>
+                                            point3f physics:localPos0 = (-0.02, 0, -0.2643)
+                                            point3f physics:localPos1 = (0, 0, 0)
+                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                            float physics:lowerLimit = -143.99977
+                                            float physics:upperLimit = 143.99977
+                                        }
+
+                                        def "arm_left_6_link" (
+                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                        )
+                                        {
+                                            point3f physics:centerOfMass = (0.000021, -0.001965, -0.000591)
+                                            float3 physics:diagonalInertia = (0.000154, 0.000141, 0.000107)
+                                            prepend rel physics:filteredPairs = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link>
+                                            float physics:mass = 0.40931
+                                            quatf physics:principalAxes = (0.010435601, 0.70667803, 0.012267201, 0.70735204)
+
+                                            def PhysicsRevoluteJoint "arm_left_6_joint" (
+                                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                            )
+                                            {
+                                                uniform double mjc:actuatorfrcrange:max = 8
+                                                uniform double mjc:actuatorfrcrange:min = -8
+                                                uniform double mjc:damping = 1
+                                                float newton:damping = 0.017453292
+                                                float newton:friction = 1
+                                                uniform token physics:axis = "X"
+                                                rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link>
+                                                rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link>
+                                                point3f physics:localPos0 = (0, 0, 0)
+                                                point3f physics:localPos1 = (0, 0, 0)
+                                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                                float physics:lowerLimit = -78.4998
+                                                float physics:upperLimit = 78.4998
+                                            }
+
+                                            def "arm_left_7_link" (
+                                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                            )
+                                            {
+                                                point3f physics:centerOfMass = (0.00215393, 0.00361697, -0.0837948)
+                                                float3 physics:diagonalInertia = (0.00273016, 0.00272405, 0.0010495)
+                                                prepend rel physics:filteredPairs = [
+                                                    </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_motor_double_link>,
+                                                    </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_double_link>,
+                                                    </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_motor_single_link>,
+                                                    </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_single_link>,
+                                                ]
+                                                float physics:mass = 1.04198
+                                                quatf physics:principalAxes = (0.9663041, 0.019240702, 0.050056107, -0.25175503)
+
+                                                def PhysicsRevoluteJoint "arm_left_7_joint" (
+                                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                                )
+                                                {
+                                                    uniform double mjc:actuatorfrcrange:max = 8
+                                                    uniform double mjc:actuatorfrcrange:min = -8
+                                                    uniform double mjc:damping = 1
+                                                    float newton:damping = 0.017453292
+                                                    float newton:friction = 1
+                                                    uniform token physics:axis = "Y"
+                                                    rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link>
+                                                    rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link>
+                                                    point3f physics:localPos0 = (0, 0, 0)
+                                                    point3f physics:localPos1 = (0, 0, 0)
+                                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                                    float physics:lowerLimit = -38.999977
+                                                    float physics:upperLimit = 38.999977
+                                                }
+
+                                                def "gripper_left_motor_double_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    point3f physics:centerOfMass = (0.019654, 0.018572, -0.011998)
+                                                    float3 physics:diagonalInertia = (0.000272, 0.000221, 0.00008)
+                                                    prepend rel physics:filteredPairs = [
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_double_link>,
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_double_link/gripper_left_fingertip_2_link>,
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_motor_single_link>,
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_single_link>,
+                                                    ]
+                                                    float physics:mass = 0.134356
+                                                    quatf physics:principalAxes = (0.43470594, 0.5887079, -0.021795599, 0.6811599)
+
+                                                    def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                    {
+                                                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link>
+                                                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_motor_double_link>
+                                                        point3f physics:localPos0 = (0, 0.02025, -0.122475)
+                                                        point3f physics:localPos1 = (0, 0, 0)
+                                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                                    }
+                                                }
+
+                                                def "gripper_left_inner_double_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    point3f physics:centerOfMass = (-0.013283, 0.036852, -0.023153)
+                                                    float3 physics:diagonalInertia = (0.000144, 0.0000889999, 0.000074)
+                                                    prepend rel physics:filteredPairs = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_motor_single_link>
+                                                    float physics:mass = 0.087986
+                                                    quatf physics:principalAxes = (0.31256804, 0.6338131, 0.36524403, 0.60595304)
+
+                                                    def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                    {
+                                                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link>
+                                                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_double_link>
+                                                        point3f physics:localPos0 = (0, 0.00525, -0.148455)
+                                                        point3f physics:localPos1 = (0, 0, 0)
+                                                        quatf physics:localRot0 = (0.9800666, -0.19866924, 0, 0)
+                                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                                    }
+
+                                                    def "gripper_left_fingertip_1_link" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                                    )
+                                                    {
+                                                        point3f physics:centerOfMass = (0, 0.004604, -0.002537)
+                                                        float3 physics:diagonalInertia = (0.00000899999, 0.000008, 0.000002)
+                                                        prepend rel physics:filteredPairs = [
+                                                            </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_double_link/gripper_left_fingertip_2_link>,
+                                                            </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_single_link/gripper_left_fingertip_3_link>,
+                                                        ]
+                                                        float physics:mass = 0.026301
+                                                        quatf physics:principalAxes = (0.7031603, -0.07460303, 0.07460303, 0.7031603)
+
+                                                        def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                        {
+                                                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_double_link>
+                                                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_double_link/gripper_left_fingertip_1_link>
+                                                            point3f physics:localPos0 = (0.032, 0.04589, -0.06553)
+                                                            point3f physics:localPos1 = (0, 0, 0)
+                                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                                        }
+                                                    }
+
+                                                    def "gripper_left_fingertip_2_link" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                                    )
+                                                    {
+                                                        point3f physics:centerOfMass = (0, 0.004604, -0.002537)
+                                                        float3 physics:diagonalInertia = (0.00000899999, 0.000008, 0.000002)
+                                                        prepend rel physics:filteredPairs = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_single_link/gripper_left_fingertip_3_link>
+                                                        float physics:mass = 0.026301
+                                                        quatf physics:principalAxes = (0.7031603, -0.07460303, 0.07460303, 0.7031603)
+
+                                                        def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                        {
+                                                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_double_link>
+                                                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_double_link/gripper_left_fingertip_2_link>
+                                                            point3f physics:localPos0 = (-0.032, 0.04589, -0.06553)
+                                                            point3f physics:localPos1 = (0, 0, 0)
+                                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                                        }
+                                                    }
+                                                }
+
+                                                def "gripper_left_motor_single_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    point3f physics:centerOfMass = (0.025237, -0.011231, -0.008158)
+                                                    float3 physics:diagonalInertia = (0.000171, 0.000142, 0.000051)
+                                                    prepend rel physics:filteredPairs = [
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_single_link>,
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_single_link/gripper_left_fingertip_3_link>,
+                                                        </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link>,
+                                                    ]
+                                                    float physics:mass = 0.107923
+                                                    quatf physics:principalAxes = (-0.42907912, 0.58875716, 0.053092614, 0.6829622)
+
+                                                    def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                    {
+                                                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link>
+                                                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_motor_single_link>
+                                                        point3f physics:localPos0 = (0, -0.02025, -0.122475)
+                                                        point3f physics:localPos1 = (0, 0, 0)
+                                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                                    }
+                                                }
+
+                                                def "gripper_left_inner_single_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                                )
+                                                {
+                                                    point3f physics:centerOfMass = (0, -0.034565, -0.021412)
+                                                    float3 physics:diagonalInertia = (0.000043, 0.000042, 0.000011)
+                                                    float physics:mass = 0.047177
+                                                    quatf physics:principalAxes = (0.67219615, -0.21672304, 0.21211104, 0.67542017)
+
+                                                    def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                    {
+                                                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link>
+                                                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_single_link>
+                                                        point3f physics:localPos0 = (0, -0.00525, -0.148455)
+                                                        point3f physics:localPos1 = (0, 0, 0)
+                                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                                    }
+
+                                                    def "gripper_left_fingertip_3_link" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                                    )
+                                                    {
+                                                        point3f physics:centerOfMass = (0, 0.004604, -0.002537)
+                                                        float3 physics:diagonalInertia = (0.00000899999, 0.000008, 0.000002)
+                                                        float physics:mass = 0.026301
+                                                        quatf physics:principalAxes = (0.7031603, -0.07460303, 0.07460303, 0.7031603)
+
+                                                        over "left_palm" (
+                                                            prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                                                        )
+                                                        {
+                                                            uniform int mjc:group = 5
+                                                        }
+
+                                                        def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                        {
+                                                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_single_link>
+                                                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_left_1_link/arm_left_2_link/arm_left_3_link/arm_left_4_link/arm_left_5_link/arm_left_6_link/arm_left_7_link/gripper_left_inner_single_link/gripper_left_fingertip_3_link>
+                                                            point3f physics:localPos0 = (0, -0.04589, -0.06553)
+                                                            point3f physics:localPos1 = (0, 0, 0)
+                                                            quatf physics:localRot0 = (6.123234e-17, 0, 0, 1)
+                                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    def "arm_right_1_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.0002762, -0.100602, 0.0443742)
+                        float3 physics:diagonalInertia = (0.0135919, 0.012374, 0.00418528)
+                        float physics:mass = 2.71457
+                        quatf physics:principalAxes = (0.5200761, 0.5091871, -0.4776711, 0.49201608)
+
+                        def PhysicsRevoluteJoint "arm_right_1_joint" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 100
+                            uniform double mjc:actuatorfrcrange:min = -100
+                            uniform double mjc:damping = 1
+                            float newton:damping = 0.017453292
+                            float newton:friction = 1
+                            uniform token physics:axis = "Z"
+                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link>
+                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link>
+                            point3f physics:localPos0 = (0, -0.1575, 0.232)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -44.999992
+                            float physics:upperLimit = 90.00021
+                        }
+
+                        def "arm_right_2_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (0.0143883, -0.00092938, -0.0868427)
+                            float3 physics:diagonalInertia = (0.0140925, 0.0138001, 0.00368288)
+                            float physics:mass = 2.42509
+                            quatf physics:principalAxes = (0.9819136, -0.009645026, 0.16499893, -0.09234757)
+
+                            def PhysicsRevoluteJoint "arm_right_2_joint" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 100
+                                uniform double mjc:actuatorfrcrange:min = -100
+                                uniform double mjc:damping = 1
+                                float newton:damping = 0.017453292
+                                float newton:friction = 1
+                                uniform token physics:axis = "X"
+                                rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link>
+                                rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link>
+                                point3f physics:localPos0 = (0.00493, -0.1365, 0.04673)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = -164.5002
+                                float physics:upperLimit = -0.50000024
+                            }
+
+                            def "arm_right_3_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (0.0136084, -0.0124162, -0.2499)
+                                float3 physics:diagonalInertia = (0.00735601, 0.00699198, 0.0036592)
+                                float physics:mass = 2.20874
+                                quatf physics:principalAxes = (0.99171776, -0.06910718, -0.105591975, 0.023884794)
+
+                                def PhysicsRevoluteJoint "arm_right_3_joint" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 70
+                                    uniform double mjc:actuatorfrcrange:min = -70
+                                    uniform double mjc:damping = 1
+                                    float newton:damping = 0.017453292
+                                    float newton:friction = 1
+                                    uniform token physics:axis = "Z"
+                                    rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link>
+                                    rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link>
+                                    point3f physics:localPos0 = (0, 0, 0)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -139.00014
+                                    float physics:upperLimit = 139.00014
+                                }
+
+                                def "arm_right_4_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (-0.00810404, -0.0194433, -0.0332924)
+                                    float3 physics:diagonalInertia = (0.00326211, 0.002924, 0.00111543)
+                                    prepend rel physics:filteredPairs = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link>
+                                    float physics:mass = 0.815675
+                                    quatf physics:principalAxes = (0.42858604, -0.11894001, 0.057285003, 0.8938041)
+
+                                    def PhysicsRevoluteJoint "arm_right_4_joint" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 70
+                                        uniform double mjc:actuatorfrcrange:min = -70
+                                        uniform double mjc:damping = 1
+                                        float newton:damping = 0.017453292
+                                        float newton:friction = 1
+                                        uniform token physics:axis = "Y"
+                                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link>
+                                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link>
+                                        point3f physics:localPos0 = (0.02, 0, -0.2782)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -127.999916
+                                        float physics:upperLimit = -0.20000009
+                                    }
+
+                                    def "arm_right_5_link" (
+                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                    )
+                                    {
+                                        point3f physics:centerOfMass = (-0.00006, -0.003262, 0.079625)
+                                        float3 physics:diagonalInertia = (0.004373, 0.003495, 0.002278)
+                                        prepend rel physics:filteredPairs = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link>
+                                        float physics:mass = 1.87792
+                                        quatf physics:principalAxes = (0.70207024, 0.013153604, -0.019748008, 0.71171224)
+
+                                        def PhysicsRevoluteJoint "arm_right_5_joint" (
+                                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                        )
+                                        {
+                                            uniform double mjc:actuatorfrcrange:max = 20
+                                            uniform double mjc:actuatorfrcrange:min = -20
+                                            uniform double mjc:damping = 1
+                                            float newton:damping = 0.017453292
+                                            float newton:friction = 1
+                                            uniform token physics:axis = "Z"
+                                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link>
+                                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link>
+                                            point3f physics:localPos0 = (-0.02, 0, -0.2643)
+                                            point3f physics:localPos1 = (0, 0, 0)
+                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                            float physics:lowerLimit = -143.99977
+                                            float physics:upperLimit = 143.99977
+                                        }
+
+                                        def "arm_right_6_link" (
+                                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                        )
+                                        {
+                                            point3f physics:centerOfMass = (0.000021, 0.001965, -0.000591)
+                                            float3 physics:diagonalInertia = (0.000154, 0.000141, 0.000107)
+                                            prepend rel physics:filteredPairs = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link>
+                                            float physics:mass = 0.40931
+                                            quatf physics:principalAxes = (-0.010435601, 0.70667803, -0.012267201, 0.70735204)
+
+                                            def PhysicsRevoluteJoint "arm_right_6_joint" (
+                                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                            )
+                                            {
+                                                uniform double mjc:actuatorfrcrange:max = 8
+                                                uniform double mjc:actuatorfrcrange:min = -8
+                                                uniform double mjc:damping = 1
+                                                float newton:damping = 0.017453292
+                                                float newton:friction = 1
+                                                uniform token physics:axis = "X"
+                                                rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link>
+                                                rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link>
+                                                point3f physics:localPos0 = (0, 0, 0)
+                                                point3f physics:localPos1 = (0, 0, 0)
+                                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                                float physics:lowerLimit = -78.4998
+                                                float physics:upperLimit = 78.4998
+                                            }
+
+                                            def "arm_right_7_link" (
+                                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                            )
+                                            {
+                                                point3f physics:centerOfMass = (0.0023011, -0.00361697, -0.0837948)
+                                                float3 physics:diagonalInertia = (0.00273231, 0.00271796, 0.00105208)
+                                                prepend rel physics:filteredPairs = [
+                                                    </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_motor_double_link>,
+                                                    </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_double_link>,
+                                                    </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_motor_single_link>,
+                                                    </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_single_link>,
+                                                ]
+                                                float physics:mass = 1.04198
+                                                quatf physics:principalAxes = (0.9271229, -0.014927798, 0.046537198, 0.37155697)
+
+                                                def PhysicsRevoluteJoint "arm_right_7_joint" (
+                                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                                )
+                                                {
+                                                    uniform double mjc:actuatorfrcrange:max = 8
+                                                    uniform double mjc:actuatorfrcrange:min = -8
+                                                    uniform double mjc:damping = 1
+                                                    float newton:damping = 0.017453292
+                                                    float newton:friction = 1
+                                                    uniform token physics:axis = "Y"
+                                                    rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link>
+                                                    rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link>
+                                                    point3f physics:localPos0 = (0, 0, 0)
+                                                    point3f physics:localPos1 = (0, 0, 0)
+                                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                                    float physics:lowerLimit = -38.999977
+                                                    float physics:upperLimit = 38.999977
+                                                }
+
+                                                def "gripper_right_motor_double_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    point3f physics:centerOfMass = (0.019654, 0.018572, -0.011998)
+                                                    float3 physics:diagonalInertia = (0.000272, 0.000221, 0.00008)
+                                                    prepend rel physics:filteredPairs = [
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_double_link>,
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_double_link/gripper_right_fingertip_2_link>,
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_motor_single_link>,
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_single_link>,
+                                                    ]
+                                                    float physics:mass = 0.134356
+                                                    quatf physics:principalAxes = (0.43470594, 0.5887079, -0.021795599, 0.6811599)
+
+                                                    def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                    {
+                                                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link>
+                                                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_motor_double_link>
+                                                        point3f physics:localPos0 = (0, -0.02025, -0.122475)
+                                                        point3f physics:localPos1 = (0, 0, 0)
+                                                        quatf physics:localRot0 = (-1.6081226e-16, 0, 0, 1)
+                                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                                    }
+                                                }
+
+                                                def "gripper_right_inner_double_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    point3f physics:centerOfMass = (-0.013283, 0.036852, -0.023153)
+                                                    float3 physics:diagonalInertia = (0.000144, 0.0000889999, 0.000074)
+                                                    prepend rel physics:filteredPairs = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_motor_single_link>
+                                                    float physics:mass = 0.087986
+                                                    quatf physics:principalAxes = (0.31256804, 0.6338131, 0.36524403, 0.60595304)
+
+                                                    def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                    {
+                                                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link>
+                                                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_double_link>
+                                                        point3f physics:localPos0 = (0, -0.00525, -0.148455)
+                                                        point3f physics:localPos1 = (0, 0, 0)
+                                                        quatf physics:localRot0 = (-1.6081226e-16, 0, -0.19866933, 0.9800666)
+                                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                                    }
+
+                                                    def "gripper_right_fingertip_1_link" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                                    )
+                                                    {
+                                                        point3f physics:centerOfMass = (0, 0.004604, -0.002537)
+                                                        float3 physics:diagonalInertia = (0.00000899999, 0.000008, 0.000002)
+                                                        prepend rel physics:filteredPairs = [
+                                                            </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_double_link/gripper_right_fingertip_2_link>,
+                                                            </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_single_link/gripper_right_fingertip_3_link>,
+                                                        ]
+                                                        float physics:mass = 0.026301
+                                                        quatf physics:principalAxes = (0.7031603, -0.07460303, 0.07460303, 0.7031603)
+
+                                                        def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                        {
+                                                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_double_link>
+                                                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_double_link/gripper_right_fingertip_1_link>
+                                                            point3f physics:localPos0 = (0.032, 0.04589, -0.06553)
+                                                            point3f physics:localPos1 = (0, 0, 0)
+                                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                                        }
+                                                    }
+
+                                                    def "gripper_right_fingertip_2_link" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                                    )
+                                                    {
+                                                        point3f physics:centerOfMass = (0, 0.004604, -0.002537)
+                                                        float3 physics:diagonalInertia = (0.00000899999, 0.000008, 0.000002)
+                                                        prepend rel physics:filteredPairs = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_single_link/gripper_right_fingertip_3_link>
+                                                        float physics:mass = 0.026301
+                                                        quatf physics:principalAxes = (0.7031603, -0.07460303, 0.07460303, 0.7031603)
+
+                                                        over "right_palm" (
+                                                            prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                                                        )
+                                                        {
+                                                            uniform int mjc:group = 5
+                                                        }
+
+                                                        def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                        {
+                                                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_double_link>
+                                                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_double_link/gripper_right_fingertip_2_link>
+                                                            point3f physics:localPos0 = (-0.032, 0.04589, -0.06553)
+                                                            point3f physics:localPos1 = (0, 0, 0)
+                                                            quatf physics:localRot0 = (1, 0, 0, 0)
+                                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                                        }
+                                                    }
+                                                }
+
+                                                def "gripper_right_motor_single_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                                                )
+                                                {
+                                                    point3f physics:centerOfMass = (0.025237, -0.011231, -0.008158)
+                                                    float3 physics:diagonalInertia = (0.000171, 0.000142, 0.000051)
+                                                    prepend rel physics:filteredPairs = [
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_single_link>,
+                                                        </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_single_link/gripper_right_fingertip_3_link>,
+                                                        </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link>,
+                                                    ]
+                                                    float physics:mass = 0.107923
+                                                    quatf physics:principalAxes = (-0.42907912, 0.58875716, 0.053092614, 0.6829622)
+
+                                                    def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                    {
+                                                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link>
+                                                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_motor_single_link>
+                                                        point3f physics:localPos0 = (0, 0.02025, -0.122475)
+                                                        point3f physics:localPos1 = (0, 0, 0)
+                                                        quatf physics:localRot0 = (-1.6081226e-16, 0, 0, 1)
+                                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                                    }
+                                                }
+
+                                                def "gripper_right_inner_single_link" (
+                                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                                )
+                                                {
+                                                    point3f physics:centerOfMass = (0, -0.034565, -0.021412)
+                                                    float3 physics:diagonalInertia = (0.000043, 0.000042, 0.000011)
+                                                    float physics:mass = 0.047177
+                                                    quatf physics:principalAxes = (0.67219615, -0.21672304, 0.21211104, 0.67542017)
+
+                                                    def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                    {
+                                                        rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link>
+                                                        rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_single_link>
+                                                        point3f physics:localPos0 = (0, 0.00525, -0.148455)
+                                                        point3f physics:localPos1 = (0, 0, 0)
+                                                        quatf physics:localRot0 = (-1.6081226e-16, 0, 0, 1)
+                                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                                    }
+
+                                                    def "gripper_right_fingertip_3_link" (
+                                                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                                    )
+                                                    {
+                                                        point3f physics:centerOfMass = (0, 0.004604, -0.002537)
+                                                        float3 physics:diagonalInertia = (0.00000899999, 0.000008, 0.000002)
+                                                        float physics:mass = 0.026301
+                                                        quatf physics:principalAxes = (0.7031603, -0.07460303, 0.07460303, 0.7031603)
+
+                                                        def PhysicsFixedJoint "PhysicsFixedJoint"
+                                                        {
+                                                            rel physics:body0 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_single_link>
+                                                            rel physics:body1 = </talos/Geometry/base_link/torso_1_link/torso_2_link/arm_right_1_link/arm_right_2_link/arm_right_3_link/arm_right_4_link/arm_right_5_link/arm_right_6_link/arm_right_7_link/gripper_right_inner_single_link/gripper_right_fingertip_3_link>
+                                                            point3f physics:localPos0 = (0, -0.04589, -0.06553)
+                                                            point3f physics:localPos1 = (0, 0, 0)
+                                                            quatf physics:localRot0 = (-1.6081226e-16, 0, 0, -1)
+                                                            quatf physics:localRot1 = (1, 0, 0, 0)
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            def "leg_left_1_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.0847284, 0.109974, 0.017059)
+                float3 physics:diagonalInertia = (0.0105013, 0.0076913, 0.00473271)
+                prepend rel physics:filteredPairs = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link>
+                float physics:mass = 2.23501
+                quatf physics:principalAxes = (0.5227481, -0.85237116, -0.0067357714, 0.012351002)
+
+                over "l_hip_z_collision" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                    uniform int mjc:group = 3
+                    uniform double[] mjc:solref = [0.001, 1]
+                    float newton:contactGap = 0
+                    uniform token physics:approximation = "convexHull"
+                    float physics:density = 1000
+                }
+
+                def PhysicsRevoluteJoint "leg_left_1_joint" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 100
+                    uniform double mjc:actuatorfrcrange:min = -100
+                    uniform double mjc:damping = 1
+                    float newton:damping = 0.017453292
+                    float newton:friction = 1
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </talos/Geometry/base_link>
+                    rel physics:body1 = </talos/Geometry/base_link/leg_left_1_link>
+                    point3f physics:localPos0 = (-0.02, 0.085, -0.27105)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (1, 0, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -20.000008
+                    float physics:upperLimit = 90.00021
+                }
+
+                def "leg_left_2_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.00704703, 0.0259266, 0.00273385)
+                    float3 physics:diagonalInertia = (0.00497732, 0.00474343, 0.00189918)
+                    prepend rel physics:filteredPairs = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link>
+                    float physics:mass = 1.49095
+                    quatf physics:principalAxes = (0.712294, 0.701399, -0.00472331, -0.0255805)
+
+                    over "l_hip_x_collision" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.001, 1]
+                        float newton:contactGap = 0
+                        uniform token physics:approximation = "convexHull"
+                        float physics:density = 1000
+                    }
+
+                    def PhysicsRevoluteJoint "leg_left_2_joint" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 160
+                        uniform double mjc:actuatorfrcrange:min = -160
+                        uniform double mjc:damping = 1
+                        float newton:damping = 0.017453292
+                        float newton:friction = 1
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </talos/Geometry/base_link/leg_left_1_link>
+                        rel physics:body1 = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link>
+                        point3f physics:localPos0 = (0, 0, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -30.00007
+                        float physics:upperLimit = 30.00007
+                    }
+
+                    def "leg_left_3_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0.0058523, 0.0636967, -0.183396)
+                        float3 physics:diagonalInertia = (0.153409, 0.140791, 0.0256712)
+                        prepend rel physics:filteredPairs = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link>
+                        float physics:mass = 6.23987
+                        quatf physics:principalAxes = (0.9951209, -0.09743059, -0.0055906796, 0.014509798)
+
+                        over "l_hip_y_collision" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.001, 1]
+                            float newton:contactGap = 0
+                            uniform token physics:approximation = "convexHull"
+                            float physics:density = 1000
+                        }
+
+                        def PhysicsRevoluteJoint "leg_left_3_joint" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 160
+                            uniform double mjc:actuatorfrcrange:min = -160
+                            uniform double mjc:damping = 1
+                            float newton:damping = 0.017453292
+                            float newton:friction = 1
+                            uniform token physics:axis = "Y"
+                            rel physics:body0 = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link>
+                            rel physics:body1 = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link>
+                            point3f physics:localPos0 = (0, 0, 0)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -120.03466
+                            float physics:upperLimit = 40.107044
+                        }
+
+                        def "leg_left_4_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (0.0131772, 0.0291751, -0.115946)
+                            float3 physics:diagonalInertia = (0.0429266, 0.0359662, 0.013621)
+                            prepend rel physics:filteredPairs = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link/leg_left_5_link/leg_left_6_link>
+                            float physics:mass = 3.75995
+                            quatf physics:principalAxes = (0.9993571, 0.007736771, -0.013510702, 0.032295205)
+
+                            over "l_knee_collision" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                                uniform int mjc:group = 3
+                                uniform double[] mjc:solref = [0.001, 1]
+                                float newton:contactGap = 0
+                                uniform token physics:approximation = "convexHull"
+                                float physics:density = 1000
+                            }
+
+                            def PhysicsRevoluteJoint "leg_left_4_joint" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 400
+                                uniform double mjc:actuatorfrcrange:min = -400
+                                uniform double mjc:damping = 1
+                                float newton:damping = 0.017453292
+                                float newton:friction = 1
+                                uniform token physics:axis = "Y"
+                                rel physics:body0 = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link>
+                                rel physics:body1 = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link>
+                                point3f physics:localPos0 = (0, 0, -0.38)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = 0
+                                float physics:upperLimit = 150.00035
+                            }
+
+                            def "leg_left_5_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (-0.0140084, 0.0418006, 0.0382019)
+                                float3 physics:diagonalInertia = (0.0118206, 0.010046, 0.00352112)
+                                float physics:mass = 1.29096
+                                quatf physics:principalAxes = (0.9438599, -0.24912298, 0.0031949095, 0.21692397)
+
+                                over "l_ankle_Y_collision" (
+                                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                                    uniform int mjc:group = 3
+                                    uniform double[] mjc:solref = [0.001, 1]
+                                    float newton:contactGap = 0
+                                    uniform token physics:approximation = "convexHull"
+                                    float physics:density = 1000
+                                }
+
+                                def PhysicsRevoluteJoint "leg_left_5_joint" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 160
+                                    uniform double mjc:actuatorfrcrange:min = -160
+                                    uniform double mjc:damping = 1
+                                    float newton:damping = 0.017453292
+                                    float newton:friction = 1
+                                    uniform token physics:axis = "Y"
+                                    rel physics:body0 = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link>
+                                    rel physics:body1 = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link/leg_left_5_link>
+                                    point3f physics:localPos0 = (0, 0, -0.325)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -72.76564
+                                    float physics:upperLimit = 38.96113
+                                }
+
+                                def "leg_left_6_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (-0.0201699, -0.000510665, -0.0602836)
+                                    float3 physics:diagonalInertia = (0.00773279, 0.006503, 0.00387932)
+                                    float physics:mass = 1.61177
+                                    quatf physics:principalAxes = (0.34348488, 0.61090076, 0.61818576, 0.35589987)
+
+                                    over "Box" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.001, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    over "left_foot" (
+                                        prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                                    )
+                                    {
+                                        uniform int mjc:group = 5
+                                    }
+
+                                    def PhysicsRevoluteJoint "leg_left_6_joint" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 100
+                                        uniform double mjc:actuatorfrcrange:min = -100
+                                        uniform double mjc:damping = 1
+                                        float newton:damping = 0.017453292
+                                        float newton:friction = 1
+                                        uniform token physics:axis = "X"
+                                        rel physics:body0 = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link/leg_left_5_link>
+                                        rel physics:body1 = </talos/Geometry/base_link/leg_left_1_link/leg_left_2_link/leg_left_3_link/leg_left_4_link/leg_left_5_link/leg_left_6_link>
+                                        point3f physics:localPos0 = (0, 0, 0)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -30.00007
+                                        float physics:upperLimit = 30.00007
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            def "leg_right_1_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0.0847284, -0.109974, 0.017059)
+                float3 physics:diagonalInertia = (0.0105013, 0.0076913, 0.00473271)
+                prepend rel physics:filteredPairs = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link>
+                float physics:mass = 2.23501
+                quatf physics:principalAxes = (0.5227481, 0.85237116, -0.0067357714, 0.012351002)
+
+                over "r_hip_z_collision" (
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                    uniform int mjc:group = 3
+                    uniform double[] mjc:solref = [0.001, 1]
+                    float newton:contactGap = 0
+                    uniform token physics:approximation = "convexHull"
+                    float physics:density = 1000
+                }
+
+                def PhysicsRevoluteJoint "leg_right_1_joint" (
+                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                )
+                {
+                    uniform double mjc:actuatorfrcrange:max = 100
+                    uniform double mjc:actuatorfrcrange:min = -100
+                    uniform double mjc:damping = 1
+                    float newton:damping = 0.017453292
+                    float newton:friction = 1
+                    uniform token physics:axis = "Z"
+                    rel physics:body0 = </talos/Geometry/base_link>
+                    rel physics:body1 = </talos/Geometry/base_link/leg_right_1_link>
+                    point3f physics:localPos0 = (-0.02, -0.085, -0.27105)
+                    point3f physics:localPos1 = (0, 0, 0)
+                    quatf physics:localRot0 = (1, 0, 0, 0)
+                    quatf physics:localRot1 = (1, 0, 0, 0)
+                    float physics:lowerLimit = -90.00021
+                    float physics:upperLimit = 20.000008
+                }
+
+                def "leg_right_2_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.00704703, -0.0259266, 0.00273385)
+                    float3 physics:diagonalInertia = (0.00497732, 0.00474343, 0.00189918)
+                    prepend rel physics:filteredPairs = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link>
+                    float physics:mass = 1.49095
+                    quatf physics:principalAxes = (0.7013991, 0.71229404, 0.025580501, 0.0047233105)
+
+                    over "r_hip_x_collision" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                        uniform int mjc:group = 3
+                        uniform double[] mjc:solref = [0.001, 1]
+                        float newton:contactGap = 0
+                        uniform token physics:approximation = "convexHull"
+                        float physics:density = 1000
+                    }
+
+                    def PhysicsRevoluteJoint "leg_right_2_joint" (
+                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                    )
+                    {
+                        uniform double mjc:actuatorfrcrange:max = 160
+                        uniform double mjc:actuatorfrcrange:min = -160
+                        uniform double mjc:damping = 1
+                        float newton:damping = 0.017453292
+                        float newton:friction = 1
+                        uniform token physics:axis = "X"
+                        rel physics:body0 = </talos/Geometry/base_link/leg_right_1_link>
+                        rel physics:body1 = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link>
+                        point3f physics:localPos0 = (0, 0, 0)
+                        point3f physics:localPos1 = (0, 0, 0)
+                        quatf physics:localRot0 = (1, 0, 0, 0)
+                        quatf physics:localRot1 = (1, 0, 0, 0)
+                        float physics:lowerLimit = -30.00007
+                        float physics:upperLimit = 30.00007
+                    }
+
+                    def "leg_right_3_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0.0058523, -0.0636967, -0.183396)
+                        float3 physics:diagonalInertia = (0.153409, 0.140791, 0.0256712)
+                        prepend rel physics:filteredPairs = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link>
+                        float physics:mass = 6.23987
+                        quatf physics:principalAxes = (0.9951209, 0.09743059, -0.0055906796, -0.014509798)
+
+                        over "r_hip_y_collision" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                            uniform int mjc:group = 3
+                            uniform double[] mjc:solref = [0.001, 1]
+                            float newton:contactGap = 0
+                            uniform token physics:approximation = "convexHull"
+                            float physics:density = 1000
+                        }
+
+                        def PhysicsRevoluteJoint "leg_right_3_joint" (
+                            prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                        )
+                        {
+                            uniform double mjc:actuatorfrcrange:max = 160
+                            uniform double mjc:actuatorfrcrange:min = -160
+                            uniform double mjc:damping = 1
+                            float newton:damping = 0.017453292
+                            float newton:friction = 1
+                            uniform token physics:axis = "Y"
+                            rel physics:body0 = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link>
+                            rel physics:body1 = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link>
+                            point3f physics:localPos0 = (0, 0, 0)
+                            point3f physics:localPos1 = (0, 0, 0)
+                            quatf physics:localRot0 = (1, 0, 0, 0)
+                            quatf physics:localRot1 = (1, 0, 0, 0)
+                            float physics:lowerLimit = -120.03466
+                            float physics:upperLimit = 40.107044
+                        }
+
+                        def "leg_right_4_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsFilteredPairsAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (0.0131772, -0.0291751, -0.115946)
+                            float3 physics:diagonalInertia = (0.0429266, 0.0359662, 0.013621)
+                            prepend rel physics:filteredPairs = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link/leg_right_5_link/leg_right_6_link>
+                            float physics:mass = 3.75995
+                            quatf physics:principalAxes = (0.9993571, -0.007736771, -0.013510702, -0.032295205)
+
+                            over "r_knee_collision" (
+                                prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                                uniform int mjc:group = 3
+                                uniform double[] mjc:solref = [0.001, 1]
+                                float newton:contactGap = 0
+                                uniform token physics:approximation = "convexHull"
+                                float physics:density = 1000
+                            }
+
+                            def PhysicsRevoluteJoint "leg_right_4_joint" (
+                                prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                            )
+                            {
+                                uniform double mjc:actuatorfrcrange:max = 400
+                                uniform double mjc:actuatorfrcrange:min = -400
+                                uniform double mjc:damping = 1
+                                float newton:damping = 0.017453292
+                                float newton:friction = 1
+                                uniform token physics:axis = "Y"
+                                rel physics:body0 = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link>
+                                rel physics:body1 = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link>
+                                point3f physics:localPos0 = (0, 0, -0.38)
+                                point3f physics:localPos1 = (0, 0, 0)
+                                quatf physics:localRot0 = (1, 0, 0, 0)
+                                quatf physics:localRot1 = (1, 0, 0, 0)
+                                float physics:lowerLimit = 0
+                                float physics:upperLimit = 150.00035
+                            }
+
+                            def "leg_right_5_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (-0.0140084, -0.0418006, 0.0382019)
+                                float3 physics:diagonalInertia = (0.0118206, 0.010046, 0.00352112)
+                                float physics:mass = 1.29096
+                                quatf physics:principalAxes = (0.9438599, 0.24912298, 0.0031949095, -0.21692397)
+
+                                over "r_ankle_Y_collision" (
+                                    prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                                    uniform int mjc:group = 3
+                                    uniform double[] mjc:solref = [0.001, 1]
+                                    float newton:contactGap = 0
+                                    uniform token physics:approximation = "convexHull"
+                                    float physics:density = 1000
+                                }
+
+                                def PhysicsRevoluteJoint "leg_right_5_joint" (
+                                    prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                )
+                                {
+                                    uniform double mjc:actuatorfrcrange:max = 160
+                                    uniform double mjc:actuatorfrcrange:min = -160
+                                    uniform double mjc:damping = 1
+                                    float newton:damping = 0.017453292
+                                    float newton:friction = 1
+                                    uniform token physics:axis = "Y"
+                                    rel physics:body0 = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link>
+                                    rel physics:body1 = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link/leg_right_5_link>
+                                    point3f physics:localPos0 = (0, 0, -0.325)
+                                    point3f physics:localPos1 = (0, 0, 0)
+                                    quatf physics:localRot0 = (1, 0, 0, 0)
+                                    quatf physics:localRot1 = (1, 0, 0, 0)
+                                    float physics:lowerLimit = -72.76564
+                                    float physics:upperLimit = 38.96113
+                                }
+
+                                def "leg_right_6_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                                )
+                                {
+                                    point3f physics:centerOfMass = (-0.0201699, 0.000510665, -0.0602836)
+                                    float3 physics:diagonalInertia = (0.00773279, 0.006503, 0.00387932)
+                                    float physics:mass = 1.61177
+                                    quatf physics:principalAxes = (0.3558999, 0.6181859, 0.6109009, 0.3434849)
+
+                                    over "Box" (
+                                        prepend apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "MjcCollisionAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding:physics = </talos/Physics/PhysicsMaterial>
+                                        uniform int mjc:group = 3
+                                        uniform double[] mjc:solref = [0.001, 1]
+                                        float newton:contactGap = 0
+                                        float physics:density = 1000
+                                    }
+
+                                    over "right_foot" (
+                                        prepend apiSchemas = ["MjcSiteAPI", "NewtonSiteAPI"]
+                                    )
+                                    {
+                                        uniform int mjc:group = 5
+                                    }
+
+                                    def PhysicsRevoluteJoint "leg_right_6_joint" (
+                                        prepend apiSchemas = ["MjcJointAPI", "NewtonJointAPI"]
+                                    )
+                                    {
+                                        uniform double mjc:actuatorfrcrange:max = 100
+                                        uniform double mjc:actuatorfrcrange:min = -100
+                                        uniform double mjc:damping = 1
+                                        float newton:damping = 0.017453292
+                                        float newton:friction = 1
+                                        uniform token physics:axis = "X"
+                                        rel physics:body0 = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link/leg_right_5_link>
+                                        rel physics:body1 = </talos/Geometry/base_link/leg_right_1_link/leg_right_2_link/leg_right_3_link/leg_right_4_link/leg_right_5_link/leg_right_6_link>
+                                        point3f physics:localPos0 = (0, 0, 0)
+                                        point3f physics:localPos1 = (0, 0, 0)
+                                        quatf physics:localRot0 = (1, 0, 0, 0)
+                                        quatf physics:localRot1 = (1, 0, 0, 0)
+                                        float physics:lowerLimit = -30.00007
+                                        float physics:upperLimit = 30.00007
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend apiSchemas = ["NewtonSceneAPI", "MjcSceneAPI"]
+)
+{
+    uniform token mjc:compiler:angle = "radian"
+    uniform token mjc:option:integrator = "implicitfast"
+    uniform int newton:maxSolverIterations = 100
+    vector3f physics:gravityDirection = (0, 0, -1)
+    float physics:gravityMagnitude = 9.81
+}
+

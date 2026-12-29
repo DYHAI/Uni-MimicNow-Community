@@ -55,6 +55,10 @@
 
 > Booster T1 与启元 T1 Pro 是两台完全不同的机器人。启元 T1 Pro 训练的是直立
 > 14 执行器形态：12 个位置关节 + 2 个直驱轮电机。
+>
+> PAL TALOS、ToddlerBot 2XC 和 ToddlerBot 2XM 使用 30-DOF 简化训练 USD：移除
+> 14 个夹爪/mimic 被动关节并烘焙默认姿态，同时关闭非必要肢体碰撞；官方 44 关节
+> 资产保持原样，细节见 [ROBOT_CATALOG.md](docs/ROBOT_CATALOG.md)。
 
 ## 独立权重产物
 

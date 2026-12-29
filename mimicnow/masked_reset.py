@@ -164,6 +164,7 @@ def masked_reset_class(base):
             self.sim.step(render=False)
             self.scene.update(CONTROL_DT)
             S1 = self.state()
+            self.assert_state_finite("step", S1, f, a, ep_step)
             f1 = f + 1
             r, terms = self.mdp.reward(S1, f1, a, a_prev, terms=True)
             term = self.mdp.termination(S1, f1)

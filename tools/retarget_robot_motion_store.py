@@ -21,6 +21,12 @@ from metarobot.canonical import (  # noqa: E402
     Q1_SLOT_MAP,
 )
 
+SIMPLIFIED_ROBOTS = {
+    "pal_talos",
+    "toddlerbot_2xc",
+    "toddlerbot_2xm",
+}
+
 
 def _usd_joint_name(robot, joint):
     if robot == "unitree_h1" and joint == "torso":
@@ -49,6 +55,21 @@ def main():
     profile = next(p for p in profiles if p["name"] == args.robot)
     checks = json.loads(Path(args.asset_checks).read_text())
     usd_joints = list(checks[args.robot]["joints"])
+    simplified = args.robot in SIMPLIFIED_ROBOTS
+    if simplified:
+        active = {
+            item["joint_name"]
+            for item in profile["actuators"]
+        }
+        usd_joints = [
+            name for name in usd_joints
+            if name in active
+        ]
+        if len(usd_joints) != 30:
+            raise RuntimeError(
+                f"{args.robot}: expected 30 active joints, "
+                f"found {len(usd_joints)}",
+            )
 
     source = Path(args.source)
     source_library = json.loads((source / "library.json").read_text())
@@ -148,8 +169,14 @@ def main():
         "retarget": {
             "method": (
                 "deterministic Q1 BONES-SEED canonical-slot mapping; "
-                "unmapped and passive joints held at the robot default"
+                + (
+                    "14 passive/mimic joints removed from the simplified "
+                    "30-DOF physics variant"
+                    if simplified else
+                    "unmapped and passive joints held at the robot default"
+                )
             ),
+            "simplified_passive_removed": simplified,
             "height_scale": height_scale,
             "q1_home_height": Q1_HOME_HEIGHT,
             "target_home_height": float(profile["root_height"]),

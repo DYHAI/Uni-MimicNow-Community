@@ -6,6 +6,7 @@ import numpy as np
 import torch
 
 from .robot import (
+    FIXED_JOINT_POS,
     JOINT_NAMES,
     KINEMATICS_ROOT_ROTATION,
     MJCF_PATH,
@@ -33,6 +34,7 @@ class RobotKinematics:
         if "Waist_1" in jname_to_idx and "Waist" not in jname_to_idx:
             jname_to_idx["Waist"] = jname_to_idx["Waist_1"]
         bodies, parent, joint_idx, axes, offs_p, offs_R = [], [], [], [], [], []
+        fixed_rotation = []
         mj_to_local = {}
         for b in range(1, m.nbody):
             name = m.body(b).name
@@ -50,18 +52,38 @@ class RobotKinematics:
                 jid = -1
                 joint_idx.append(-1)
                 axes.append(np.zeros(3, dtype=np.float64))
+                fixed_rotation.append(0.0)
             else:
                 jid = int(m.body_jntadr[b])
+                joint_name = m.joint(jid).name
                 if m.jnt_type[jid] == mujoco.mjtJoint.mjJNT_FREE:
                     joint_idx.append(-1)
+                    fixed_rotation.append(0.0)
+                elif joint_name in jname_to_idx:
+                    joint_idx.append(jname_to_idx[joint_name])
+                    fixed_rotation.append(0.0)
+                elif joint_name in FIXED_JOINT_POS:
+                    joint_idx.append(-1)
+                    fixed_rotation.append(
+                        float(FIXED_JOINT_POS[joint_name]),
+                    )
                 else:
-                    joint_idx.append(jname_to_idx[m.joint(jid).name])
+                    raise RuntimeError(
+                        f"{joint_name}: neither active nor configured as "
+                        "a fixed passive joint",
+                    )
                 axes.append(m.jnt_axis[jid].copy())
             offs_p.append(m.body_pos[b].copy())
             offs_R.append(m.body_quat[b].copy())
         self.body_names = bodies
         self.parent = parent
         self.joint_idx = joint_idx
+        self.fixed_rotation = fixed_rotation
+        self.fixed_theta = torch.tensor(
+            fixed_rotation,
+            dtype=torch.float32,
+            device=device,
+        )
         self.axes = torch.tensor(np.array(axes), dtype=torch.float32, device=device)
         self.off_p = torch.tensor(np.array(offs_p), dtype=torch.float32, device=device)
         self.off_R = quat_to_mat(torch.tensor(np.array(offs_R), dtype=torch.float32, device=device))
@@ -94,7 +116,15 @@ class RobotKinematics:
             pi = P[par] + (Rp @ self.off_p[i].unsqueeze(-1)).squeeze(-1)
             R_off = Rp @ self.off_R[i]
             if j < 0:
-                Ri = R_off
+                Ri = (
+                    R_off
+                    @ axis_angle_to_mat(
+                        self.axes[i],
+                        self.fixed_theta[i].to(q.dtype),
+                    )
+                    if self.fixed_rotation[i] != 0.0
+                    else R_off
+                )
                 wi = W[par]
             else:
                 Ri = R_off @ axis_angle_to_mat(self.axes[i], q[..., j])

@@ -50,13 +50,26 @@ def make_sim(device: str) -> SimulationContext:
     """Simulation config: 20 ms control step, MuJoCo-Warp substeps, pyramidal cone, implicitfast."""
     nconmax = int(os.environ.get("MIMICNOW_NCONMAX", "100"))
     njmax = int(os.environ.get("MIMICNOW_NJMAX", "1000" if ROBOT in ("t1", "q1") else "500"))
+    solver_iterations = int(
+        os.environ.get("MIMICNOW_SOLVER_ITERS", "100"),
+    )
+    line_search_iterations = int(
+        os.environ.get("MIMICNOW_LS_ITERS", "50"),
+    )
     physics = NewtonCfg(
         # The upstream capacity 128 leaves this GPU short of MuJoCo-Warp's lazy EPA scratch
         # after both training graphs are resident. A 20k-frame sample of the reference store
         # peaks at 54 contacts per world; 100 keeps a nearly 2x margin without selecting a
         # smaller collision set in any observed state.
-        solver_cfg=MJWarpSolverCfg(njmax=njmax, nconmax=nconmax, cone="pyramidal", integrator="implicitfast",
-                                  use_mujoco_contacts=True),
+        solver_cfg=MJWarpSolverCfg(
+            njmax=njmax,
+            nconmax=nconmax,
+            iterations=solver_iterations,
+            ls_iterations=line_search_iterations,
+            cone="pyramidal",
+            integrator="implicitfast",
+            use_mujoco_contacts=True,
+        ),
         # T1/Q1's 500 Hz controllers use ten 2 ms substeps at 50 Hz;
         # Menagerie robots keep MimicNow's upstream four substeps.
         num_substeps=(
@@ -155,6 +168,39 @@ class TrackingSim:
         R = from_asset_root_rotation(R_asset)
         return (p, R, vel[:, :3], vel[:, 3:6], d.joint_pos.torch.clone(), d.joint_vel.torch.clone())
 
+    def assert_state_finite(self, label, S, f, a, ep_step):
+        """Opt-in host check used to locate the first non-finite simulator state."""
+        if os.environ.get("MIMICNOW_ASSERT_FINITE", "0") != "1":
+            return
+        names = ("p", "R", "v", "w", "q", "qd")
+        finite = torch.ones(self.N, dtype=torch.bool, device=self.device)
+        for value in S:
+            finite &= torch.isfinite(value).flatten(1).all(-1)
+        bad = (~finite).nonzero(as_tuple=False).flatten()
+        if len(bad) == 0:
+            return
+        shown = bad[:8]
+        details = {
+            name: [
+                {
+                    "min": float(value[i].min()),
+                    "max": float(value[i].max()),
+                    "nonfinite": int(
+                        (~torch.isfinite(value[i])).sum(),
+                    ),
+                }
+                for i in shown.tolist()
+            ]
+            for name, value in zip(names, S)
+        }
+        raise RuntimeError(
+            f"non-finite simulator state at {label}: "
+            f"envs={bad.tolist()} "
+            f"frames={f[bad].tolist()} "
+            f"ep_steps={ep_step[bad].tolist()} "
+            f"actions={a[bad].tolist()} details={details}",
+        )
+
     # ------------------------------------------------------------------ reset
     def sample_frames(self, n: int) -> tuple[torch.Tensor, torch.Tensor]:
         m = self.motion
@@ -236,6 +282,7 @@ class TrackingSim:
         self.sim.step(render=False)
         self.scene.update(CONTROL_DT)
         S1 = self.state()
+        self.assert_state_finite("step", S1, f, a, ep_step)
         f1 = f + 1
         r, terms = self.mdp.reward(S1, f1, a, a_prev, terms=True)
         term = self.mdp.termination(S1, f1)

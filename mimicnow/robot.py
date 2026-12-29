@@ -41,6 +41,16 @@ USD_FILES = {
     "qyro_q1": "qyro_q1/q1_v3.usda",
     "qyro_t1_pro": "qyro_t1_pro/QD1_T1-V2.usda",
 }
+SIMPLIFIED_USD = {
+    "pal_talos": "usd_simplified/pal_talos/talos.usda",
+    "toddlerbot_2xc": (
+        "usd_simplified/toddlerbot_2xc/toddlerbot_2xc.usda"
+    ),
+    "toddlerbot_2xm": (
+        "usd_simplified/toddlerbot_2xm/toddlerbot_2xm.usda"
+    ),
+}
+SIMPLIFIED_ROBOT_NAMES = tuple(SIMPLIFIED_USD)
 ROBOT = os.environ.get("MIMICNOW_ROBOT", "t1").strip().lower()
 _PROFILES = json.loads(PROFILES_PATH.read_text())["robots"]
 _PROFILE_BY_NAME = {p["name"]: p for p in _PROFILES}
@@ -276,6 +286,7 @@ def _generic_profile(robot_name):
         model.key_qpos[0].copy()
         if model.nkey else model.qpos0.copy()
     )
+    simplified = robot_name in SIMPLIFIED_ROBOT_NAMES
 
     special = None
     if robot_name == "unitree_g1":
@@ -304,7 +315,13 @@ def _generic_profile(robot_name):
         torque_scale = float(special["wheel_torque_scale"])
         root_body = special["root_body"]
     else:
-        names = usd_names
+        names = (
+            [
+                name for name in usd_names
+                if name in item_by_usd
+            ]
+            if simplified else usd_names
+        )
         default, dynamics, action_scales = {}, {}, {}
         active_by_control = {"position": [], "effort": []}
         for name in names:
@@ -365,18 +382,34 @@ def _generic_profile(robot_name):
             if body_name not in tracked:
                 tracked.append(body_name)
 
+    fixed_joint_pos = {}
+    if simplified:
+        active_names = set(names)
+        for usd_name in usd_names:
+            if usd_name in active_names:
+                continue
+            jid = model.joint(usd_name).id
+            fixed_joint_pos[usd_name] = float(
+                qpos0[int(model.jnt_qposadr[jid])],
+            )
+
     special_mjcf = (
         str(special["mjcf"])
         if special is not None and Path(special["mjcf"]).exists()
         else profile["model_path"]
     )
-    special_usd = (
-        str(special["usd"])
-        if special is not None and Path(special["usd"]).exists()
-        else str(
-            PROJECT_ROOT / "assets" / "usd" / USD_FILES[robot_name],
+    if simplified:
+        special_usd = str(
+            PROJECT_ROOT / "assets" / SIMPLIFIED_USD[robot_name],
         )
-    )
+    else:
+        special_usd = (
+            str(special["usd"])
+            if special is not None and Path(special["usd"]).exists()
+            else str(
+                PROJECT_ROOT / "assets" / "usd" / USD_FILES[robot_name],
+            )
+        )
     return {
         "names": names,
         "default": default,
@@ -393,6 +426,7 @@ def _generic_profile(robot_name):
         "torque_joint_names": torque_names,
         "wheel_torque_scale": torque_scale,
         "root_body": root_body,
+        "fixed_joint_pos": fixed_joint_pos,
     }
 
 
@@ -424,6 +458,7 @@ POSITION_JOINT_INDICES = [JOINT_NAMES.index(name) for name in POSITION_JOINT_NAM
 TORQUE_JOINT_INDICES = [JOINT_NAMES.index(name) for name in TORQUE_JOINT_NAMES]
 WHEEL_TORQUE_SCALE = float(PROFILE["wheel_torque_scale"])
 ROOT_BODY = PROFILE["root_body"]
+FIXED_JOINT_POS = PROFILE.get("fixed_joint_pos", {})
 
 # T1's official upright pose uses a root-link frame in which local +x points
 # world up, local +y points right and local +z points forward.  MimicNow's

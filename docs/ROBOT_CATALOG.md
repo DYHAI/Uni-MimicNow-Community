@@ -27,24 +27,26 @@ Menagerie 图片复制自其仓库 `assets/` 下的公开 PNG；Q1 与 T1 Pro �
 | <img src="robots/unitree_h1.png" width="96" alt="Unitree H1"> | **Unitree H1** | [MuJoCo Menagerie · H1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1) | 19 执行器，51.44 kg，站立高度 1.060 m，全位置控制 | [已完成 5,100 iter 评测](PER_ROBOT_COMPARISON.md)；`weights/unitree_h1_mimicnow_5100.pt` |
 | <img src="robots/robotis_op3.png" width="96" alt="Robotis OP3"> | **Robotis OP3** | [MuJoCo Menagerie · OP3](https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_op3) | 20 执行器，3.15 kg，高度 0.300 m，全位置控制 | [已完成 5,100 iter 评测](PER_ROBOT_COMPARISON.md)；`weights/robotis_op3_mimicnow_5100.pt` |
 | <img src="robots/unitree_g1.png" width="96" alt="Unitree G1"> | **Unitree G1** | [MuJoCo Menagerie · G1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1) | 29 执行器，33.34 kg，高度 0.790 m；使用官方 G1 反射电机参数与碰撞网络 | [已完成 5,100 iter 评测](PER_ROBOT_COMPARISON.md)；`weights/unitree_g1_mimicnow_5100.pt` |
-| <img src="robots/pal_talos.png" width="96" alt="PAL TALOS"> | **PAL TALOS** | [MuJoCo Menagerie · TALOS](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_talos) | 30 身体执行器，94.00 kg，高度 1.025 m；USD 中 14 个夹爪通道固定为零 action scale | 16 GB Newton 适配待重试；`weights/pal_talos_mimicnow_5100.pt` |
+| <img src="robots/pal_talos.png" width="96" alt="PAL TALOS"> | **PAL TALOS** | [MuJoCo Menagerie · TALOS](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_talos) | 30 身体执行器，94.00 kg，高度 1.025 m；44 关节官方资产简化为 30-DOF，14 个夹爪被动关节移除并烘焙默认姿态，手臂/夹爪碰撞关闭 | 简化模型重训中；`weights/pal_talos_mimicnow_5100.pt` |
 | <img src="robots/booster_t1.png" width="96" alt="Booster T1"> | **Booster T1** | [MuJoCo Menagerie · Booster T1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1) | 23 执行器，31.61 kg，高度 0.665 m，全位置控制 | [已完成 5,100 iter 评测](PER_ROBOT_COMPARISON.md)；`weights/booster_t1_mimicnow_5100.pt` |
-| <img src="robots/toddlerbot_2xc.png" width="96" alt="ToddlerBot 2XC"> | **ToddlerBot 2XC** | [MuJoCo Menagerie · ToddlerBot 2XC](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xc) | 30 驱动关节，3.45 kg，高度 0.310 m；USD 中 14 个从动/被动通道固定为零 action scale | 16 GB 适配待重试；`weights/toddlerbot_2xc_mimicnow_5100.pt` |
+| <img src="robots/toddlerbot_2xc.png" width="96" alt="ToddlerBot 2XC"> | **ToddlerBot 2XC** | [MuJoCo Menagerie · ToddlerBot 2XC](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xc) | 30 驱动关节，3.45 kg，高度 0.310 m；44 关节官方资产简化为 30-DOF，14 个从动/mimic 关节移除并烘焙默认姿态，头颈/手臂碰撞关闭 | 简化模型重训中；`weights/toddlerbot_2xc_mimicnow_5100.pt` |
 | <img src="robots/pndbotics_adam_lite.png" width="96" alt="PNDbotics Adam Lite"> | **PNDbotics Adam Lite** | [MuJoCo Menagerie · Adam Lite](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pndbotics_adam_lite) | 25 执行器，58.19 kg，高度 0.930 m，全位置控制 | 训练中；`weights/pndbotics_adam_lite_mimicnow_5100.pt` |
 | <img src="robots/apptronik_apollo.png" width="96" alt="Apptronik Apollo"> | **Apptronik Apollo** | [MuJoCo Menagerie · Apollo](https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo) | 32 执行器，80.90 kg，高度 1.016 m，全位置控制 | 待训练；`weights/apptronik_apollo_mimicnow_5100.pt` |
 | <img src="robots/berkeley_humanoid.png" width="96" alt="Berkeley Humanoid"> | **Berkeley Humanoid** | [MuJoCo Menagerie · Berkeley Humanoid](https://github.com/google-deepmind/mujoco_menagerie/tree/main/berkeley_humanoid) | 12 执行器，16.06 kg，高度 0.515 m；下肢专用动作策略 | 待训练；`weights/berkeley_humanoid_mimicnow_5100.pt` |
 | <img src="robots/fourier_n1.png" width="96" alt="Fourier N1"> | **Fourier N1** | [MuJoCo Menagerie · Fourier N1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1) | 23 执行器，39.73 kg，高度 0.700 m，全位置控制 | 待训练；`weights/fourier_n1_mimicnow_5100.pt` |
-| <img src="robots/toddlerbot_2xm.png" width="96" alt="ToddlerBot 2XM"> | **ToddlerBot 2XM** | [MuJoCo Menagerie · ToddlerBot 2XM](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xm) | 30 驱动关节，3.77 kg，高度 0.310 m；USD 中 14 个从动/被动通道固定为零 action scale | 待训练；`weights/toddlerbot_2xm_mimicnow_5100.pt` |
+| <img src="robots/toddlerbot_2xm.png" width="96" alt="ToddlerBot 2XM"> | **ToddlerBot 2XM** | [MuJoCo Menagerie · ToddlerBot 2XM](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xm) | 30 驱动关节，3.77 kg，高度 0.310 m；44 关节官方资产简化为 30-DOF，14 个从动/mimic 关节移除并烘焙默认姿态，头颈/手臂碰撞关闭 | 简化模型重训中；`weights/toddlerbot_2xm_mimicnow_5100.pt` |
 | <img src="robots/qyro_q1.png" width="96" alt="启元 Q1"> | **启元 Q1** | [QyroTech Q1 URDF](https://github.com/QyroTech/qyro-q1-urdf)、[Q1 SDK](https://github.com/QyroTech/qyro-q1-sdk)、[Q1-MimicNow-Community](https://github.com/DYHAI/Q1-MimicNow-Community) | 22 执行器，16.92 kg，高度 0.420 m；官方 Q1 资产与 PD 参数 | [已完成 5,100 iter 评测](PER_ROBOT_COMPARISON.md)；已公开权重见 Q1 仓库 |
 | <img src="robots/qyro_t1_pro.png" width="96" alt="启元 T1 Pro"> | **启元 T1 Pro** | [QyroTech T1 URDF](https://github.com/QyroTech/qyro-t1-urdf)、[T1 SDK](https://github.com/QyroTech/qyro-t1-sdk)、[T1-MimicNow-Community](https://github.com/DYHAI/t1-mimicnow-community) | 14 执行器，16.19 kg，高度 0.713 m；12 个位置关节 + 2 个直驱轮电机 | [已完成 5,100 iter 评测](PER_ROBOT_COMPARISON.md)；已公开权重见 T1 仓库 |
 
 > Booster T1 与启元 T1 Pro 是两台完全不同的机器人。启元 T1 Pro 本表训练的是直立
 > 14 执行器形态，轮通道使用力矩控制，不是四足形态。
 
-> PAL TALOS 当前在长跑中触发 MuJoCo-Warp device-side assert；其 44 关节夹爪闭链
-> 接触密度显著高于其他型号。失败日志保留在 `runs/mimicnow_13x5100/`，在
-> 16 GB 卡上需要进一步简化碰撞/闭链或换更大显存设备后重试；本仓库不会用缺失结果
-> 冒充最终性能。
+> PAL TALOS、ToddlerBot 2XC 和 ToddlerBot 2XM 的官方 Menagerie 模型包含 44 个关节，
+> 其中 14 个是夹爪闭链从动关节或 mimic/被动关节。训练变体由
+> [`tools/simplify_passive_models.py`](../tools/simplify_passive_models.py) 生成到
+> `assets/usd_simplified/`：保留 BONES-SEED 可驱动的 30 个关节，将非零被动默认角烘焙到
+> 父连杆，删除 equality / fixed tendon / 被动 actuator，并关闭不参与全身跟踪的肢体碰撞。
+> 官方原始资产不被修改。
 
 ## 每台独立训练的实际含义
 
@@ -69,9 +71,9 @@ Menagerie 图片复制自其仓库 `assets/` 下的公开 PNG；Q1 与 T1 Pro �
 - imagination horizon：32；
 - 训练预算：5,100 iter、4,320 环境、55,356,480 环境步。
 
-TALOS 与两个 ToddlerBot 的 USD 包含 44 个关节，但 BONES-SEED 只能驱动其中 30 个。
-其余 14 个夹爪或从动关节保持 `action_scale=0`，action prior 强制为零，不向这些通道输出
-无效控制；它们仍保留在观测和关节历史中。
+TALOS 与两个 ToddlerBot 的官方资产包含 44 个关节，但 BONES-SEED 只能驱动其中 30 个。
+正式训练使用简化后的 30-DOF USD：14 个被动/mimic 关节已删除而不是保留为零 action
+通道，因此这三台的观测维度是 `3 × 30 + 12 = 102`，策略输出维度也是 30。
 
 ## 训练和评测协议
 
@@ -110,8 +112,10 @@ TALOS 与两个 ToddlerBot 的 USD 包含 44 个关节，但 BONES-SEED 只能�
 - ToddlerBot / Apollo：`(256 + 5,100 / 0.1) × 1,080 = 55,356,480`。
 
 `actor_micro_batch` 通过梯度累积形成同一个 `pi_batch=1,024` 更新，不改变目标函数。
-TALOS 的 44 关节 USD 包含 14 个夹爪/被动自由度，实测参考库每世界接触最高 220、约束数
-最高 936，因此需要 `nconmax=256 / njmax=1024`；这些关节本身保持零 action scale。
+三台 44 关节官方资产简化为 30-DOF 并关闭非必要肢体碰撞后，每世界接触和约束数显著下降；
+训练仍保留 `nconmax=256 / njmax=1024` 作为接触容量余量，求解器使用默认 100 次迭代 /
+50 次线搜索。简化资产、被动关节烘焙和自碰撞关闭清单记录在各资产目录的
+`simplification.json` 中。
 
 完整配置见
 [`configs/mimicnow_full_budget.yaml`](../configs/mimicnow_full_budget.yaml)。

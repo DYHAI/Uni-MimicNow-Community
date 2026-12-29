@@ -39,7 +39,15 @@ class SOAP(torch.optim.Optimizer):
         the second moment is permuted along ``dim`` to follow the reordered basis."""
         if first:
             # float32: the float64 solver workspace competes with the simulator for device memory.
-            jitter = 1e-12 * P.diagonal().mean().clamp_min(1e-30)
+            mean = P.diagonal().mean()
+            # A non-finite actor gradient sets ``keep=0`` for the step, leaving
+            # P exactly zero.  A tiny identity floor keeps eigh well-defined
+            # so the gated step can be skipped and training can continue.
+            jitter = torch.where(
+                mean > 0,
+                1e-12 * mean,
+                torch.full_like(mean, torch.finfo(P.dtype).eps),
+            )
             _, vectors = torch.linalg.eigh(P + jitter * torch.eye(P.shape[0], device=P.device, dtype=P.dtype))
             return vectors.flip(-1), v
         estimate = (Q.T @ P @ Q).diagonal()
