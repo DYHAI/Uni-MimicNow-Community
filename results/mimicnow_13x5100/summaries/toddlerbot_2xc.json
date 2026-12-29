@@ -1,0 +1,14 @@
+{
+  "robot": "toddlerbot_2xc",
+  "iterations": 5100,
+  "environment_steps": 55356480,
+  "evaluated_clips": 129514,
+  "n_failed": 76424,
+  "norm_return": 0.5325423155320628,
+  "mean_body_position_rmse_m": 0.056565305401044305,
+  "n_margin_over_0p8": 76542,
+  "n_margin_over_0p9": 76440,
+  "evaluation_wall_seconds": 1396.1342443969988,
+  "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/05_toddlerbot_2xc/final.pt",
+  "checkpoint_sha256": "f121d43a83eced22d490d8e8f91414e60d17e301963d4362aa7a2b4b0faaa573"
+}

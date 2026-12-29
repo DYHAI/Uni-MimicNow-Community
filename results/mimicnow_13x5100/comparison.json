@@ -1,13 +1,18 @@
 {
   "format": "mimicnow_13x5100_comparison_v1",
-  "snapshot_at": "2026-12-29 05:22:18 CST",
+  "snapshot_at": "2026-12-30 03:11:57 CST",
   "completed": 10,
-  "expected": 13,
+  "expected": 18,
   "complete": false,
   "missing": [
     "pal_talos",
-    "toddlerbot_2xc",
-    "toddlerbot_2xm"
+    "apptronik_apollo",
+    "toddlerbot_2xm",
+    "agibot_a3",
+    "agibot_a3_ultra",
+    "agibot_x2_ultra",
+    "agibot_x2_edu",
+    "agibot_x1"
   ],
   "status": [
     {
@@ -38,7 +43,7 @@
     {
       "robot": "toddlerbot_2xc",
       "display_name": "ToddlerBot 2XC",
-      "status": "failed"
+      "status": "completed"
     },
     {
       "robot": "pndbotics_adam_lite",
@@ -74,6 +79,31 @@
       "robot": "qyro_t1_pro",
       "display_name": "启元 T1 Pro",
       "status": "completed"
+    },
+    {
+      "robot": "agibot_a3",
+      "display_name": "AgiBot A3",
+      "status": "queued"
+    },
+    {
+      "robot": "agibot_a3_ultra",
+      "display_name": "AgiBot A3 Ultra",
+      "status": "queued"
+    },
+    {
+      "robot": "agibot_x2_ultra",
+      "display_name": "AgiBot X2 Ultra",
+      "status": "queued"
+    },
+    {
+      "robot": "agibot_x2_edu",
+      "display_name": "AgiBot X2 EDU",
+      "status": "queued"
+    },
+    {
+      "robot": "agibot_x1",
+      "display_name": "AgiBot X1",
+      "status": "queued"
     }
   ],
   "config_alignment": "48 shared fields identical to t1-mimicnow-community/configs/mimicnow.yaml; robot and motion_dir are selected per run",
@@ -292,27 +322,27 @@
       "checkpoint_sha256": "4b69ff01fc5ae72b145f9863cac43534defa419bba0b99875366ee63e2ea345a"
     },
     {
-      "robot": "apptronik_apollo",
-      "display_name": "Apptronik Apollo",
-      "plot_name": "Apptronik Apollo",
-      "active_actuators": 32,
-      "canonical_slots": 32,
-      "mass_kg": 80.89781589999998,
-      "root_height_m": 1.01597,
+      "robot": "toddlerbot_2xc",
+      "display_name": "ToddlerBot 2XC",
+      "plot_name": "ToddlerBot 2XC",
+      "active_actuators": 30,
+      "canonical_slots": 30,
+      "mass_kg": 3.4536298800000003,
+      "root_height_m": 0.310053,
       "iterations": 5100,
       "environment_steps": 55356480,
       "evaluated_clips": 129514,
-      "n_failed": 129514,
-      "failure_rate": 1.0,
-      "norm_return": 0.03341143943885287,
-      "mean_body_position_rmse_m": 0.15040630241344705,
-      "n_margin_over_0p8": 129514,
-      "n_margin_over_0p9": 129514,
-      "training_wall_seconds": 5888.9660074329,
-      "evaluation_wall_seconds": 60.015529490076005,
-      "peak_torch_allocated_bytes": 11767026688,
-      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/07_apptronik_apollo/final.pt",
-      "checkpoint_sha256": "98f06f17dd8a521589131dcc5162808880d5ceb54a27721f4ff35239d032de48"
+      "n_failed": 76424,
+      "failure_rate": 0.5900829253980264,
+      "norm_return": 0.5325423155320628,
+      "mean_body_position_rmse_m": 0.056565305401044305,
+      "n_margin_over_0p8": 76542,
+      "n_margin_over_0p9": 76440,
+      "training_wall_seconds": 7798.926984008001,
+      "evaluation_wall_seconds": 1396.1342443969988,
+      "peak_torch_allocated_bytes": 11260285952,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/05_toddlerbot_2xc/final.pt",
+      "checkpoint_sha256": "f121d43a83eced22d490d8e8f91414e60d17e301963d4362aa7a2b4b0faaa573"
     }
   ],
   "correlations": {},
@@ -349,23 +379,24 @@
         "label": ">=30",
         "n": 1,
         "robots": [
-          "apptronik_apollo"
+          "toddlerbot_2xc"
         ],
-        "mean_failure_rate": 1.0,
-        "mean_norm_return": 0.03341143943885287,
-        "mean_rmse_m": 0.15040630241344705
+        "mean_failure_rate": 0.5900829253980264,
+        "mean_norm_return": 0.5325423155320628,
+        "mean_rmse_m": 0.056565305401044305
       }
     ],
     "mass": [
       {
         "label": "<15 kg",
-        "n": 1,
+        "n": 2,
         "robots": [
-          "robotis_op3"
+          "robotis_op3",
+          "toddlerbot_2xc"
         ],
-        "mean_failure_rate": 0.032660561792547525,
-        "mean_norm_return": 0.6938912090460176,
-        "mean_rmse_m": 0.0536026886019609
+        "mean_failure_rate": 0.31137174359528696,
+        "mean_norm_return": 0.6132167622890402,
+        "mean_rmse_m": 0.0550839970015026
       },
       {
         "label": "15-40 kg",
@@ -384,29 +415,29 @@
       },
       {
         "label": ">=40 kg",
-        "n": 3,
+        "n": 2,
         "robots": [
           "pndbotics_adam_lite",
-          "unitree_h1",
-          "apptronik_apollo"
+          "unitree_h1"
         ],
-        "mean_failure_rate": 0.33566770130384876,
-        "mean_norm_return": 0.5844146875628614,
-        "mean_rmse_m": 0.09691372703130537
+        "mean_failure_rate": 0.003501551955773121,
+        "mean_norm_return": 0.8599163116248656,
+        "mean_rmse_m": 0.07016743934023452
       }
     ],
     "height": [
       {
         "label": "<0.6 m",
-        "n": 3,
+        "n": 4,
         "robots": [
           "berkeley_humanoid",
           "qyro_q1",
-          "robotis_op3"
+          "robotis_op3",
+          "toddlerbot_2xc"
         ],
-        "mean_failure_rate": 0.01740609766769101,
-        "mean_norm_return": 0.8034556751564622,
-        "mean_rmse_m": 0.0481814454988207
+        "mean_failure_rate": 0.16057530460027486,
+        "mean_norm_return": 0.7357273352503624,
+        "mean_rmse_m": 0.0502774104743766
       },
       {
         "label": "0.6-1.0 m",
@@ -424,14 +455,13 @@
       },
       {
         "label": ">=1.0 m",
-        "n": 2,
+        "n": 1,
         "robots": [
-          "unitree_h1",
-          "apptronik_apollo"
+          "unitree_h1"
         ],
-        "mean_failure_rate": 0.503026699816236,
-        "mean_norm_return": 0.43339207308843836,
-        "mean_rmse_m": 0.11677462803074477
+        "mean_failure_rate": 0.006053399632472165,
+        "mean_norm_return": 0.8333727067380239,
+        "mean_rmse_m": 0.0831429536480425
       }
     ]
   }
