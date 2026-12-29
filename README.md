@@ -29,6 +29,9 @@
 
 **文档**
 
+- [交互展示网站（13 种机器人动作浏览器）](https://dyhai.github.io/Uni-MimicNow-Community/)
+- [历史共享策略研究归档](https://dyhai.github.io/Uni-MimicNow-Community/research.html)
+- [网站功能与资源重建说明](docs/WEB_VIEWER.md)
 - [13 台机器人资产、图片与源文档](docs/ROBOT_CATALOG.md)
 - [13 台机器人独立权重性能比较](docs/PER_ROBOT_COMPARISON.md)
 - [实时训练进度](results/mimicnow_13x5100/progress.json)
