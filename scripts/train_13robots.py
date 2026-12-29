@@ -59,6 +59,13 @@ TRAIN_ENV_OVERRIDES = {
         robot: {
             "MIMICNOW_NCONMAX": "256",
             "MIMICNOW_NJMAX": "1024",
+            **(
+                {
+                    "MIMICNOW_SOLVER_ITERS": "1000",
+                    "MIMICNOW_LS_ITERS": "200",
+                }
+                if robot == "pal_talos" else {}
+            ),
         }
         for robot in (
             "pal_talos",
@@ -73,6 +80,13 @@ EVAL_ENV_OVERRIDES = {
     robot: {
         "MIMICNOW_NCONMAX": "256",
         "MIMICNOW_NJMAX": "1024",
+        **(
+            {
+                "MIMICNOW_SOLVER_ITERS": "1000",
+                "MIMICNOW_LS_ITERS": "200",
+            }
+            if robot == "pal_talos" else {}
+        ),
     }
     for robot in (
         "pal_talos",

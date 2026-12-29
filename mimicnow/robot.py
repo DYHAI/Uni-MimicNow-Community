@@ -314,6 +314,7 @@ def _generic_profile(robot_name):
         torque_names = list(special["torque_joint_names"])
         torque_scale = float(special["wheel_torque_scale"])
         root_body = special["root_body"]
+        target_lo = target_hi = None
     else:
         names = (
             [
@@ -323,6 +324,7 @@ def _generic_profile(robot_name):
             if simplified else usd_names
         )
         default, dynamics, action_scales = {}, {}, {}
+        target_lo, target_hi = [], []
         active_by_control = {"position": [], "effort": []}
         for name in names:
             item = item_by_usd.get(name)
@@ -337,6 +339,15 @@ def _generic_profile(robot_name):
                 float(item["default"])
                 if item is not None else float(qpos0[qadr])
             )
+            if model.jnt_limited[jid]:
+                lo, hi = (
+                    float(model.jnt_range[jid, 0]),
+                    float(model.jnt_range[jid, 1]),
+                )
+            else:
+                lo, hi = -math.inf, math.inf
+            target_lo.append(lo)
+            target_hi.append(hi)
             if item is None:
                 action_scales[name] = 0.0
                 continue
@@ -427,6 +438,8 @@ def _generic_profile(robot_name):
         "wheel_torque_scale": torque_scale,
         "root_body": root_body,
         "fixed_joint_pos": fixed_joint_pos,
+        "target_lo": target_lo,
+        "target_hi": target_hi,
     }
 
 
@@ -545,6 +558,37 @@ init_joint_pos = (
 ACTION_SCALE_VECTOR = torch.tensor(
     [float(ACTION_SCALE[name]) for name in JOINT_NAMES], dtype=torch.float32,
 )
+CLAMP_POSITION_TARGETS = (
+    ROBOT in SIMPLIFIED_ROBOT_NAMES
+    and PROFILE.get("target_lo") is not None
+)
+POSITION_TARGET_LO = (
+    torch.tensor(PROFILE["target_lo"], dtype=torch.float32)
+    if CLAMP_POSITION_TARGETS else None
+)
+POSITION_TARGET_HI = (
+    torch.tensor(PROFILE["target_hi"], dtype=torch.float32)
+    if CLAMP_POSITION_TARGETS else None
+)
+
+
+def _action_target(
+    default_q: torch.Tensor,
+    xi: torch.Tensor,
+    action: torch.Tensor,
+) -> torch.Tensor:
+    target = (
+        default_q
+        + xi[:, 1:1 + NUM_JOINTS]
+        + ACTION_SCALE_VECTOR.to(action) * action
+    )
+    if CLAMP_POSITION_TARGETS:
+        target = torch.clamp(
+            target,
+            POSITION_TARGET_LO.to(target),
+            POSITION_TARGET_HI.to(target),
+        )
+    return target
 
 
 def apply_hybrid_action_index(
@@ -560,7 +604,7 @@ def apply_hybrid_action_index(
     semantics on its twelve position joints and interprets the two wheel channels
     as direct torque (clamped to the official motor limit).
     """
-    target = default_q + xi[:, 1:1 + NUM_JOINTS] + ACTION_SCALE_VECTOR.to(action) * action
+    target = _action_target(default_q, xi, action)
     if TORQUE_JOINT_INDICES:
         robot.set_joint_position_target_index(
             target=target[:, POSITION_JOINT_INDICES],
@@ -583,7 +627,7 @@ def apply_hybrid_action_mask(
     env_mask: torch.Tensor,
 ) -> None:
     """Masked counterpart of :func:`apply_hybrid_action_index` for training resets."""
-    target = default_q + xi[:, 1:1 + NUM_JOINTS] + ACTION_SCALE_VECTOR.to(action) * action
+    target = _action_target(default_q, xi, action)
     position_mask = torch.zeros(NUM_JOINTS, dtype=torch.bool, device=action.device)
     position_mask[POSITION_JOINT_INDICES] = True
     robot.set_joint_position_target_mask(

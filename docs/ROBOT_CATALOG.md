@@ -112,10 +112,11 @@ TALOS 与两个 ToddlerBot 的官方资产包含 44 个关节，但 BONES-SEED �
 - ToddlerBot / Apollo：`(256 + 5,100 / 0.1) × 1,080 = 55,356,480`。
 
 `actor_micro_batch` 通过梯度累积形成同一个 `pi_batch=1,024` 更新，不改变目标函数。
-三台 44 关节官方资产简化为 30-DOF 并关闭非必要肢体碰撞后，每世界接触和约束数显著下降；
-训练仍保留 `nconmax=256 / njmax=1024` 作为接触容量余量，求解器使用默认 100 次迭代 /
-50 次线搜索。简化资产、被动关节烘焙和自碰撞关闭清单记录在各资产目录的
-`simplification.json` 中。
+三台 44 关节官方资产简化为 30-DOF 并关闭非必要肢体碰撞后，位置目标会钳制到官方关节
+限位，避免参考动作超出机构行程时持续对限位施加过大 PD 目标。训练保留
+`nconmax=256 / njmax=1024` 作为接触容量余量；TALOS 使用 1,000 次求解迭代和 200 次
+线搜索，ToddlerBot 使用默认 100 / 50。简化资产、被动关节烘焙和自碰撞关闭清单记录在
+各资产目录的 `simplification.json` 中。
 
 完整配置见
 [`configs/mimicnow_full_budget.yaml`](../configs/mimicnow_full_budget.yaml)。
