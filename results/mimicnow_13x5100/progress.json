@@ -3,11 +3,48 @@
   "pipeline_reference": "t1-mimicnow-community: 5100 iter, 4320 envs, 55,356,480 env steps, 129,514-clip evaluation",
   "config": "/home/ding/main/Program/Uni-MimicNow-Community/configs/mimicnow_full_budget.yaml",
   "started_at": "2026-12-28T14:57:17+0800",
-  "resumed_at": "2026-12-30T07:52:54+0800",
-  "pid": 495958,
+  "resumed_at": "2026-12-30T10:47:41+0800",
+  "pid": 603799,
   "robots": {
-    "apptronik_apollo": {
+    "agibot_a3": {
       "status": "queued"
+    },
+    "agibot_a3_ultra": {
+      "status": "queued"
+    },
+    "agibot_x2_ultra": {
+      "status": "queued"
+    },
+    "agibot_x2_edu": {
+      "status": "queued"
+    },
+    "agibot_x1": {
+      "status": "queued"
+    },
+    "apptronik_apollo": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/07_apptronik_apollo",
+      "started_at": "2026-12-30T07:53:44+0800",
+      "training_wall_seconds": 7890.753,
+      "completed_at": "2026-12-30T10:47:39+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/07_apptronik_apollo/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/apptronik_apollo.json",
+      "norms": {
+        "robot": "apptronik_apollo",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 6260,
+        "norm_return": 0.7204065789771973,
+        "mean_body_position_rmse_m": 0.1021158435066599,
+        "n_margin_over_0p8": 7223,
+        "n_margin_over_0p9": 6690,
+        "evaluation_wall_seconds": 2544.2774731290046,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/07_apptronik_apollo/final.pt",
+        "checkpoint_sha256": "20eb5867cf60ead156602b511dc502a4e7d9c2382c9f8e03f18389e51ee7bc00"
+      }
     },
     "pal_talos": {
       "status": "completed",

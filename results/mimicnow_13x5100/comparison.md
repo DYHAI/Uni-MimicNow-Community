@@ -1,6 +1,6 @@
 # 23 台机器人独立权重性能比较
 
-> 本页由 `scripts/compare_13robots.py` 从真实训练与 129,514 段全库评测结果自动生成。当前快照：2026-12-30 07:53:33 CST，已完成 **12 / 23** 台。
+> 本页由 `scripts/compare_13robots.py` 从真实训练与 129,514 段全库评测结果自动生成。当前快照：2026-12-30 10:48:28 CST，已完成 **13 / 23** 台。
 
 所有机器人使用独立 policy、world model、critic 和 replay，按 `t1-mimicnow-community` 的 5,100 iter、55,356,480 环境步预算训练，并用同一 129,514 段动作库评测。默认使用 4,320 并行环境；TALOS 等高接触型号使用总步数完全相同的显存分块，精确配置见机器人目录。机器人图片来源、原始资产和官方文档见 [ROBOT_CATALOG.md](../../docs/ROBOT_CATALOG.md)。
 
@@ -28,7 +28,7 @@
 | **ToddlerBot 2XC** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xc) | 已完成 | 59.008% | 0.532542 | 56.6 mm |
 | **ToddlerBot 2XM** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xm) | 已完成 | 39.552% | 0.629186 | 50.9 mm |
 | **PNDbotics Adam Lite** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pndbotics_adam_lite) | 已完成 | 0.095% | 0.886460 | 57.2 mm |
-| **Apptronik Apollo** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo) | 排队中 | — | — | — |
+| **Apptronik Apollo** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/apptronik_apollo) | 已完成 | 4.833% | 0.720407 | 102.1 mm |
 | **Berkeley Humanoid** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/berkeley_humanoid) | 已完成 | 0.802% | 0.864089 | 57.0 mm |
 | **Fourier N1** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1) | 已完成 | 0.053% | 0.843038 | 55.2 mm |
 
@@ -45,13 +45,14 @@
 | Berkeley Humanoid | 12 | 16.06 | 0.515 | 1039 | 0.802% | 0.864089 | 57.0 | 61.0 | 18.7 |
 | 启元 Q1 | 22 | 16.92 | 0.420 | 1494 | 1.154% | 0.852387 | 34.0 | 71.3 | 19.1 |
 | Robotis OP3 | 20 | 3.15 | 0.300 | 4230 | 3.266% | 0.693891 | 53.6 | 62.8 | 12.6 |
+| Apptronik Apollo | 32 | 80.90 | 1.016 | 6260 | 4.833% | 0.720407 | 102.1 | 131.4 | 42.4 |
 | ToddlerBot 2XM | 30 | 3.77 | 0.310 | 51226 | 39.552% | 0.629186 | 50.9 | 134.2 | 27.9 |
 | ToddlerBot 2XC | 30 | 3.45 | 0.310 | 76424 | 59.008% | 0.532542 | 56.6 | 130.0 | 23.3 |
 | PAL TALOS | 30 | 94.00 | 1.025 | 128456 | 99.183% | -0.055297 | 227.6 | 113.6 | 3.2 |
 
 ## 当前阶段说明
 
-当前只有 12 台完成全库评测，尚未完成的型号：Unitree G1+（排队中）、Unitree H1-2（排队中）、Unitree H2（排队中）、Unitree H2 Plus（排队中）、Unitree R1（排队中）、AgiBot A3（排队中）、AgiBot A3 Ultra（排队中）、AgiBot X2 Ultra（排队中）、AgiBot X2 EDU（排队中）、AgiBot X1（排队中）、Apptronik Apollo（排队中）。因此本页先给出已完成的真实结果，不提前给出跨机体相关性结论。训练队列结束后，等待器会重新运行同一脚本，自动覆盖为 23 台完整比较。
+当前只有 13 台完成全库评测，尚未完成的型号：Unitree G1+（排队中）、Unitree H1-2（排队中）、Unitree H2（排队中）、Unitree H2 Plus（排队中）、Unitree R1（排队中）、AgiBot A3（排队中）、AgiBot A3 Ultra（排队中）、AgiBot X2 Ultra（排队中）、AgiBot X2 EDU（排队中）、AgiBot X1（排队中）。因此本页先给出已完成的真实结果，不提前给出跨机体相关性结论。训练队列结束后，等待器会重新运行同一脚本，自动覆盖为 23 台完整比较。
 
 ## 图表
 

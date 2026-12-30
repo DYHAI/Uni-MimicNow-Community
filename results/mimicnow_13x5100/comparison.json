@@ -1,7 +1,7 @@
 {
   "format": "mimicnow_13x5100_comparison_v1",
-  "snapshot_at": "2026-12-30 07:53:33 CST",
-  "completed": 12,
+  "snapshot_at": "2026-12-30 10:48:28 CST",
+  "completed": 13,
   "expected": 23,
   "complete": false,
   "missing": [
@@ -14,8 +14,7 @@
     "agibot_a3_ultra",
     "agibot_x2_ultra",
     "agibot_x2_edu",
-    "agibot_x1",
-    "apptronik_apollo"
+    "agibot_x1"
   ],
   "status": [
     {
@@ -121,7 +120,7 @@
     {
       "robot": "apptronik_apollo",
       "display_name": "Apptronik Apollo",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "berkeley_humanoid",
@@ -350,6 +349,29 @@
       "checkpoint_sha256": "4b69ff01fc5ae72b145f9863cac43534defa419bba0b99875366ee63e2ea345a"
     },
     {
+      "robot": "apptronik_apollo",
+      "display_name": "Apptronik Apollo",
+      "plot_name": "Apptronik Apollo",
+      "active_actuators": 32,
+      "canonical_slots": 32,
+      "mass_kg": 80.89781589999998,
+      "root_height_m": 1.01597,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 6260,
+      "failure_rate": 0.048334542983770094,
+      "norm_return": 0.7204065789771973,
+      "mean_body_position_rmse_m": 0.1021158435066599,
+      "n_margin_over_0p8": 7223,
+      "n_margin_over_0p9": 6690,
+      "training_wall_seconds": 7881.8847323019945,
+      "evaluation_wall_seconds": 2544.2774731290046,
+      "peak_torch_allocated_bytes": 11718030848,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/07_apptronik_apollo/final.pt",
+      "checkpoint_sha256": "20eb5867cf60ead156602b511dc502a4e7d9c2382c9f8e03f18389e51ee7bc00"
+    },
+    {
       "robot": "toddlerbot_2xm",
       "display_name": "ToddlerBot 2XM",
       "plot_name": "ToddlerBot 2XM",
@@ -451,15 +473,16 @@
       },
       {
         "label": ">=30",
-        "n": 3,
+        "n": 4,
         "robots": [
+          "apptronik_apollo",
           "toddlerbot_2xm",
           "toddlerbot_2xc",
           "pal_talos"
         ],
-        "mean_failure_rate": 0.6591462441640801,
-        "mean_norm_return": 0.3688105593208788,
-        "mean_rmse_m": 0.11169564419796436
+        "mean_failure_rate": 0.5064433188690025,
+        "mean_norm_return": 0.4567095642349584,
+        "mean_rmse_m": 0.10930069402513826
       }
     ],
     "mass": [
@@ -492,15 +515,16 @@
       },
       {
         "label": ">=40 kg",
-        "n": 3,
+        "n": 4,
         "robots": [
           "pndbotics_adam_lite",
           "unitree_h1",
+          "apptronik_apollo",
           "pal_talos"
         ],
-        "mean_failure_rate": 0.3329447009589697,
-        "mean_norm_return": 0.5548452461359726,
-        "mean_rmse_m": 0.12264877428135139
+        "mean_failure_rate": 0.2617921614651698,
+        "mean_norm_return": 0.5962355793462788,
+        "mean_rmse_m": 0.11751554158767852
       }
     ],
     "height": [
@@ -534,14 +558,15 @@
       },
       {
         "label": ">=1.0 m",
-        "n": 2,
+        "n": 3,
         "robots": [
           "unitree_h1",
+          "apptronik_apollo",
           "pal_talos"
         ],
-        "mean_failure_rate": 0.49894219929891753,
-        "mean_norm_return": 0.3890379109481053,
-        "mean_rmse_m": 0.1553771989058138
+        "mean_failure_rate": 0.3487396471938684,
+        "mean_norm_return": 0.4994941336244693,
+        "mean_rmse_m": 0.13762341377276252
       }
     ]
   }
