@@ -916,25 +916,26 @@ function renderRobotDashboard(robot, demo) {
 function populateRobotSelect() {
   const select = $('robot-select');
   select.innerHTML = '';
-  const ready = document.createElement('optgroup');
-  ready.label = '已完成全库评测';
-  const pending = document.createElement('optgroup');
-  pending.label = '训练中 / 待完成';
+  const groups = new Map();
   for (const name of VIEWER_DATA.robot_order) {
     const robot = VIEWER_DATA.robots[name];
+    const ready = Boolean(robot.selectable);
+    const key = `${ready ? 'ready' : 'pending'}:${robot.group}`;
+    if (!groups.has(key)) {
+      const group = document.createElement('optgroup');
+      group.label = ready ? robot.group : `${robot.group} · 待完成`;
+      groups.set(key, group);
+      select.append(group);
+    }
     const option = new Option(
       `${robot.display_name} · ${robot.status_label}`,
       name,
     );
     if (!robot.selectable) {
       option.disabled = true;
-      pending.append(option);
-    } else {
-      ready.append(option);
     }
+    groups.get(key).append(option);
   }
-  if (ready.children.length) select.append(ready);
-  if (pending.children.length) select.append(pending);
 }
 
 function bindUi() {
@@ -1218,7 +1219,10 @@ async function boot() {
   )
     ? requestedRobot
     : VIEWER_DATA.default_robot;
-  setLoad(0.05, '正在加载 13 台机器人配置…');
+  setLoad(
+    0.05,
+    `正在加载 ${VIEWER_DATA.robot_order.length} 台机器人配置…`,
+  );
   $('status-pill').className = 'status-pill pending';
   $('status-pill').textContent = 'LOADING';
   await switchRobot(initialRobot, requestedClip);

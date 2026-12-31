@@ -58,22 +58,24 @@ ROBOT_NAMES = (
     "toddlerbot_2xm",
     "qyro_q1",
     "qyro_t1_pro",
+    "agibot_a3",
+    "agibot_a3_ultra",
+    "agibot_x2_ultra",
+    "agibot_x2_edu",
+    "agibot_x1",
+    "unitree_g1_plus",
+    "unitree_h1_2",
+    "unitree_h2",
+    "unitree_h2_plus",
+    "unitree_r1",
+    "engineai_t800",
+    "engineai_t800_pro",
+    "engineai_pm01",
 )
 
-# Robots with complete 129,514-clip evaluation data and public weights at the
-# time this site is built.  Pass --robots to override.
-TRAINED_ROBOTS = (
-    "unitree_h1",
-    "robotis_op3",
-    "unitree_g1",
-    "booster_t1",
-    "pndbotics_adam_lite",
-    "apptronik_apollo",
-    "berkeley_humanoid",
-    "fourier_n1",
-    "qyro_q1",
-    "qyro_t1_pro",
-)
+# Complete 129,514-clip evaluations and public weights for all 26 robots.
+# Pass --robots to build a partial preview.
+TRAINED_ROBOTS = ROBOT_NAMES
 
 DISPLAY_NAMES = {
     "unitree_h1": "Unitree H1",
@@ -89,12 +91,80 @@ DISPLAY_NAMES = {
     "toddlerbot_2xm": "ToddlerBot 2XM",
     "qyro_q1": "启元 Q1",
     "qyro_t1_pro": "启元 T1 Pro",
+    "agibot_a3": "AgiBot A3",
+    "agibot_a3_ultra": "AgiBot A3 Ultra",
+    "agibot_x2_ultra": "AgiBot X2 Ultra",
+    "agibot_x2_edu": "AgiBot X2 EDU",
+    "agibot_x1": "AgiBot X1",
+    "unitree_g1_plus": "Unitree G1+",
+    "unitree_h1_2": "Unitree H1-2",
+    "unitree_h2": "Unitree H2",
+    "unitree_h2_plus": "Unitree H2 Plus",
+    "unitree_r1": "Unitree R1",
+    "engineai_t800": "EngineAI T800",
+    "engineai_t800_pro": "EngineAI T800 Pro",
+    "engineai_pm01": "EngineAI PM01",
 }
 
-GROUPS = {
-    "qyro": "启元机器人",
-    "menagerie": "MuJoCo Menagerie",
+VENDOR_NAMES = {
+    "unitree_h1": "Unitree Robotics",
+    "unitree_g1": "Unitree Robotics",
+    "unitree_g1_plus": "Unitree Robotics",
+    "unitree_h1_2": "Unitree Robotics",
+    "unitree_h2": "Unitree Robotics",
+    "unitree_h2_plus": "Unitree Robotics",
+    "unitree_r1": "Unitree Robotics",
+    "robotis_op3": "Robotis",
+    "pal_talos": "PAL Robotics",
+    "booster_t1": "Booster Robotics",
+    "toddlerbot_2xc": "ToddlerBot",
+    "toddlerbot_2xm": "ToddlerBot",
+    "pndbotics_adam_lite": "PNDbotics",
+    "apptronik_apollo": "Apptronik",
+    "berkeley_humanoid": "Berkeley Humanoid",
+    "fourier_n1": "Fourier",
+    "qyro_q1": "启元 QyroTech",
+    "qyro_t1_pro": "启元 QyroTech",
+    "agibot_a3": "AgiBot",
+    "agibot_a3_ultra": "AgiBot",
+    "agibot_x2_ultra": "AgiBot",
+    "agibot_x2_edu": "AgiBot",
+    "agibot_x1": "AgiBot",
+    "engineai_t800": "EngineAI",
+    "engineai_t800_pro": "EngineAI",
+    "engineai_pm01": "EngineAI",
 }
+
+# Keep sibling robots from the same manufacturer adjacent in the selector,
+# catalog and comparison interactions while preserving the training order.
+DISPLAY_ROBOT_ORDER = (
+    "unitree_h1",
+    "unitree_g1",
+    "unitree_g1_plus",
+    "unitree_h1_2",
+    "unitree_h2",
+    "unitree_h2_plus",
+    "unitree_r1",
+    "qyro_q1",
+    "qyro_t1_pro",
+    "agibot_a3",
+    "agibot_a3_ultra",
+    "agibot_x2_ultra",
+    "agibot_x2_edu",
+    "agibot_x1",
+    "engineai_t800",
+    "engineai_t800_pro",
+    "engineai_pm01",
+    "robotis_op3",
+    "pal_talos",
+    "booster_t1",
+    "toddlerbot_2xc",
+    "toddlerbot_2xm",
+    "pndbotics_adam_lite",
+    "apptronik_apollo",
+    "berkeley_humanoid",
+    "fourier_n1",
+)
 
 Q1_STORE = (
     PROGRAM_ROOT
@@ -955,7 +1025,9 @@ def export_motion(
 
 
 def load_profiles() -> dict[str, dict]:
-    data = json.loads((ROOT / "data/profiles.json").read_text())
+    data = json.loads(
+        (ROOT / "data/mimicnow_profiles.json").read_text(),
+    )
     return {robot["name"]: robot for robot in data["robots"]}
 
 
@@ -990,6 +1062,8 @@ def robot_statuses(ready: set[str]) -> dict[str, dict]:
 
 
 def source_url(robot: str, profile: dict) -> str:
+    if str(profile.get("source", "")).startswith("https://"):
+        return str(profile["source"])
     if robot == "qyro_q1":
         return (
             "https://github.com/QyroTech/qyro-q1-urdf"
@@ -1084,20 +1158,12 @@ def main():
             "https://github.com/DYHAI/Uni-MimicNow-Community/"
             f"blob/main/weights/{robot}_mimicnow_5100.pt",
         )
-        status_label = (
-            "已评测 · 策略未学会"
-            if robot == "apptronik_apollo"
-            else "已评测"
-        )
+        status_label = "已评测"
         robot_payloads[robot] = {
             "name": robot,
             "id": int(profile["id"]),
             "display_name": DISPLAY_NAMES[robot],
-            "group": (
-                GROUPS["qyro"]
-                if robot.startswith("qyro_")
-                else GROUPS["menagerie"]
-            ),
+            "group": VENDOR_NAMES[robot],
             "status": "ready",
             "status_label": status_label,
             "selectable": True,
@@ -1183,17 +1249,13 @@ def main():
             "unitree_g1" if "unitree_g1" in ready else args.robots[0]
         ),
         "default_clip": DEFAULT_CLIP,
-        "robot_order": list(ROBOT_NAMES),
+        "robot_order": list(DISPLAY_ROBOT_ORDER),
         "robots": {
             name: {
                 **statuses[name],
                 "name": name,
                 "display_name": DISPLAY_NAMES[name],
-                "group": (
-                    GROUPS["qyro"]
-                    if name.startswith("qyro_")
-                    else GROUPS["menagerie"]
-                ),
+                "group": VENDOR_NAMES[name],
                 "image": f"robots/{name}.png",
                 **(
                     robot_payloads[name]

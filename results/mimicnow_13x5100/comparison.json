@@ -1,20 +1,13 @@
 {
   "format": "mimicnow_13x5100_comparison_v1",
-  "snapshot_at": "2026-12-30 10:48:28 CST",
-  "completed": 13,
-  "expected": 23,
+  "snapshot_at": "2026-12-31 17:58:41 CST",
+  "completed": 23,
+  "expected": 26,
   "complete": false,
   "missing": [
-    "unitree_g1_plus",
-    "unitree_h1_2",
-    "unitree_h2",
-    "unitree_h2_plus",
-    "unitree_r1",
-    "agibot_a3",
-    "agibot_a3_ultra",
-    "agibot_x2_ultra",
-    "agibot_x2_edu",
-    "agibot_x1"
+    "engineai_t800",
+    "engineai_t800_pro",
+    "engineai_pm01"
   ],
   "status": [
     {
@@ -30,27 +23,27 @@
     {
       "robot": "unitree_g1_plus",
       "display_name": "Unitree G1+",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "unitree_h1_2",
       "display_name": "Unitree H1-2",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "unitree_h2",
       "display_name": "Unitree H2",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "unitree_h2_plus",
       "display_name": "Unitree H2 Plus",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "unitree_r1",
       "display_name": "Unitree R1",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "qyro_q1",
@@ -65,27 +58,42 @@
     {
       "robot": "agibot_a3",
       "display_name": "AgiBot A3",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "agibot_a3_ultra",
       "display_name": "AgiBot A3 Ultra",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "agibot_x2_ultra",
       "display_name": "AgiBot X2 Ultra",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "agibot_x2_edu",
       "display_name": "AgiBot X2 EDU",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "agibot_x1",
       "display_name": "AgiBot X1",
+      "status": "completed"
+    },
+    {
+      "robot": "engineai_t800",
+      "display_name": "EngineAI T800",
       "status": "queued"
+    },
+    {
+      "robot": "engineai_t800_pro",
+      "display_name": "EngineAI T800 Pro",
+      "status": "queued"
+    },
+    {
+      "robot": "engineai_pm01",
+      "display_name": "EngineAI PM01",
+      "status": "evaluating"
     },
     {
       "robot": "robotis_op3",
@@ -142,6 +150,52 @@
   },
   "rows": [
     {
+      "robot": "unitree_g1_plus",
+      "display_name": "Unitree G1+",
+      "plot_name": "Unitree G1+",
+      "active_actuators": 31,
+      "canonical_slots": 31,
+      "mass_kg": 35.312053999999996,
+      "root_height_m": 0.78472,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 1,
+      "failure_rate": 7.721173000602252e-06,
+      "norm_return": 0.9458032900024756,
+      "mean_body_position_rmse_m": 0.036174812839698756,
+      "n_margin_over_0p8": 5,
+      "n_margin_over_0p9": 1,
+      "training_wall_seconds": 7425.8737690370035,
+      "evaluation_wall_seconds": 1972.2329933709989,
+      "peak_torch_allocated_bytes": 11481222144,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/18_unitree_g1_plus/final.pt",
+      "checkpoint_sha256": "54f8f735a9222d9de3ccc0192b18b6b977c1dfbc0a6ae7560a64911ba7689f9b"
+    },
+    {
+      "robot": "agibot_x2_ultra",
+      "display_name": "AgiBot X2 Ultra",
+      "plot_name": "AgiBot X2 Ultra",
+      "active_actuators": 31,
+      "canonical_slots": 31,
+      "mass_kg": 44.801,
+      "root_height_m": 0.67495,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 3,
+      "failure_rate": 2.3163519001806753e-05,
+      "norm_return": 0.8763531060190667,
+      "mean_body_position_rmse_m": 0.04299222365927069,
+      "n_margin_over_0p8": 8,
+      "n_margin_over_0p9": 5,
+      "training_wall_seconds": 7755.1394268239965,
+      "evaluation_wall_seconds": 2132.226493263006,
+      "peak_torch_allocated_bytes": 11481457664,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/15_agibot_x2_ultra/final.pt",
+      "checkpoint_sha256": "6146735c97a88ec58938d560f033b5d6b506377088d0d3ae77aabd75e6b45f22"
+    },
+    {
       "robot": "unitree_g1",
       "display_name": "Unitree G1",
       "plot_name": "Unitree G1",
@@ -163,6 +217,52 @@
       "peak_torch_allocated_bytes": 11089169920,
       "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/02_unitree_g1/final.pt",
       "checkpoint_sha256": "83e189edd658873e1607388d9abcec66d60196e0ef576c7aa847907df31bf48d"
+    },
+    {
+      "robot": "agibot_x2_edu",
+      "display_name": "AgiBot X2 EDU",
+      "plot_name": "AgiBot X2 EDU",
+      "active_actuators": 29,
+      "canonical_slots": 29,
+      "mass_kg": 41.200110689999995,
+      "root_height_m": 0.67495,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 8,
+      "failure_rate": 6.176938400481801e-05,
+      "norm_return": 0.9344444872909319,
+      "mean_body_position_rmse_m": 0.03899831996302965,
+      "n_margin_over_0p8": 13,
+      "n_margin_over_0p9": 9,
+      "training_wall_seconds": 7530.931340565992,
+      "evaluation_wall_seconds": 2056.244092686,
+      "peak_torch_allocated_bytes": 11009670144,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/16_agibot_x2_edu/final.pt",
+      "checkpoint_sha256": "826dc46542f9875fbdb30819ee20f1b18c91dbe9736193dfec3957a63b277b56"
+    },
+    {
+      "robot": "unitree_r1",
+      "display_name": "Unitree R1",
+      "plot_name": "Unitree R1",
+      "active_actuators": 26,
+      "canonical_slots": 26,
+      "mass_kg": 29.137898999999997,
+      "root_height_m": 0.72555,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 16,
+      "failure_rate": 0.00012353876800963603,
+      "norm_return": 0.8936493418083223,
+      "mean_body_position_rmse_m": 0.04098163100521045,
+      "n_margin_over_0p8": 26,
+      "n_margin_over_0p9": 20,
+      "training_wall_seconds": 7027.059105478009,
+      "evaluation_wall_seconds": 1700.2082340630004,
+      "peak_torch_allocated_bytes": 10309764096,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/22_unitree_r1/final.pt",
+      "checkpoint_sha256": "924d4c4c0b4620fae4165f553a90a038ef20b02aa8584495c3cac2c52716bd13"
     },
     {
       "robot": "fourier_n1",
@@ -234,6 +334,121 @@
       "checkpoint_sha256": "2dae4732960aad26a3fbe740c51c6a95938782d714f15525bc7fd294195a2f31"
     },
     {
+      "robot": "unitree_h2_plus",
+      "display_name": "Unitree H2 Plus",
+      "plot_name": "Unitree H2 Plus",
+      "active_actuators": 31,
+      "canonical_slots": 31,
+      "mass_kg": 77.238273,
+      "root_height_m": 1.01013,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 188,
+      "failure_rate": 0.0014515805241132234,
+      "norm_return": 0.7615154198994498,
+      "mean_body_position_rmse_m": 0.08179837408237947,
+      "n_margin_over_0p8": 523,
+      "n_margin_over_0p9": 297,
+      "training_wall_seconds": 7618.7763429569895,
+      "evaluation_wall_seconds": 2882.1450892970024,
+      "peak_torch_allocated_bytes": 11480964096,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/21_unitree_h2_plus/final.pt",
+      "checkpoint_sha256": "0f1f3db1bb2213b651984cc1a4c80585838607982d89aca0389543731dc60ab6"
+    },
+    {
+      "robot": "unitree_h2",
+      "display_name": "Unitree H2",
+      "plot_name": "Unitree H2",
+      "active_actuators": 31,
+      "canonical_slots": 31,
+      "mass_kg": 75.587457,
+      "root_height_m": 1.01013,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 194,
+      "failure_rate": 0.0014979075621168367,
+      "norm_return": 0.784794302278588,
+      "mean_body_position_rmse_m": 0.0775008776751682,
+      "n_margin_over_0p8": 496,
+      "n_margin_over_0p9": 292,
+      "training_wall_seconds": 7409.977454560023,
+      "evaluation_wall_seconds": 2026.0976319960027,
+      "peak_torch_allocated_bytes": 11480858112,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/20_unitree_h2/final.pt",
+      "checkpoint_sha256": "76ada90f01e45f14af337730d9f82d51f8457d10aa77ed8205ca7f72771aa938"
+    },
+    {
+      "robot": "agibot_a3_ultra",
+      "display_name": "AgiBot A3 Ultra",
+      "plot_name": "AgiBot A3 Ultra",
+      "active_actuators": 31,
+      "canonical_slots": 31,
+      "mass_kg": 60.006510000000006,
+      "root_height_m": 1.0772,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 380,
+      "failure_rate": 0.002934045740228856,
+      "norm_return": 0.9062950599740831,
+      "mean_body_position_rmse_m": 0.055131929609282836,
+      "n_margin_over_0p8": 529,
+      "n_margin_over_0p9": 441,
+      "training_wall_seconds": 7976.154108149989,
+      "evaluation_wall_seconds": 2336.2434117960074,
+      "peak_torch_allocated_bytes": 11482032640,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/14_agibot_a3_ultra/final.pt",
+      "checkpoint_sha256": "d36dece0e65575bd4fcc524bc5612bd17fa4a04fe1f9c4c491a7ff95e2867db6"
+    },
+    {
+      "robot": "unitree_h1_2",
+      "display_name": "Unitree H1-2",
+      "plot_name": "Unitree H1-2",
+      "active_actuators": 27,
+      "canonical_slots": 27,
+      "mass_kg": 66.984,
+      "root_height_m": 1.00372,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 440,
+      "failure_rate": 0.0033973161202649907,
+      "norm_return": 0.7567297529910705,
+      "mean_body_position_rmse_m": 0.09637293369431948,
+      "n_margin_over_0p8": 866,
+      "n_margin_over_0p9": 555,
+      "training_wall_seconds": 7142.3933018399985,
+      "evaluation_wall_seconds": 1876.1895174280216,
+      "peak_torch_allocated_bytes": 10536423424,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/19_unitree_h1_2/final.pt",
+      "checkpoint_sha256": "86d7190858e27a54d914212045e25d8b7b68762758a17aa64d47ae7d7e165ea7"
+    },
+    {
+      "robot": "agibot_a3",
+      "display_name": "AgiBot A3",
+      "plot_name": "AgiBot A3",
+      "active_actuators": 31,
+      "canonical_slots": 31,
+      "mass_kg": 56.799747999999994,
+      "root_height_m": 1.06995,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 455,
+      "failure_rate": 0.0035131337152740244,
+      "norm_return": 0.9070903187234467,
+      "mean_body_position_rmse_m": 0.052303811101225096,
+      "n_margin_over_0p8": 669,
+      "n_margin_over_0p9": 537,
+      "training_wall_seconds": 7617.762657365005,
+      "evaluation_wall_seconds": 2130.2195923969994,
+      "peak_torch_allocated_bytes": 11480979456,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/13_agibot_a3/final.pt",
+      "checkpoint_sha256": "26b642874715956ec3a7ff5bc375eb9dc1c93bab1d98a486b17a6e994c94b089"
+    },
+    {
       "robot": "qyro_t1_pro",
       "display_name": "启元 T1 Pro",
       "plot_name": "Qyro T1 Pro",
@@ -255,6 +470,29 @@
       "peak_torch_allocated_bytes": 7564763136,
       "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/12_qyro_t1_pro/final.pt",
       "checkpoint_sha256": "17b689e1704be1b80619483a39d0ddabb9b2f659f9d031563f204dabf24f9fcb"
+    },
+    {
+      "robot": "agibot_x1",
+      "display_name": "AgiBot X1",
+      "plot_name": "AgiBot X1",
+      "active_actuators": 29,
+      "canonical_slots": 29,
+      "mass_kg": 36.06448845999999,
+      "root_height_m": 0.6275,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 535,
+      "failure_rate": 0.004130827555322204,
+      "norm_return": 0.8836675888212382,
+      "mean_body_position_rmse_m": 0.05877626364625289,
+      "n_margin_over_0p8": 1501,
+      "n_margin_over_0p9": 1205,
+      "training_wall_seconds": 7278.8496957150055,
+      "evaluation_wall_seconds": 1870.1960572730022,
+      "peak_torch_allocated_bytes": 11007481344,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/17_agibot_x1/final.pt",
+      "checkpoint_sha256": "49f567bdd8acdd0c21b4598303c4b373aa3369fdb556bb936a9683a49c3ff260"
     },
     {
       "robot": "unitree_h1",
@@ -459,30 +697,40 @@
       },
       {
         "label": "21-29",
-        "n": 5,
+        "n": 9,
         "robots": [
           "unitree_g1",
+          "agibot_x2_edu",
+          "unitree_r1",
           "fourier_n1",
           "pndbotics_adam_lite",
           "booster_t1",
+          "unitree_h1_2",
+          "agibot_x1",
           "qyro_q1"
         ],
-        "mean_failure_rate": 0.002807418503018979,
-        "mean_norm_return": 0.8889841536791246,
-        "mean_rmse_m": 0.04328133583810072
+        "mean_failure_rate": 0.0024167271491885045,
+        "mean_norm_return": 0.8792679932563541,
+        "mean_rmse_m": 0.050170647499924004
       },
       {
         "label": ">=30",
-        "n": 4,
+        "n": 10,
         "robots": [
+          "unitree_g1_plus",
+          "agibot_x2_ultra",
+          "unitree_h2_plus",
+          "unitree_h2",
+          "agibot_a3_ultra",
+          "agibot_a3",
           "apptronik_apollo",
           "toddlerbot_2xm",
           "toddlerbot_2xc",
           "pal_talos"
         ],
-        "mean_failure_rate": 0.5064433188690025,
-        "mean_norm_return": 0.4567095642349584,
-        "mean_rmse_m": 0.10930069402513826
+        "mean_failure_rate": 0.20352008277097458,
+        "mean_norm_return": 0.7008689753836943,
+        "mean_rmse_m": 0.0783104805067578
       }
     ],
     "mass": [
@@ -500,31 +748,41 @@
       },
       {
         "label": "15-40 kg",
-        "n": 6,
+        "n": 9,
         "robots": [
+          "unitree_g1_plus",
           "unitree_g1",
+          "unitree_r1",
           "fourier_n1",
           "booster_t1",
           "qyro_t1_pro",
+          "agibot_x1",
           "berkeley_humanoid",
           "qyro_q1"
         ],
-        "mean_failure_rate": 0.004196457525827323,
-        "mean_norm_return": 0.872448631109195,
-        "mean_rmse_m": 0.04590627163429636
+        "mean_failure_rate": 0.0032712036279218207,
+        "mean_norm_return": 0.8842013341430229,
+        "mean_rmse_m": 0.045707815255215584
       },
       {
         "label": ">=40 kg",
-        "n": 4,
+        "n": 11,
         "robots": [
+          "agibot_x2_ultra",
+          "agibot_x2_edu",
           "pndbotics_adam_lite",
+          "unitree_h2_plus",
+          "unitree_h2",
+          "agibot_a3_ultra",
+          "unitree_h1_2",
+          "agibot_a3",
           "unitree_h1",
           "apptronik_apollo",
           "pal_talos"
         ],
-        "mean_failure_rate": 0.2617921614651698,
-        "mean_norm_return": 0.5962355793462788,
-        "mean_rmse_m": 0.11751554158767852
+        "mean_failure_rate": 0.0963679602205167,
+        "mean_norm_return": 0.7556513422328865,
+        "mean_rmse_m": 0.08319642146685359
       }
     ],
     "height": [
@@ -544,29 +802,39 @@
       },
       {
         "label": "0.6-1.0 m",
-        "n": 5,
+        "n": 10,
         "robots": [
+          "unitree_g1_plus",
+          "agibot_x2_ultra",
           "unitree_g1",
+          "agibot_x2_edu",
+          "unitree_r1",
           "fourier_n1",
           "pndbotics_adam_lite",
           "booster_t1",
-          "qyro_t1_pro"
+          "qyro_t1_pro",
+          "agibot_x1"
         ],
-        "mean_failure_rate": 0.0013141436447025032,
-        "mean_norm_return": 0.8809351773487016,
-        "mean_rmse_m": 0.04833758138874068
+        "mean_failure_rate": 0.0010917738622851583,
+        "mean_norm_return": 0.8938593700685542,
+        "mean_rmse_m": 0.04596111580571659
       },
       {
         "label": ">=1.0 m",
-        "n": 3,
+        "n": 8,
         "robots": [
+          "unitree_h2_plus",
+          "unitree_h2",
+          "agibot_a3_ultra",
+          "unitree_h1_2",
+          "agibot_a3",
           "unitree_h1",
           "apptronik_apollo",
           "pal_talos"
         ],
-        "mean_failure_rate": 0.3487396471938684,
-        "mean_norm_return": 0.4994941336244693,
-        "mean_rmse_m": 0.13762341377276252
+        "mean_failure_rate": 0.13237661565545036,
+        "mean_norm_return": 0.7018634068425057,
+        "mean_rmse_m": 0.09699727093508284
       }
     ]
   }

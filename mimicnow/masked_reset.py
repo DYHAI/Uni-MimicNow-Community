@@ -17,6 +17,7 @@ their target segment), shared with it; cleared where an episode ends.
 import torch
 
 from .mdp import MAX_STEP_REWARD, STATE_DIM, flatten_state, unflatten_state
+from .env import finite_state_mask, replace_nonfinite_state
 from .motion import CONTROL_DT
 from .robot import (
     NUM_JOINTS,
@@ -163,14 +164,21 @@ def masked_reset_class(base):
             self.scene.write_data_to_sim()
             self.sim.step(render=False)
             self.scene.update(CONTROL_DT)
-            S1 = self.state()
+            raw_S1 = self.state()
+            finite = finite_state_mask(raw_S1)
+            S1 = replace_nonfinite_state(S, raw_S1, finite)
             self.assert_state_finite("step", S1, f, a, ep_step)
             f1 = f + 1
             r, terms = self.mdp.reward(S1, f1, a, a_prev, terms=True)
-            term = self.mdp.termination(S1, f1)
+            term = self.mdp.termination(S1, f1) | ~finite
             clip_end = self.motion.clip_end[self.motion.clip_id[f]]
             timeout = (f1 >= clip_end) | (ep_step + 1 >= self.max_episode_steps) | self.force_timeout
             done = term | timeout
+            r = torch.where(finite, r, torch.zeros_like(r))
+            terms = {
+                name: torch.where(finite, value, torch.zeros_like(value))
+                for name, value in terms.items()
+            }
             self._carry_capture(S1, f, f1, a, term, clip_end)
             out = {
                 "s": flatten_state(S), "a": a.clone(), "a_prev": a_prev, "f": f, "s1": flatten_state(S1), "r": r,

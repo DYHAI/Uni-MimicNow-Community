@@ -176,11 +176,31 @@ class FailureSegmentReset:
         excess = (deficits - mean * visits).clamp_min(0) / (visits + BIN_FRAMES)
         hazard = hazard + self.deficit_weight * excess
         hazard = hazard + self.near_miss_weight * (self._pool(self.near) / BIN_FRAMES) / (visits / BIN_FRAMES + 1.)
-        return hazard.pow(self.severity_power)
+        hazard = hazard.pow(self.severity_power)
+        return torch.nan_to_num(
+            hazard,
+            nan=0.0,
+            posinf=0.0,
+            neginf=0.0,
+        ).clamp_min(0.0)
 
     @torch.no_grad()
     def refresh_hazard(self):
         """Recompute ``last_hazard`` and the per-clip hazard mass ``clip_mass`` from the current statistics."""
+        for statistic in (
+            self.failures,
+            self.visits,
+            self.deficits,
+            self.near,
+            self.sim_failures,
+            self.fs_visits,
+            self.fs_failures,
+        ):
+            statistic.nan_to_num_(
+                nan=0.0,
+                posinf=0.0,
+                neginf=0.0,
+            ).clamp_min_(0.0)
         hazard = self._hazard()
         self.last_hazard = hazard
         self.clip_mass.zero_().scatter_add_(0, self.motion.bin_clip, hazard)

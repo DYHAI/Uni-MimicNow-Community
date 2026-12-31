@@ -1,0 +1,18 @@
+{
+  "repo": "x2",
+  "relative_model": "X2_URDF-v1.4.0/X2-EDU.xml",
+  "mesh_relative": "X2_URDF-v1.4.0/meshes",
+  "source_url": "https://github.com/AgibotTech/agibot_x2_urdf/blob/main/X2_URDF-v1.4.0/X2-EDU.xml",
+  "version": "X2 EDU v1.4",
+  "display_name": "AgiBot X2 EDU",
+  "root_height": 0.67495,
+  "robot": "agibot_x2_edu",
+  "source_repo": "https://github.com/AgibotTech/agibot_x2_urdf.git",
+  "source_commit": "575cc6b988f976c23550e0db85aa1e5475d3652d",
+  "source_xml": "X2_URDF-v1.4.0/X2-EDU.xml",
+  "clean_xml": "data/agibot/agibot_x2_edu/model.xml",
+  "usd": "assets/usd/agibot_x2_edu/agibot_x2_edu.usda",
+  "license": "Mulan PSL v2",
+  "removed_hand_joints": [],
+  "baked_mirrored_meshes": 0
+}

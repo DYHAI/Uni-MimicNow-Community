@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load all 13 converted USD assets in Isaac Newton and verify dynamic floating roots."""
+"""Load all 26 converted USD assets in Isaac Newton and verify floating roots."""
 from __future__ import annotations
 
 import argparse
@@ -23,6 +23,24 @@ USD_FILES = {
     "toddlerbot_2xm": "toddlerbot_2xm/toddlerbot_2xm.usda",
     "qyro_q1": "qyro_q1/q1_v3.usda",
     "qyro_t1_pro": "qyro_t1_pro/QD1_T1-V2.usda",
+    "agibot_a3": "agibot_a3/agibot_a3.usda",
+    "agibot_a3_ultra": "agibot_a3_ultra/agibot_a3_ultra.usda",
+    "agibot_x2_ultra": "agibot_x2_ultra/agibot_x2_ultra.usda",
+    "agibot_x2_edu": "agibot_x2_edu/agibot_x2_edu.usda",
+    "agibot_x1": "agibot_x1/agibot_x1.usda",
+    "unitree_g1_plus": "unitree_g1_plus/unitree_g1_plus.usda",
+    "unitree_h1_2": "unitree_h1_2/unitree_h1_2.usda",
+    "unitree_h2": "unitree_h2/unitree_h2.usda",
+    "unitree_h2_plus": "unitree_h2_plus/unitree_h2_plus.usda",
+    "unitree_r1": "unitree_r1/unitree_r1.usda",
+    "engineai_t800": "engineai_t800/engineai_t800.usda",
+    "engineai_t800_pro": "engineai_t800_pro/engineai_t800_pro.usda",
+    "engineai_pm01": "engineai_pm01/engineai_pm01.usda",
+}
+REPAIRED_USD_FILES = {
+    "apptronik_apollo": (
+        "usd_repaired/apptronik_apollo/apptronik_apollo.usda"
+    ),
 }
 
 
@@ -102,8 +120,11 @@ def check_one(robot_id, profile, usd_path):
 
 
 def main():
+    default_profiles = ROOT / "data/mimicnow_profiles.json"
+    if not default_profiles.exists():
+        default_profiles = ROOT / "data/profiles.json"
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--profiles", default=str(ROOT / "data/profiles.json"))
+    p.add_argument("--profiles", default=str(default_profiles))
     p.add_argument("--output", default=str(ROOT / "results/asset_checks.json"))
     p.add_argument("--robots", nargs="*")
     args = p.parse_args()
@@ -112,7 +133,19 @@ def main():
     selected = args.robots or list(USD_FILES)
     for robot_id in selected:
         try:
-            result = check_one(robot_id, profiles[robot_id], ROOT / "assets/usd" / USD_FILES[robot_id])
+            relative = (
+                f"usd/{USD_FILES[robot_id]}"
+                if USD_FILES[robot_id].startswith(("agibot_",))
+                else REPAIRED_USD_FILES.get(
+                    robot_id,
+                    f"usd/{USD_FILES[robot_id]}",
+                )
+            )
+            result = check_one(
+                robot_id,
+                profiles[robot_id],
+                ROOT / "assets" / relative,
+            )
             results[robot_id] = result
             print(robot_id, json.dumps(result), flush=True)
         except Exception as exc:

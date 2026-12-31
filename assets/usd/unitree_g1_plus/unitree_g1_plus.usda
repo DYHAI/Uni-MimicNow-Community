@@ -1,0 +1,30 @@
+#usda 1.0
+(
+    "Official robot source converted for MimicNow: unitree_g1_plus"
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "g1_pl"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "g1_pl" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "g1_pl"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.105049506, -0.19258434, 0.0007271025), (0.37814146, 0.19258434, 1.3466848), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.083963506, -0.20523347, 0.0009382589), (0.3990613, 0.20523347, 1.300715)]
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend payload = @./Payload/Contents.usda@</PhysicsScene>
+)
+{
+}
+

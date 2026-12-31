@@ -1,0 +1,19 @@
+{
+  "kind": "urdf",
+  "relative_model": "robots/h2_plus/H2_Plus.urdf",
+  "mesh_relative": "robots/h2_plus/meshes",
+  "robot_relative": "robots/h2_plus",
+  "source_url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/h2_plus/H2_Plus.urdf",
+  "version": "H2 Plus body 31-DoF (hands fixed)",
+  "display_name": "Unitree H2 Plus",
+  "root_height": 1.01013,
+  "fix_hands": true,
+  "robot": "unitree_h2_plus",
+  "source_repo": "https://github.com/unitreerobotics/unitree_ros",
+  "source_commit": "aba18f45d1bc4398b9e78293c63f4e2e6c520b71",
+  "source_model": "robots/h2_plus/H2_Plus.urdf",
+  "clean_xml": "data/unitree/unitree_h2_plus/model.xml",
+  "usd": "assets/usd/unitree_h2_plus/unitree_h2_plus.usda",
+  "license": "BSD-3-Clause",
+  "baked_mirrored_meshes": 0
+}

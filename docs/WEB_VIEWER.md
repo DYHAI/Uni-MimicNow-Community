@@ -5,14 +5,20 @@
 - 主站：<https://dyhai.github.io/Uni-MimicNow-Community/>
 - 历史共享策略研究归档：<https://dyhai.github.io/Uni-MimicNow-Community/research.html>
 
-![Uni-MimicNow 13 机器人动作浏览器](unimimicnow_web.png)
+![Uni-MimicNow 26 机器人动作浏览器](unimimicnow_web.png)
 
 ## 当前内容
 
 页面以 Q1-MimicNow-Community 的三维动作浏览器为基础，增加了异构机器人切换：
 
-- 下拉框列出全部 13 台机器人，当前接入 10 台已完成 5,100 iter 训练和
-  129,514 段全库评测的型号；3 台尚未完成的型号显示真实状态并保持禁用。
+- 下拉框列出全部 26 台机器人，覆盖 Menagerie、启元 QyroTech、
+  AgiBot、Unitree 和 EngineAI 五组资产；26 台均使用独立的 5,100 iter 训练与 129,514 段
+  全库评测结果。
+- 下拉框按厂商分组，同一厂商的多款机器人保持相邻：
+  Unitree H1/G1/G1+/H1-2/H2/H2 Plus/R1、
+  启元 Q1/T1 Pro、AgiBot A3/A3 Ultra/X2 Ultra/X2 EDU/X1、
+  EngineAI T800/T800 Pro/PM01、
+  ToddlerBot 2XC/2XM。
 - 每台已完成机器人都有独立视觉模型、独立 50 Hz 重定向轨迹、独立权重链接
   和独立失败率 / 归一化回报 / 位置 RMSE。
 - 共 200 段主动作库，支持搜索、分类列表、下拉选择、失败动作下拉、播放速度、
@@ -31,7 +37,7 @@ Margin 和位置 RMSE 来自该机器人独立策略的完整 129,514 段物理�
 网站资源位于 `docs/assets/viewer/`：
 
 ```text
-data.js                         # 13 台机器人目录、评测摘要、跨机器人 clip 对比
+data.js                         # 26 台机器人目录、评测摘要、跨机器人 clip 对比
 models/<robot>/model.json       # body / joint / geom 描述
 models/<robot>/model.bin        # 网格顶点与三角面
 motions/<robot>/demo.json       # 200 段动作、失败样例、评测记录

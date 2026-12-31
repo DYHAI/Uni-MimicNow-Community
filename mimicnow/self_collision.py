@@ -160,6 +160,13 @@ class SumCost:
         return sum(p.cost(S, f) for p in self.parts)
 
 
+class ZeroCost:
+    """No-op imagined clearance term for robots without a fitted barrier."""
+
+    def cost(self, S, f=None):
+        return S[4].new_zeros(S[4].shape[:-1])
+
+
 class UnifiedRobotClearance:
     """Adapter from MimicNow's robot joint order to the 13-robot clearance barrier."""
 

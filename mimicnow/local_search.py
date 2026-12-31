@@ -56,13 +56,23 @@ class LocalSearch:
         env, m, dev = self.env, self.env.motion, self.env.device
         robot = env.robot
         h = self.hazard_source() if self.hazard_source is not None else None
+        if h is not None:
+            h = torch.nan_to_num(
+                h,
+                nan=0.0,
+                posinf=0.0,
+                neginf=0.0,
+            ).clamp_min(0.0)
         G, K = self.G, self.K
         # Opening anchors: clip first frames, drawn by first-bin hazard (+ a uniform floor).
         n_clips = len(m.clip_start)
         w = torch.ones(n_clips, device=dev)
         if h is not None:
             first = h[m.frame_bin[m.clip_start]]
-            w = first / first.sum().clamp_min(1e-30) + 0.1 / n_clips
+            w = (
+                first / first.sum().clamp_min(1e-30)
+                + 0.1 / n_clips
+            )
         clips = torch.multinomial(w, max(self.n_open, 1), replacement=True)[:self.n_open]
         # Hazard anchors: training environments in hazardous bins (not just reset).
         n_mid = G - self.n_open

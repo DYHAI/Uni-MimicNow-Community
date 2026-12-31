@@ -1,0 +1,31 @@
+#usda 1.0
+(
+    "Official AgiBot source converted for MimicNow: agibot_x2_ultra"
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "tn__X2Ultra_qA"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "tn__X2Ultra_qA" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "X2-Ultra"
+    }
+    displayName = "X2-Ultra"
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.18050766, -0.34050578, 0.0046798415), (0.12854879, 0.34081426, 1.3236529), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.18050766, -0.34050578, 0.0050500003), (0.12294015, 0.34081426, 1.3277607)]
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend payload = @./Payload/Contents.usda@</PhysicsScene>
+)
+{
+}
+

@@ -3,23 +3,271 @@
   "pipeline_reference": "t1-mimicnow-community: 5100 iter, 4320 envs, 55,356,480 env steps, 129,514-clip evaluation",
   "config": "/home/ding/main/Program/Uni-MimicNow-Community/configs/mimicnow_full_budget.yaml",
   "started_at": "2026-12-28T14:57:17+0800",
-  "resumed_at": "2026-12-30T10:47:41+0800",
-  "pid": 603799,
+  "resumed_at": "2026-12-31T14:26:09+0800",
+  "pid": 1630853,
   "robots": {
-    "agibot_a3": {
+    "unitree_h2_plus": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/21_unitree_h2_plus",
+      "started_at": "2026-12-31T14:26:51+0800",
+      "completed_at": "2026-12-31T15:14:54+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/21_unitree_h2_plus/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/unitree_h2_plus.json",
+      "norms": {
+        "robot": "unitree_h2_plus",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 188,
+        "norm_return": 0.7615154198994498,
+        "mean_body_position_rmse_m": 0.08179837408237947,
+        "n_margin_over_0p8": 523,
+        "n_margin_over_0p9": 297,
+        "evaluation_wall_seconds": 2882.1450892970024,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/21_unitree_h2_plus/final.pt",
+        "checkpoint_sha256": "0f1f3db1bb2213b651984cc1a4c80585838607982d89aca0389543731dc60ab6"
+      }
+    },
+    "engineai_pm01": {
+      "status": "evaluating",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/25_engineai_pm01",
+      "started_at": "2026-12-31T15:15:30+0800",
+      "training_wall_seconds": 8270.433
+    },
+    "engineai_t800": {
       "status": "queued"
     },
-    "agibot_a3_ultra": {
+    "engineai_t800_pro": {
       "status": "queued"
     },
-    "agibot_x2_ultra": {
-      "status": "queued"
+    "unitree_r1": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/22_unitree_r1",
+      "started_at": "2026-12-30T17:35:06+0800",
+      "training_wall_seconds": 7040.745,
+      "completed_at": "2026-12-30T20:00:47+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/22_unitree_r1/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/unitree_r1.json",
+      "norms": {
+        "robot": "unitree_r1",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 16,
+        "norm_return": 0.8936493418083223,
+        "mean_body_position_rmse_m": 0.04098163100521045,
+        "n_margin_over_0p8": 26,
+        "n_margin_over_0p9": 20,
+        "evaluation_wall_seconds": 1700.2082340630004,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/22_unitree_r1/final.pt",
+        "checkpoint_sha256": "924d4c4c0b4620fae4165f553a90a038ef20b02aa8584495c3cac2c52716bd13"
+      }
     },
-    "agibot_x2_edu": {
-      "status": "queued"
+    "unitree_g1_plus": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/18_unitree_g1_plus",
+      "started_at": "2026-12-30T20:01:40+0800",
+      "training_wall_seconds": 7434.766,
+      "completed_at": "2026-12-30T22:38:27+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/18_unitree_g1_plus/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/unitree_g1_plus.json",
+      "norms": {
+        "robot": "unitree_g1_plus",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 1,
+        "norm_return": 0.9458032900024756,
+        "mean_body_position_rmse_m": 0.036174812839698756,
+        "n_margin_over_0p8": 5,
+        "n_margin_over_0p9": 1,
+        "evaluation_wall_seconds": 1972.2329933709989,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/18_unitree_g1_plus/final.pt",
+        "checkpoint_sha256": "54f8f735a9222d9de3ccc0192b18b6b977c1dfbc0a6ae7560a64911ba7689f9b"
+      }
     },
     "agibot_x1": {
-      "status": "queued"
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/17_agibot_x1",
+      "started_at": "2026-12-30T22:39:16+0800",
+      "training_wall_seconds": 7288.765,
+      "completed_at": "2026-12-31T01:11:55+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/17_agibot_x1/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/agibot_x1.json",
+      "norms": {
+        "robot": "agibot_x1",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 535,
+        "norm_return": 0.8836675888212382,
+        "mean_body_position_rmse_m": 0.05877626364625289,
+        "n_margin_over_0p8": 1501,
+        "n_margin_over_0p9": 1205,
+        "evaluation_wall_seconds": 1870.1960572730022,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/17_agibot_x1/final.pt",
+        "checkpoint_sha256": "49f567bdd8acdd0c21b4598303c4b373aa3369fdb556bb936a9683a49c3ff260"
+      }
+    },
+    "agibot_x2_edu": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/16_agibot_x2_edu",
+      "started_at": "2026-12-31T01:12:42+0800",
+      "training_wall_seconds": 7542.81,
+      "completed_at": "2026-12-31T03:52:41+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/16_agibot_x2_edu/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/agibot_x2_edu.json",
+      "norms": {
+        "robot": "agibot_x2_edu",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 8,
+        "norm_return": 0.9344444872909319,
+        "mean_body_position_rmse_m": 0.03899831996302965,
+        "n_margin_over_0p8": 13,
+        "n_margin_over_0p9": 9,
+        "evaluation_wall_seconds": 2056.244092686,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/16_agibot_x2_edu/final.pt",
+        "checkpoint_sha256": "826dc46542f9875fbdb30819ee20f1b18c91dbe9736193dfec3957a63b277b56"
+      }
+    },
+    "agibot_x2_ultra": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/15_agibot_x2_ultra",
+      "started_at": "2026-12-31T03:53:38+0800",
+      "training_wall_seconds": 7764.773,
+      "completed_at": "2026-12-31T06:38:35+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/15_agibot_x2_ultra/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/agibot_x2_ultra.json",
+      "norms": {
+        "robot": "agibot_x2_ultra",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 3,
+        "norm_return": 0.8763531060190667,
+        "mean_body_position_rmse_m": 0.04299222365927069,
+        "n_margin_over_0p8": 8,
+        "n_margin_over_0p9": 5,
+        "evaluation_wall_seconds": 2132.226493263006,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/15_agibot_x2_ultra/final.pt",
+        "checkpoint_sha256": "6146735c97a88ec58938d560f033b5d6b506377088d0d3ae77aabd75e6b45f22"
+      }
+    },
+    "unitree_h1_2": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/19_unitree_h1_2",
+      "started_at": "2026-12-31T06:39:22+0800",
+      "training_wall_seconds": 7150.775,
+      "completed_at": "2026-12-31T09:09:49+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/19_unitree_h1_2/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/unitree_h1_2.json",
+      "norms": {
+        "robot": "unitree_h1_2",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 440,
+        "norm_return": 0.7567297529910705,
+        "mean_body_position_rmse_m": 0.09637293369431948,
+        "n_margin_over_0p8": 866,
+        "n_margin_over_0p9": 555,
+        "evaluation_wall_seconds": 1876.1895174280216,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/19_unitree_h1_2/final.pt",
+        "checkpoint_sha256": "86d7190858e27a54d914212045e25d8b7b68762758a17aa64d47ae7d7e165ea7"
+      }
+    },
+    "unitree_h2": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/20_unitree_h2",
+      "started_at": "2026-12-31T09:10:25+0800",
+      "training_wall_seconds": 7416.711,
+      "completed_at": "2026-12-31T11:47:48+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/20_unitree_h2/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/unitree_h2.json",
+      "norms": {
+        "robot": "unitree_h2",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 194,
+        "norm_return": 0.784794302278588,
+        "mean_body_position_rmse_m": 0.0775008776751682,
+        "n_margin_over_0p8": 496,
+        "n_margin_over_0p9": 292,
+        "evaluation_wall_seconds": 2026.0976319960027,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/20_unitree_h2/final.pt",
+        "checkpoint_sha256": "76ada90f01e45f14af337730d9f82d51f8457d10aa77ed8205ca7f72771aa938"
+      }
+    },
+    "agibot_a3": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/13_agibot_a3",
+      "started_at": "2026-12-30T11:58:45+0800",
+      "training_wall_seconds": 7628.78,
+      "completed_at": "2026-12-30T14:41:24+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/13_agibot_a3/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/agibot_a3.json",
+      "norms": {
+        "robot": "agibot_a3",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 455,
+        "norm_return": 0.9070903187234467,
+        "mean_body_position_rmse_m": 0.052303811101225096,
+        "n_margin_over_0p8": 669,
+        "n_margin_over_0p9": 537,
+        "evaluation_wall_seconds": 2130.2195923969994,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/13_agibot_a3/final.pt",
+        "checkpoint_sha256": "26b642874715956ec3a7ff5bc375eb9dc1c93bab1d98a486b17a6e994c94b089"
+      }
+    },
+    "agibot_a3_ultra": {
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/14_agibot_a3_ultra",
+      "started_at": "2026-12-30T14:42:10+0800",
+      "training_wall_seconds": 7982.784,
+      "completed_at": "2026-12-30T17:34:10+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/14_agibot_a3_ultra/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/agibot_a3_ultra.json",
+      "norms": {
+        "robot": "agibot_a3_ultra",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 380,
+        "norm_return": 0.9062950599740831,
+        "mean_body_position_rmse_m": 0.055131929609282836,
+        "n_margin_over_0p8": 529,
+        "n_margin_over_0p9": 441,
+        "evaluation_wall_seconds": 2336.2434117960074,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/14_agibot_a3_ultra/final.pt",
+        "checkpoint_sha256": "d36dece0e65575bd4fcc524bc5612bd17fa4a04fe1f9c4c491a7ff95e2867db6"
+      }
     },
     "apptronik_apollo": {
       "status": "completed",

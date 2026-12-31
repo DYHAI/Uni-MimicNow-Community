@@ -1,0 +1,19 @@
+{
+  "repo": "a3",
+  "relative_model": "a3_p1d0/mjcf/a3_p1d0.xml",
+  "mesh_relative": "a3_p1d0/meshes",
+  "source_url": "https://github.com/AgibotTech/A3-A3U-robot-model/tree/main/a3_p1d0",
+  "version": "A3 P1.0",
+  "display_name": "AgiBot A3",
+  "root_height": 1.06995,
+  "strip_a3_include": true,
+  "robot": "agibot_a3",
+  "source_repo": "https://github.com/AgibotTech/A3-A3U-robot-model.git",
+  "source_commit": "4a7d69bd5d09a1d4f92e3954dcd60bfbb98d2a77",
+  "source_xml": "a3_p1d0/mjcf/a3_p1d0.xml",
+  "clean_xml": "data/agibot/agibot_a3/model.xml",
+  "usd": "assets/usd/agibot_a3/agibot_a3.usda",
+  "license": "Mulan PSL v2",
+  "removed_hand_joints": [],
+  "baked_mirrored_meshes": 0
+}

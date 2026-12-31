@@ -1,0 +1,9 @@
+{
+  "source_model": "/home/ding/main/Program/Zoo_IsaacLab/thirdparty/mujoco_menagerie/apptronik_apollo/apptronik_apollo.xml",
+  "robot": "apptronik_apollo",
+  "mjcf_enabled_collision_geoms": 18,
+  "usd_enabled_colliders": 18,
+  "usd_total_colliders": 18,
+  "baked_mirrored_meshes": 0,
+  "reason": "Upstream Apollo collision default has contype=0 and conaffinity=0."
+}

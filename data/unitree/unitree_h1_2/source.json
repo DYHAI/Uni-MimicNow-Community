@@ -1,0 +1,18 @@
+{
+  "kind": "mjcf",
+  "relative_model": "robots/h1_2_description/h1_2_handless.xml",
+  "mesh_relative": "robots/h1_2_description/meshes",
+  "robot_relative": "robots/h1_2_description",
+  "source_url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/h1_2_description/h1_2_handless.xml",
+  "version": "H1-2 handless 27-DoF",
+  "display_name": "Unitree H1-2",
+  "root_height": 1.00372,
+  "robot": "unitree_h1_2",
+  "source_repo": "https://github.com/unitreerobotics/unitree_ros",
+  "source_commit": "aba18f45d1bc4398b9e78293c63f4e2e6c520b71",
+  "source_model": "robots/h1_2_description/h1_2_handless.xml",
+  "clean_xml": "data/unitree/unitree_h1_2/model.xml",
+  "usd": "assets/usd/unitree_h1_2/unitree_h1_2.usda",
+  "license": "BSD-3-Clause",
+  "baked_mirrored_meshes": 0
+}

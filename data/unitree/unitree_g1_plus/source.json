@@ -1,0 +1,18 @@
+{
+  "kind": "mjcf",
+  "relative_model": "robots/g1_description/g1_pl.xml",
+  "mesh_relative": "robots/g1_description/meshes",
+  "robot_relative": "robots/g1_description",
+  "source_url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/g1_description/g1_pl.xml",
+  "version": "G1+ 31-DoF",
+  "display_name": "Unitree G1+",
+  "root_height": 0.78472,
+  "robot": "unitree_g1_plus",
+  "source_repo": "https://github.com/unitreerobotics/unitree_ros",
+  "source_commit": "aba18f45d1bc4398b9e78293c63f4e2e6c520b71",
+  "source_model": "robots/g1_description/g1_pl.xml",
+  "clean_xml": "data/unitree/unitree_g1_plus/model.xml",
+  "usd": "assets/usd/unitree_g1_plus/unitree_g1_plus.usda",
+  "license": "BSD-3-Clause",
+  "baked_mirrored_meshes": 0
+}

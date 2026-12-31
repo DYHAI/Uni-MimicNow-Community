@@ -1,0 +1,18 @@
+{
+  "kind": "urdf",
+  "relative_model": "robots/h2_description/H2.urdf",
+  "mesh_relative": "robots/h2_description/meshes",
+  "robot_relative": "robots/h2_description",
+  "source_url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/h2_description/H2.urdf",
+  "version": "H2 31-DoF",
+  "display_name": "Unitree H2",
+  "root_height": 1.01013,
+  "robot": "unitree_h2",
+  "source_repo": "https://github.com/unitreerobotics/unitree_ros",
+  "source_commit": "aba18f45d1bc4398b9e78293c63f4e2e6c520b71",
+  "source_model": "robots/h2_description/H2.urdf",
+  "clean_xml": "data/unitree/unitree_h2/model.xml",
+  "usd": "assets/usd/unitree_h2/unitree_h2.usda",
+  "license": "BSD-3-Clause",
+  "baked_mirrored_meshes": 0
+}

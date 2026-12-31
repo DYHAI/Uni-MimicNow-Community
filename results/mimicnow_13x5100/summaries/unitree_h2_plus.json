@@ -1,0 +1,14 @@
+{
+  "robot": "unitree_h2_plus",
+  "iterations": 5100,
+  "environment_steps": 55356480,
+  "evaluated_clips": 129514,
+  "n_failed": 188,
+  "norm_return": 0.7615154198994498,
+  "mean_body_position_rmse_m": 0.08179837408237947,
+  "n_margin_over_0p8": 523,
+  "n_margin_over_0p9": 297,
+  "evaluation_wall_seconds": 2882.1450892970024,
+  "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/21_unitree_h2_plus/final.pt",
+  "checkpoint_sha256": "0f1f3db1bb2213b651984cc1a4c80585838607982d89aca0389543731dc60ab6"
+}

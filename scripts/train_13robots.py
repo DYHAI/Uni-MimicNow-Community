@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train all 13 robots independently with the full MimicNow pipeline.
+"""Train all catalog robots independently with the full MimicNow pipeline.
 
 Each robot gets a fresh policy, world model, critic and replay. The budget and
 all algorithm hyperparameters match t1-mimicnow-community's 5,100-iteration
@@ -34,6 +34,19 @@ ROBOTS = (
     "toddlerbot_2xm",
     "qyro_q1",
     "qyro_t1_pro",
+    "agibot_a3",
+    "agibot_a3_ultra",
+    "agibot_x2_ultra",
+    "agibot_x2_edu",
+    "agibot_x1",
+    "unitree_g1_plus",
+    "unitree_h1_2",
+    "unitree_h2",
+    "unitree_h2_plus",
+    "unitree_r1",
+    "engineai_t800",
+    "engineai_t800_pro",
+    "engineai_pm01",
 )
 
 ITERATIONS = 5100
@@ -50,6 +63,19 @@ ACTOR_MICRO_BATCH = {
     "toddlerbot_2xc": 64,
     "apptronik_apollo": 64,
     "toddlerbot_2xm": 64,
+    "agibot_a3": 64,
+    "agibot_a3_ultra": 64,
+    "agibot_x2_ultra": 64,
+    "agibot_x2_edu": 64,
+    "agibot_x1": 64,
+    "unitree_g1_plus": 64,
+    "unitree_h1_2": 64,
+    "unitree_h2": 64,
+    "unitree_h2_plus": 64,
+    "unitree_r1": 64,
+    "engineai_t800": 64,
+    "engineai_t800_pro": 64,
+    "engineai_pm01": 64,
 }
 
 TRAIN_ENV_OVERRIDES = {
@@ -73,6 +99,19 @@ TRAIN_ENV_OVERRIDES = {
             "toddlerbot_2xc",
             "apptronik_apollo",
             "toddlerbot_2xm",
+            "agibot_a3",
+            "agibot_a3_ultra",
+            "agibot_x2_ultra",
+            "agibot_x2_edu",
+            "agibot_x1",
+            "unitree_g1_plus",
+            "unitree_h1_2",
+            "unitree_h2",
+            "unitree_h2_plus",
+            "unitree_r1",
+            "engineai_t800",
+            "engineai_t800_pro",
+            "engineai_pm01",
         )
     },
 }
@@ -94,11 +133,47 @@ EVAL_ENV_OVERRIDES = {
         "toddlerbot_2xc",
         "apptronik_apollo",
         "toddlerbot_2xm",
+        "agibot_a3",
+        "agibot_a3_ultra",
+        "agibot_x2_ultra",
+        "agibot_x2_edu",
+        "agibot_x1",
+        "unitree_g1_plus",
+        "unitree_h1_2",
+        "unitree_h2",
+        "unitree_h2_plus",
+        "unitree_r1",
+        "engineai_t800",
+        "engineai_t800_pro",
+        "engineai_pm01",
     )
 }
 
-# For 44-joint / high-contact models, halve collection calls while preserving
-# exactly the same 5,100 updates and 55,356,480 environment steps:
+EVAL_WIDTH_OVERRIDES = {
+    "pal_talos": 720,
+    "toddlerbot_2xc": 1080,
+    "toddlerbot_2xm": 1080,
+    "apptronik_apollo": 1080,
+    "agibot_a3": 1080,
+    "agibot_a3_ultra": 1080,
+    "agibot_x2_ultra": 1080,
+    "agibot_x2_edu": 1080,
+    "agibot_x1": 1080,
+    "unitree_g1_plus": 1080,
+    "unitree_h1_2": 1080,
+    "unitree_h2": 1080,
+    # Native Newton segfaulted during H2 Plus evaluation at width 1080.
+    # Width 720 still evaluates every one of the 129,514 clips.
+    "unitree_h2_plus": 720,
+    "unitree_r1": 1080,
+    "engineai_t800": 1080,
+    "engineai_t800_pro": 1080,
+    "engineai_pm01": 1080,
+}
+
+# For large humanoid or high-contact models, halve collection calls
+# while preserving exactly the same 5,100 updates and 55,356,480 environment
+# steps:
 # (warmup 256 + 5100 * (1 / 0.1)) * 1080 = 55,356,480.
 TRAIN_CONFIG_OVERRIDES = {
     robot: {
@@ -111,6 +186,19 @@ TRAIN_CONFIG_OVERRIDES = {
         "toddlerbot_2xc",
         "apptronik_apollo",
         "toddlerbot_2xm",
+        "agibot_a3",
+        "agibot_a3_ultra",
+        "agibot_x2_ultra",
+        "agibot_x2_edu",
+        "agibot_x1",
+        "unitree_g1_plus",
+        "unitree_h1_2",
+        "unitree_h2",
+        "unitree_h2_plus",
+        "unitree_r1",
+        "engineai_t800",
+        "engineai_t800_pro",
+        "engineai_pm01",
     )
 }
 TRAIN_CONFIG_OVERRIDES["pal_talos"] = {
@@ -367,6 +455,14 @@ def main() -> None:
             previous = {}
     previous_robots = previous.get("robots", {})
     now = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+
+    def complete_on_disk(name: str) -> bool:
+        directory = args.runs_dir / f"{ROBOTS.index(name):02d}_{name}"
+        return (
+            (directory / "final.pt").exists()
+            and (directory / "final_evaluation.json").exists()
+        )
+
     progress = {
         "format": "mimicnow_13x5100_progress_v1",
         "pipeline_reference": (
@@ -383,12 +479,22 @@ def main() -> None:
         prior = previous_robots.get(robot, {})
         progress["robots"][robot] = (
             prior
-            if prior.get("status") == "completed"
+            if (
+                prior.get("status") == "completed"
+                and complete_on_disk(robot)
+            )
             else {"status": "queued"}
         )
     for robot, prior in previous_robots.items():
         if robot not in progress["robots"]:
-            progress["robots"][robot] = prior
+            progress["robots"][robot] = (
+                prior
+                if (
+                    prior.get("status") != "completed"
+                    or complete_on_disk(robot)
+                )
+                else {"status": "queued"}
+            )
     atomic_json(progress_path, progress)
 
     child_env = os.environ.copy()
@@ -558,6 +664,8 @@ def main() -> None:
                 str(evaluation_path),
                 "--motion-dir",
                 str(motion),
+                "--width",
+                str(EVAL_WIDTH_OVERRIDES.get(robot, 4096)),
             ]
             returncode = run_logged(
                 eval_command,

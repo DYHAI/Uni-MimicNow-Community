@@ -19,6 +19,7 @@ from .self_collision import (
     LegClearance,
     SumCost,
     UnifiedRobotClearance,
+    ZeroCost,
 )
 from .soap import SOAP
 from .start_memory import StartMemory
@@ -40,12 +41,29 @@ class ActorCriticLearner:
             self.opt_v.state[p_] = {"step": torch.zeros((), dtype=torch.float32, device=device),
                                     "exp_avg": torch.zeros_like(p_, memory_format=torch.preserve_format),
                                     "exp_avg_sq": torch.zeros_like(p_, memory_format=torch.preserve_format)}
-        self.critic_input_c = torch.compile(self._critic_input)
-        from .robot import GENERIC_ROBOT_NAMES, ROBOT
+        # Keep critic-feature construction eager.  Inductor fuses the whole
+        # forward-kinematics + goal layout into one very large Triton kernel;
+        # on the 1016-dimensional feature layout shared by several 31-DOF
+        # robots (AgiBot A3, Unitree G1+/H2) that generated kernel accesses
+        # out of bounds.  The math is unchanged and this path is only called
+        # once per actor update.
+        self.critic_input_c = self._critic_input
+        from .robot import (
+            AUX_CLEARANCE_DISABLED_ROBOTS,
+            GENERIC_ROBOT_NAMES,
+            ROBOT,
+        )
 
         # G1 has the upstream MimicNow gap networks and a 5060 Ti-validated
         # asset path in this repository; keep that proven path for G1.
-        if ROBOT in GENERIC_ROBOT_NAMES and ROBOT != "unitree_g1":
+        if ROBOT in AUX_CLEARANCE_DISABLED_ROBOTS:
+            clearance_cost = ZeroCost()
+            print(
+                f"auxiliary clearance disabled for {ROBOT}; "
+                "physical self-collision remains enabled",
+                flush=True,
+            )
+        elif ROBOT in GENERIC_ROBOT_NAMES and ROBOT != "unitree_g1":
             clearance = UnifiedRobotClearance(
                 device,
                 motion,

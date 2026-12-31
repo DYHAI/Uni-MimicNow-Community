@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the 13 independently trained full-budget MimicNow policies."""
+"""Compare the 26 independently trained full-budget MimicNow policies."""
 from __future__ import annotations
 
 import argparse
@@ -27,6 +27,48 @@ ROBOTS = (
     "toddlerbot_2xm",
     "qyro_q1",
     "qyro_t1_pro",
+    "agibot_a3",
+    "agibot_a3_ultra",
+    "agibot_x2_ultra",
+    "agibot_x2_edu",
+    "agibot_x1",
+    "unitree_g1_plus",
+    "unitree_h1_2",
+    "unitree_h2",
+    "unitree_h2_plus",
+    "unitree_r1",
+    "engineai_t800",
+    "engineai_t800_pro",
+    "engineai_pm01",
+)
+
+DISPLAY_ROBOT_ORDER = (
+    "unitree_h1",
+    "unitree_g1",
+    "unitree_g1_plus",
+    "unitree_h1_2",
+    "unitree_h2",
+    "unitree_h2_plus",
+    "unitree_r1",
+    "qyro_q1",
+    "qyro_t1_pro",
+    "agibot_a3",
+    "agibot_a3_ultra",
+    "agibot_x2_ultra",
+    "agibot_x2_edu",
+    "agibot_x1",
+    "engineai_t800",
+    "engineai_t800_pro",
+    "engineai_pm01",
+    "robotis_op3",
+    "pal_talos",
+    "booster_t1",
+    "toddlerbot_2xc",
+    "toddlerbot_2xm",
+    "pndbotics_adam_lite",
+    "apptronik_apollo",
+    "berkeley_humanoid",
+    "fourier_n1",
 )
 
 DISPLAY = {
@@ -43,6 +85,19 @@ DISPLAY = {
     "toddlerbot_2xm": "ToddlerBot 2XM",
     "qyro_q1": "启元 Q1",
     "qyro_t1_pro": "启元 T1 Pro",
+    "agibot_a3": "AgiBot A3",
+    "agibot_a3_ultra": "AgiBot A3 Ultra",
+    "agibot_x2_ultra": "AgiBot X2 Ultra",
+    "agibot_x2_edu": "AgiBot X2 EDU",
+    "agibot_x1": "AgiBot X1",
+    "unitree_g1_plus": "Unitree G1+",
+    "unitree_h1_2": "Unitree H1-2",
+    "unitree_h2": "Unitree H2",
+    "unitree_h2_plus": "Unitree H2 Plus",
+    "unitree_r1": "Unitree R1",
+    "engineai_t800": "EngineAI T800",
+    "engineai_t800_pro": "EngineAI T800 Pro",
+    "engineai_pm01": "EngineAI PM01",
 }
 
 PLOT_DISPLAY = {
@@ -106,6 +161,65 @@ ROBOT_SOURCE = {
     ),
     "qyro_q1": "https://github.com/QyroTech/qyro-q1-urdf",
     "qyro_t1_pro": "https://github.com/QyroTech/qyro-t1-urdf",
+    "agibot_a3": (
+        "https://github.com/AgibotTech/A3-A3U-robot-model/"
+        "tree/main/a3_p1d0"
+    ),
+    "agibot_a3_ultra": (
+        "https://github.com/AgibotTech/A3-A3U-robot-model/"
+        "tree/main/a3_ultra_p1d0"
+    ),
+    "agibot_x2_ultra": (
+        "https://github.com/AgibotTech/agibot_x2_urdf/"
+        "blob/main/X2_URDF-v1.4.0/X2-Ultra.xml"
+    ),
+    "agibot_x2_edu": (
+        "https://github.com/AgibotTech/agibot_x2_urdf/"
+        "blob/main/X2_URDF-v1.4.0/X2-EDU.xml"
+    ),
+    "agibot_x1": (
+        "https://github.com/AgibotTech/agibot_x1_infer/"
+        "blob/main/src/module/sim_module/model/mjcf/robot/"
+        "xyber_x1/xyber_x1_serial.xml"
+    ),
+    "unitree_g1_plus": (
+        "https://github.com/unitreerobotics/unitree_ros/"
+        "blob/master/robots/g1_description/g1_pl.xml"
+    ),
+    "unitree_h1_2": (
+        "https://github.com/unitreerobotics/unitree_ros/"
+        "blob/master/robots/h1_2_description/h1_2_handless.xml"
+    ),
+    "unitree_h2": (
+        "https://github.com/unitreerobotics/unitree_ros/"
+        "blob/master/robots/h2_description/H2.urdf"
+    ),
+    "unitree_h2_plus": (
+        "https://github.com/unitreerobotics/unitree_ros/"
+        "blob/master/robots/h2_plus/H2_Plus.urdf"
+    ),
+    "unitree_r1": (
+        "https://github.com/unitreerobotics/unitree_ros/"
+        "blob/master/robots/r1_description/R1.urdf"
+    ),
+    "engineai_t800": (
+        "https://github.com/engineai-robotics/"
+        "engineai_robotics_native_sdk/blob/"
+        "3f7565e18a4c3a93e48702c77e7664ff0b43883f/"
+        "assets/resource/robot/t800/xml/serial_t800.xml"
+    ),
+    "engineai_t800_pro": (
+        "https://github.com/engineai-robotics/"
+        "engineai_robotics_native_sdk/blob/"
+        "3f7565e18a4c3a93e48702c77e7664ff0b43883f/"
+        "assets/resource/robot/t800pro/xml/serial_t800pro.xml"
+    ),
+    "engineai_pm01": (
+        "https://github.com/engineai-robotics/"
+        "engineai_robotics_native_sdk/blob/"
+        "3f7565e18a4c3a93e48702c77e7664ff0b43883f/"
+        "assets/resource/robot/pm01_edu/xml/serial_pm01_edu.xml"
+    ),
 }
 
 
@@ -147,7 +261,7 @@ def load_rows(
         for p in _json(profiles_path)["robots"]
     }
     rows, missing = [], []
-    for robot in ROBOTS:
+    for robot in DISPLAY_ROBOT_ORDER:
         summary_path = results_dir / "summaries" / f"{robot}.json"
         if not summary_path.exists():
             missing.append(robot)
@@ -238,7 +352,7 @@ def markdown_report(
         else "../../docs/ROBOT_CATALOG.md"
     )
     lines = [
-        "# 13 台机器人独立权重性能比较",
+        "# 26 台机器人独立权重性能比较",
         "",
         "> 本页由 `scripts/compare_13robots.py` 从真实训练与 129,514 段全库评测"
         f"结果自动生成。当前快照：{payload['snapshot_at']}，"
@@ -251,7 +365,7 @@ def markdown_report(
         "机器人图片来源、原始资产和官方文档见 "
         f"[ROBOT_CATALOG.md]({catalog_target})。",
         "",
-        "## 13 台状态总览",
+        "## 26 台状态总览",
         "",
     ]
     if include_robot_images:
@@ -329,7 +443,7 @@ def markdown_report(
             f"当前只有 {len(rows)} 台完成全库评测，尚未完成的型号："
             + "、".join(pending)
             + "。因此本页先给出已完成的真实结果，不提前给出跨机体相关性结论。"
-            "训练队列结束后，等待器会重新运行同一脚本，自动覆盖为 13 台完整比较。",
+            "训练队列结束后，等待器会重新运行同一脚本，自动覆盖为 26 台完整比较。",
             "",
         ]
     else:
@@ -382,7 +496,7 @@ def markdown_report(
             )
         lines += [
             "",
-            "相关性只描述这 13 台样本的统计关系，不代表因果；"
+            "相关性只描述这 26 台样本的统计关系，不代表因果；"
             "执行器增益、质量分布、脚底几何和动作投影误差也会影响结果。",
             "",
             "### 分组平均表现",
@@ -444,7 +558,7 @@ def make_plots(payload: dict, docs_dir: Path) -> None:
     axis.set_xticks(positions, names, rotation=35, ha="right")
     axis.set_ylabel("Full-clip failure rate (%)")
     axis.set_title(
-        "MimicNow 13x5100: failure rate on 129,514 clips" + stage,
+        "MimicNow 26x5100: failure rate on 129,514 clips" + stage,
     )
     axis.grid(axis="y", alpha=0.25)
     fig.tight_layout()
@@ -456,7 +570,7 @@ def make_plots(payload: dict, docs_dir: Path) -> None:
     axis.bar(positions, values, color="#059669")
     axis.set_xticks(positions, names, rotation=35, ha="right")
     axis.set_ylabel("Normalized return")
-    axis.set_title("MimicNow 13x5100: normalized return" + stage)
+    axis.set_title("MimicNow 26x5100: normalized return" + stage)
     axis.grid(axis="y", alpha=0.25)
     fig.tight_layout()
     fig.savefig(docs_dir / "mimicnow_13x5100_return.png", dpi=180)
@@ -543,7 +657,7 @@ def main() -> None:
     parser.add_argument(
         "--profiles",
         type=Path,
-        default=ROOT / "data/profiles.json",
+        default=ROOT / "data/mimicnow_profiles.json",
     )
     parser.add_argument(
         "--progress",
@@ -573,7 +687,7 @@ def main() -> None:
         else {"robots": {}}
     )
     status = []
-    for robot in ROBOTS:
+    for robot in DISPLAY_ROBOT_ORDER:
         if robot in rows_by_robot:
             state = "completed"
         else:

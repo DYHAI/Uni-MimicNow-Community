@@ -1,0 +1,395 @@
+#usda 1.0
+(
+    "Official robot source converted for MimicNow: engineai_pm01"
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "engineai_robotics"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "engineai_robotics"
+{
+    def Scope "Materials"
+    {
+        def Material "LINK_BASE" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_BASE>
+        )
+        {
+        }
+
+        def Material "LINK_HIP_PITCH_L" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_HIP_PITCH_L>
+        )
+        {
+        }
+
+        def Material "LINK_HIP_ROLL_L" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_HIP_ROLL_L>
+        )
+        {
+        }
+
+        def Material "LINK_HIP_YAW_L" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_HIP_YAW_L>
+        )
+        {
+        }
+
+        def Material "LINK_KNEE_PITCH_L" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_KNEE_PITCH_L>
+        )
+        {
+        }
+
+        def Material "LINK_ANKLE_ROLL_L" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_ANKLE_ROLL_L>
+        )
+        {
+        }
+
+        def Material "LINK_HIP_PITCH_R" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_HIP_PITCH_R>
+        )
+        {
+        }
+
+        def Material "LINK_HIP_ROLL_R" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_HIP_ROLL_R>
+        )
+        {
+        }
+
+        def Material "LINK_HIP_YAW_R" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_HIP_YAW_R>
+        )
+        {
+        }
+
+        def Material "LINK_KNEE_PITCH_R" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_KNEE_PITCH_R>
+        )
+        {
+        }
+
+        def Material "LINK_ANKLE_ROLL_R" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_ANKLE_ROLL_R>
+        )
+        {
+        }
+
+        def Material "LINK_TORSO_YAW" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_TORSO_YAW>
+        )
+        {
+        }
+
+        def Material "LINK_SHOULDER_PITCH_L" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_SHOULDER_PITCH_L>
+        )
+        {
+        }
+
+        def Material "LINK_SHOULDER_ROLL_L" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_SHOULDER_ROLL_L>
+        )
+        {
+        }
+
+        def Material "LINK_SHOULDER_YAW_L" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_SHOULDER_YAW_L>
+        )
+        {
+        }
+
+        def Material "LINK_ELBOW_PITCH_L" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_ELBOW_PITCH_L>
+        )
+        {
+        }
+
+        def Material "LINK_ELBOW_YAW_L" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_ELBOW_YAW_L>
+        )
+        {
+        }
+
+        def Material "LINK_SHOULDER_PITCH_R" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_SHOULDER_PITCH_R>
+        )
+        {
+        }
+
+        def Material "LINK_SHOULDER_ROLL_R" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_SHOULDER_ROLL_R>
+        )
+        {
+        }
+
+        def Material "LINK_SHOULDER_YAW_R" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_SHOULDER_YAW_R>
+        )
+        {
+        }
+
+        def Material "LINK_ELBOW_PITCH_R" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_ELBOW_PITCH_R>
+        )
+        {
+        }
+
+        def Material "LINK_ELBOW_YAW_R" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_ELBOW_YAW_R>
+        )
+        {
+        }
+
+        def Material "LINK_HEAD_YAW" (
+            prepend references = @./MaterialsLibrary.usdc@</Materials/LINK_HEAD_YAW>
+        )
+        {
+        }
+    }
+
+    over "Geometry"
+    {
+        over "LINK_BASE"
+        {
+            over "LINK_BASE" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </engineai_robotics/Materials/LINK_BASE>
+            }
+
+            over "LINK_HIP_PITCH_L"
+            {
+                over "LINK_HIP_PITCH_L" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </engineai_robotics/Materials/LINK_HIP_PITCH_L>
+                }
+
+                over "LINK_HIP_ROLL_L"
+                {
+                    over "LINK_HIP_ROLL_L" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </engineai_robotics/Materials/LINK_HIP_ROLL_L>
+                    }
+
+                    over "LINK_HIP_YAW_L"
+                    {
+                        over "LINK_HIP_YAW_L" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </engineai_robotics/Materials/LINK_HIP_YAW_L>
+                        }
+
+                        over "LINK_KNEE_PITCH_L"
+                        {
+                            over "LINK_KNEE_PITCH_L" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </engineai_robotics/Materials/LINK_KNEE_PITCH_L>
+                            }
+
+                            over "LINK_ANKLE_PITCH_L"
+                            {
+                                over "LINK_ANKLE_ROLL_L"
+                                {
+                                    over "LINK_ANKLE_ROLL_L" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </engineai_robotics/Materials/LINK_ANKLE_ROLL_L>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "LINK_HIP_PITCH_R"
+            {
+                over "LINK_HIP_PITCH_R" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </engineai_robotics/Materials/LINK_HIP_PITCH_R>
+                }
+
+                over "LINK_HIP_ROLL_R"
+                {
+                    over "LINK_HIP_ROLL_R" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </engineai_robotics/Materials/LINK_HIP_ROLL_R>
+                    }
+
+                    over "LINK_HIP_YAW_R"
+                    {
+                        over "LINK_HIP_YAW_R" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </engineai_robotics/Materials/LINK_HIP_YAW_R>
+                        }
+
+                        over "LINK_KNEE_PITCH_R"
+                        {
+                            over "LINK_KNEE_PITCH_R" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </engineai_robotics/Materials/LINK_KNEE_PITCH_R>
+                            }
+
+                            over "LINK_ANKLE_PITCH_R"
+                            {
+                                over "LINK_ANKLE_ROLL_R"
+                                {
+                                    over "LINK_ANKLE_ROLL_R" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </engineai_robotics/Materials/LINK_ANKLE_ROLL_R>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "LINK_TORSO_YAW"
+            {
+                over "LINK_TORSO_YAW" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </engineai_robotics/Materials/LINK_TORSO_YAW>
+                }
+
+                over "LINK_SHOULDER_PITCH_L"
+                {
+                    over "LINK_SHOULDER_PITCH_L" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </engineai_robotics/Materials/LINK_SHOULDER_PITCH_L>
+                    }
+
+                    over "LINK_SHOULDER_ROLL_L"
+                    {
+                        over "LINK_SHOULDER_ROLL_L" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </engineai_robotics/Materials/LINK_SHOULDER_ROLL_L>
+                        }
+
+                        over "LINK_SHOULDER_YAW_L"
+                        {
+                            over "LINK_SHOULDER_YAW_L" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </engineai_robotics/Materials/LINK_SHOULDER_YAW_L>
+                            }
+
+                            over "LINK_ELBOW_PITCH_L"
+                            {
+                                over "LINK_ELBOW_PITCH_L" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </engineai_robotics/Materials/LINK_ELBOW_PITCH_L>
+                                }
+
+                                over "LINK_ELBOW_YAW_L"
+                                {
+                                    over "LINK_ELBOW_YAW_L" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </engineai_robotics/Materials/LINK_ELBOW_YAW_L>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "LINK_SHOULDER_PITCH_R"
+                {
+                    over "LINK_SHOULDER_PITCH_R" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </engineai_robotics/Materials/LINK_SHOULDER_PITCH_R>
+                    }
+
+                    over "LINK_SHOULDER_ROLL_R"
+                    {
+                        over "LINK_SHOULDER_ROLL_R" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </engineai_robotics/Materials/LINK_SHOULDER_ROLL_R>
+                        }
+
+                        over "LINK_SHOULDER_YAW_R"
+                        {
+                            over "LINK_SHOULDER_YAW_R" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </engineai_robotics/Materials/LINK_SHOULDER_YAW_R>
+                            }
+
+                            over "LINK_ELBOW_PITCH_R"
+                            {
+                                over "LINK_ELBOW_PITCH_R" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    rel material:binding = </engineai_robotics/Materials/LINK_ELBOW_PITCH_R>
+                                }
+
+                                over "LINK_ELBOW_YAW_R"
+                                {
+                                    over "LINK_ELBOW_YAW_R" (
+                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                    )
+                                    {
+                                        rel material:binding = </engineai_robotics/Materials/LINK_ELBOW_YAW_R>
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "LINK_HEAD_YAW"
+                {
+                    over "LINK_HEAD_YAW" (
+                        prepend apiSchemas = ["MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding = </engineai_robotics/Materials/LINK_HEAD_YAW>
+                    }
+                }
+            }
+        }
+    }
+}
+

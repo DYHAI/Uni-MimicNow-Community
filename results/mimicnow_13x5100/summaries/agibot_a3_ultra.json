@@ -1,0 +1,14 @@
+{
+  "robot": "agibot_a3_ultra",
+  "iterations": 5100,
+  "environment_steps": 55356480,
+  "evaluated_clips": 129514,
+  "n_failed": 380,
+  "norm_return": 0.9062950599740831,
+  "mean_body_position_rmse_m": 0.055131929609282836,
+  "n_margin_over_0p8": 529,
+  "n_margin_over_0p9": 441,
+  "evaluation_wall_seconds": 2336.2434117960074,
+  "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/14_agibot_a3_ultra/final.pt",
+  "checkpoint_sha256": "d36dece0e65575bd4fcc524bc5612bd17fa4a04fe1f9c4c491a7ff95e2867db6"
+}

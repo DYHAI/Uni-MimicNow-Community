@@ -25,6 +25,11 @@ from isaaclab.assets import ArticulationCfg
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PROFILES_PATH = PROJECT_ROOT / "data" / "profiles.json"
+MIMICNOW_PROFILES_PATH = (
+    PROJECT_ROOT / "data" / "mimicnow_profiles.json"
+)
+if MIMICNOW_PROFILES_PATH.exists():
+    PROFILES_PATH = MIMICNOW_PROFILES_PATH
 ASSET_CHECK_PATH = PROJECT_ROOT / "results" / "asset_checks.json"
 USD_FILES = {
     "unitree_h1": "unitree_h1/h1.usda",
@@ -40,6 +45,19 @@ USD_FILES = {
     "toddlerbot_2xm": "toddlerbot_2xm/toddlerbot_2xm.usda",
     "qyro_q1": "qyro_q1/q1_v3.usda",
     "qyro_t1_pro": "qyro_t1_pro/QD1_T1-V2.usda",
+    "agibot_a3": "agibot_a3/agibot_a3.usda",
+    "agibot_a3_ultra": "agibot_a3_ultra/agibot_a3_ultra.usda",
+    "agibot_x2_ultra": "agibot_x2_ultra/agibot_x2_ultra.usda",
+    "agibot_x2_edu": "agibot_x2_edu/agibot_x2_edu.usda",
+    "agibot_x1": "agibot_x1/agibot_x1.usda",
+    "unitree_g1_plus": "unitree_g1_plus/unitree_g1_plus.usda",
+    "unitree_h1_2": "unitree_h1_2/unitree_h1_2.usda",
+    "unitree_h2": "unitree_h2/unitree_h2.usda",
+    "unitree_h2_plus": "unitree_h2_plus/unitree_h2_plus.usda",
+    "unitree_r1": "unitree_r1/unitree_r1.usda",
+    "engineai_t800": "engineai_t800/engineai_t800.usda",
+    "engineai_t800_pro": "engineai_t800_pro/engineai_t800_pro.usda",
+    "engineai_pm01": "engineai_pm01/engineai_pm01.usda",
 }
 SIMPLIFIED_USD = {
     "pal_talos": "usd_simplified/pal_talos/talos.usda",
@@ -50,11 +68,31 @@ SIMPLIFIED_USD = {
         "usd_simplified/toddlerbot_2xm/toddlerbot_2xm.usda"
     ),
 }
+REPAIRED_USD = {
+    "apptronik_apollo": (
+        "usd_repaired/apptronik_apollo/apptronik_apollo.usda"
+    ),
+}
 SIMPLIFIED_ROBOT_NAMES = tuple(SIMPLIFIED_USD)
 ROBOT = os.environ.get("MIMICNOW_ROBOT", "t1").strip().lower()
 _PROFILES = json.loads(PROFILES_PATH.read_text())["robots"]
 _PROFILE_BY_NAME = {p["name"]: p for p in _PROFILES}
 GENERIC_ROBOT_NAMES = tuple(p["name"] for p in _PROFILES)
+AUX_CLEARANCE_DISABLED_ROBOTS = (
+    "agibot_a3",
+    "agibot_a3_ultra",
+    "agibot_x2_ultra",
+    "agibot_x2_edu",
+    "agibot_x1",
+    "unitree_g1_plus",
+    "unitree_h1_2",
+    "unitree_h2",
+    "unitree_h2_plus",
+    "unitree_r1",
+    "engineai_t800",
+    "engineai_t800_pro",
+    "engineai_pm01",
+)
 ROBOT_CHOICES = ("t1", "q1", "g1", *GENERIC_ROBOT_NAMES)
 
 
@@ -275,12 +313,15 @@ def _effort_limit(item):
 
 
 def _generic_profile(robot_name):
-    """Build a MimicNow profile for any of the 13 unified robot assets."""
+    """Build a MimicNow profile for any of the 26 catalogued robot assets."""
     import mujoco
 
     profile = _PROFILE_BY_NAME[robot_name]
-    asset_checks = json.loads(ASSET_CHECK_PATH.read_text())
-    usd_names = list(asset_checks[robot_name]["joints"])
+    if "usd_joint_order" in profile:
+        usd_names = list(profile["usd_joint_order"])
+    else:
+        asset_checks = json.loads(ASSET_CHECK_PATH.read_text())
+        usd_names = list(asset_checks[robot_name]["joints"])
     model = mujoco.MjModel.from_xml_path(profile["model_path"])
     qpos0 = (
         model.key_qpos[0].copy()
@@ -359,6 +400,20 @@ def _generic_profile(robot_name):
                 action_scales[name] = float(
                     item.get("torque_scale", 10.5),
                 )
+            elif robot_name == "apptronik_apollo":
+                # Apollo ships with tuned position actuators and substantial
+                # reflected damping/armature.  The generic 400-stiffness
+                # fallback makes the 81 kg robot under-supported.
+                actuator_id = int(model.actuator(name).id)
+                joint_id = int(
+                    model.actuator_trnid[actuator_id, 0],
+                )
+                dof = int(model.jnt_dofadr[joint_id])
+                kp = float(model.actuator_gainprm[actuator_id, 0])
+                kd = float(model.dof_damping[dof])
+                velocity = 30.0
+                armature = float(model.dof_armature[dof])
+                action_scales[name] = 0.25
             else:
                 kp = min(400.0, max(10.0, 1.5 * effort))
                 kd = min(5.0, max(0.5, 0.15 * math.sqrt(kp)))
@@ -383,8 +438,12 @@ def _generic_profile(robot_name):
             int(model.jnt_bodyid[free_joints[0]])
             if free_joints else 1
         )
-        root_body = model.body(root_body_id).name
-        tracked = [root_body]
+        kinematics_root_body = model.body(root_body_id).name
+        root_body = profile.get(
+            "root_body",
+            kinematics_root_body,
+        )
+        tracked = [kinematics_root_body]
         for item in profile["actuators"]:
             jid = model.joint(item["joint_name"]).id
             body_name = model.body(
@@ -409,7 +468,11 @@ def _generic_profile(robot_name):
         if special is not None and Path(special["mjcf"]).exists()
         else profile["model_path"]
     )
-    if simplified:
+    if robot_name in REPAIRED_USD:
+        special_usd = str(
+            PROJECT_ROOT / "assets" / REPAIRED_USD[robot_name],
+        )
+    elif simplified:
         special_usd = str(
             PROJECT_ROOT / "assets" / SIMPLIFIED_USD[robot_name],
         )

@@ -1,0 +1,30 @@
+#usda 1.0
+(
+    "Official robot source converted for MimicNow: engineai_t800"
+    customLayerData = {
+        string creator = "MuJoCo USD Converter v0.6.1"
+    }
+    defaultPrim = "engineai_robotics"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "engineai_robotics" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "engineai_robotics"
+    }
+    kind = "component"
+    prepend payload = @./Payload/Contents.usda@
+)
+{
+    float3[] extentsHint = [(-0.13934, -0.3032388, 0.010923997), (0.1310651, 0.3032388, 1.747798), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.13770844, -0.3106063, 0.01345), (0.1318071, 0.3106063, 1.730079)]
+}
+
+def PhysicsScene "PhysicsScene" (
+    prepend payload = @./Payload/Contents.usda@</PhysicsScene>
+)
+{
+}
+

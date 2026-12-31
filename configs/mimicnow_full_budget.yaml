@@ -1,4 +1,4 @@
-# Full MimicNow budget shared by each of the 13 robots.
+# Full MimicNow budget shared by each of the 26 robots.
 # The robot and motion_dir are selected per run by scripts/train_13robots.py.
 # All model, collection, world-model, actor, critic, curriculum and hand-in
 # hyperparameters match t1-mimicnow-community/configs/mimicnow.yaml.

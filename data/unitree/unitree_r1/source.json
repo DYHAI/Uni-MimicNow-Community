@@ -1,0 +1,18 @@
+{
+  "kind": "urdf",
+  "relative_model": "robots/r1_description/R1.urdf",
+  "mesh_relative": "robots/r1_description/meshes",
+  "robot_relative": "robots/r1_description",
+  "source_url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/r1_description/R1.urdf",
+  "version": "R1 26-DoF",
+  "display_name": "Unitree R1",
+  "root_height": 0.72555,
+  "robot": "unitree_r1",
+  "source_repo": "https://github.com/unitreerobotics/unitree_ros",
+  "source_commit": "aba18f45d1bc4398b9e78293c63f4e2e6c520b71",
+  "source_model": "robots/r1_description/R1.urdf",
+  "clean_xml": "data/unitree/unitree_r1/model.xml",
+  "usd": "assets/usd/unitree_r1/unitree_r1.usda",
+  "license": "BSD-3-Clause",
+  "baked_mirrored_meshes": 0
+}

@@ -40,6 +40,29 @@ from .robot import (
 from .rotations import mat_to_quat, quat_to_mat, so3_exp
 
 
+def finite_state_mask(S):
+    """Per-environment mask that is true only when every state component is finite."""
+    finite = torch.ones(
+        S[0].shape[:-1],
+        dtype=torch.bool,
+        device=S[0].device,
+    )
+    for value in S:
+        finite &= torch.isfinite(value).flatten(1).all(-1)
+    return finite
+
+
+def replace_nonfinite_state(previous, current, finite):
+    """Substitute a finite previous state for rows where physics produced NaN/Inf."""
+    output = []
+    for old, new in zip(previous, current):
+        mask = finite.reshape(
+            finite.shape + (1,) * (new.ndim - finite.ndim),
+        )
+        output.append(torch.where(mask, new, old))
+    return tuple(output)
+
+
 @configclass
 class TrackingSceneCfg(InteractiveSceneCfg):
     ground = AssetBaseCfg(prim_path="/World/ground", spawn=sim_utils.GroundPlaneCfg())
@@ -281,14 +304,21 @@ class TrackingSim:
         self.scene.write_data_to_sim()
         self.sim.step(render=False)
         self.scene.update(CONTROL_DT)
-        S1 = self.state()
+        raw_S1 = self.state()
+        finite = finite_state_mask(raw_S1)
+        S1 = replace_nonfinite_state(S, raw_S1, finite)
         self.assert_state_finite("step", S1, f, a, ep_step)
         f1 = f + 1
         r, terms = self.mdp.reward(S1, f1, a, a_prev, terms=True)
-        term = self.mdp.termination(S1, f1)
+        term = self.mdp.termination(S1, f1) | ~finite
         clip_end = self.motion.clip_end[self.motion.clip_id[f]]
         timeout = (f1 >= clip_end) | (ep_step + 1 >= self.max_episode_steps)
         done = term | timeout
+        r = torch.where(finite, r, torch.zeros_like(r))
+        terms = {
+            name: torch.where(finite, value, torch.zeros_like(value))
+            for name, value in terms.items()
+        }
         out = {
             "s": flatten_state(S), "a": a.clone(), "a_prev": a_prev, "f": f, "s1": flatten_state(S1), "r": r,
             "term": term, "done": done, "ep_step": ep_step, "xi": xi, "terms": terms,

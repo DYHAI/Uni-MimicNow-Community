@@ -1,0 +1,26 @@
+{
+  "checkpoint_path": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/15_agibot_x2_ultra/final.pt",
+  "policy_source": "ema half-life 150",
+  "process_to_checkpoint_s": 7755.1394268239965,
+  "checkpoint_s": 0.054174620017874986,
+  "deadline_s": 24000.0,
+  "deadline_met": true,
+  "seed": 0,
+  "iteration": 5100,
+  "sim_steps": 55356480,
+  "phase_timings": {
+    "initial_collection": 31.338665748000494,
+    "simulator_collection_reset_observation": 2172.4394765726174,
+    "replay_windows": 100.78984403514187,
+    "world_model_forward_backward_optimizer": 636.8707936272549,
+    "replay_starts_history": 30.033503599785035,
+    "actor_graph_forward_backward_clip": 2255.4821701999463,
+    "actor_optimizer_finite_gate": 44.24188488139771,
+    "critic_features_targets_optimizer": 768.3568892727344,
+    "actor_and_critic": 3111.5775703481922
+  },
+  "t0_s": 238.23529411764707,
+  "t1_s": 291.1764705882353,
+  "peak_torch_allocated_bytes": 11481457664,
+  "phase_accounting": "CPU enqueue wall times; subphases overlap their parents."
+}

@@ -43,7 +43,10 @@ def main():
         "--source",
         default="/home/ding/main/Program/Q1-MimicNow-Community/data/bones_seed/q1_50hz",
     )
-    p.add_argument("--profiles", default=str(ROOT / "data/profiles.json"))
+    default_profiles = ROOT / "data/mimicnow_profiles.json"
+    if not default_profiles.exists():
+        default_profiles = ROOT / "data/profiles.json"
+    p.add_argument("--profiles", default=str(default_profiles))
     p.add_argument(
         "--asset-checks",
         default=str(ROOT / "results/asset_checks.json"),
@@ -53,8 +56,11 @@ def main():
 
     profiles = json.loads(Path(args.profiles).read_text())["robots"]
     profile = next(p for p in profiles if p["name"] == args.robot)
-    checks = json.loads(Path(args.asset_checks).read_text())
-    usd_joints = list(checks[args.robot]["joints"])
+    if "usd_joint_order" in profile:
+        usd_joints = list(profile["usd_joint_order"])
+    else:
+        checks = json.loads(Path(args.asset_checks).read_text())
+        usd_joints = list(checks[args.robot]["joints"])
     simplified = args.robot in SIMPLIFIED_ROBOTS
     if simplified:
         active = {

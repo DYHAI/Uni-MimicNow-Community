@@ -10,7 +10,13 @@ import os
 
 import torch
 
-from .robot import DATA_DIR, GENERIC_ROBOT_NAMES, JOINT_NAMES, ROBOT
+from .robot import (
+    AUX_CLEARANCE_DISABLED_ROBOTS,
+    DATA_DIR,
+    GENERIC_ROBOT_NAMES,
+    JOINT_NAMES,
+    ROBOT,
+)
 from .self_collision import LegGapNet, UnifiedRobotClearance
 
 LEG_GAP_NET = os.path.join(
@@ -141,9 +147,26 @@ class UnifiedLegSeparator:
         return gaps[:, self.leg_pairs].amin(-1)
 
 
+class NoopLegSeparator:
+    """No reference-start adjustment for robots without a fitted gap model."""
+
+    def __call__(self, q):
+        return q, torch.zeros(
+            q.shape[0],
+            dtype=torch.bool,
+            device=q.device,
+        )
+
+
 def install(env, kin, gap=0.01, path=None, motion=None):
     """Wrap ``env.reset`` with the leg separation; ``path`` is the leg-gap network (default data/g1_description)."""
-    if ROBOT in GENERIC_ROBOT_NAMES and ROBOT != "unitree_g1":
+    if ROBOT in AUX_CLEARANCE_DISABLED_ROBOTS:
+        sep = NoopLegSeparator()
+        print(
+            f"start-state leg separation disabled for {ROBOT}",
+            flush=True,
+        )
+    elif ROBOT in GENERIC_ROBOT_NAMES and ROBOT != "unitree_g1":
         sep = UnifiedLegSeparator(
             kin,
             motion if motion is not None else env.motion,
@@ -166,5 +189,10 @@ def install(env, kin, gap=0.01, path=None, motion=None):
 
     env.reset = reset_feasible
     env.start_separator = sep  # the masked training reset (masked_reset.py) applies it to the state it writes
-    print(f"start states: legs closer than {100 * gap:g} cm at a reset are moved apart (smallest joint change)", flush=True)
+    if ROBOT not in AUX_CLEARANCE_DISABLED_ROBOTS:
+        print(
+            f"start states: legs closer than {100 * gap:g} cm at a "
+            "reset are moved apart (smallest joint change)",
+            flush=True,
+        )
     return sep

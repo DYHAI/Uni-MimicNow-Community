@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Uni-MimicNow Community：在浏览器中选择 13 种异构人形机器人，查看 BONES-SEED 重定向动作、全库 129,514 段真实评测和跨机器人对比。">
-  <title>Uni-MimicNow Community · 13 种机器人动作浏览器</title>
+  <meta name="description" content="Uni-MimicNow Community：在浏览器中选择 26 种异构人形机器人，查看 BONES-SEED 重定向动作、全库 129,514 段真实评测和跨机器人对比。">
+  <title>Uni-MimicNow Community · 26 种机器人动作浏览器</title>
   <link rel="icon" href="assets/viewer/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/noto-sans-sc/wght.css">
   <link rel="stylesheet" href="styles.css?v=20261229-univiewer1">
@@ -27,7 +27,7 @@
         Uni-MimicNow
         <span id="status-pill" class="status-pill pending">LOADING</span>
       </div>
-      <div class="sub">13 种身体 · 逐机器人独立策略 · 129,514 段动作库</div>
+      <div class="sub">26 种身体 · 逐机器人独立策略 · 129,514 段动作库</div>
     </div>
   </header>
 
@@ -42,7 +42,7 @@
     <section>
       <div class="section-head">
         <h2>机器人型号</h2>
-        <span id="ready-count" class="count">— / 13</span>
+        <span id="ready-count" class="count">— / 26</span>
       </div>
       <label class="select-label" for="robot-select">下拉选择机器人</label>
       <div class="select-wrap">
@@ -116,7 +116,7 @@
     <details class="group hints">
       <summary><h2>评测与页面说明</h2></summary>
       <p>三维区域播放各型号的 BONES-SEED 参考轨迹；失败、回报、Margin 与 RMSE 来自该机型独立策略的 129,514 段真实物理评测。</p>
-      <p>点击“同动作跨机器人对比”中的任意一行，可保持当前动作并切换机器人。Apptronik Apollo 已完成训练和评测，但其策略尚未学会，页面会诚实显示 100% 失败结果。</p>
+      <p>点击“同动作跨机器人对比”中的任意一行，可保持当前动作并切换机器人。26 台机器人的失败率、回报、Margin 与 RMSE 均来自各自独立权重的真实全库评测。</p>
       <p class="about" id="about"></p>
     </details>
   </aside>
@@ -244,13 +244,13 @@
   <div id="loading" class="panel" role="status" aria-live="polite">
     <div class="loading-logo">U</div>
     <div class="loading-title" id="loading-title">Uni-MimicNow</div>
-    <div class="loading-sub" id="load-sub">正在加载 13 台机器人配置</div>
+    <div class="loading-sub" id="load-sub">正在加载 26 台机器人配置</div>
     <div class="loading-bar"><div id="load-bar"></div></div>
     <div class="loading-text" id="load-text">准备中…</div>
     <button class="retry" id="load-retry" type="button" hidden>重新加载</button>
   </div>
 </div>
-<script src="assets/viewer/data.js?v=20261229"></script>
-<script src="app.js?v=20261229-univiewer2" type="module"></script>
+<script src="assets/viewer/data.js?v=20261231-engineai3"></script>
+<script src="app.js?v=20261231-engineai3" type="module"></script>
 </body>
 </html>

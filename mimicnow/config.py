@@ -8,6 +8,11 @@ ROBOT_CHOICES = (
     "booster_t1", "toddlerbot_2xc", "pndbotics_adam_lite",
     "apptronik_apollo", "berkeley_humanoid", "fourier_n1",
     "toddlerbot_2xm", "qyro_q1", "qyro_t1_pro",
+    "agibot_a3", "agibot_a3_ultra", "agibot_x2_ultra",
+    "agibot_x2_edu", "agibot_x1",
+    "unitree_g1_plus", "unitree_h1_2", "unitree_h2",
+    "unitree_h2_plus", "unitree_r1",
+    "engineai_t800", "engineai_t800_pro", "engineai_pm01",
 )
 
 

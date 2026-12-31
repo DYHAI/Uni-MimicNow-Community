@@ -1,0 +1,18 @@
+{
+  "repo": "x1",
+  "relative_model": "src/module/sim_module/model/mjcf/robot/xyber_x1/xyber_x1_serial.xml",
+  "mesh_relative": "src/module/sim_module/model/meshes",
+  "source_url": "https://github.com/AgibotTech/agibot_x1_infer/blob/main/src/module/sim_module/model/mjcf/robot/xyber_x1/xyber_x1_serial.xml",
+  "version": "X1",
+  "display_name": "AgiBot X1",
+  "root_height": 0.6275,
+  "robot": "agibot_x1",
+  "source_repo": "https://github.com/AgibotTech/agibot_x1_infer.git",
+  "source_commit": "9e0b818804d644fb9c9663e932dd33b03b24dfa4",
+  "source_xml": "src/module/sim_module/model/mjcf/robot/xyber_x1/xyber_x1_serial.xml",
+  "clean_xml": "data/agibot/agibot_x1/model.xml",
+  "usd": "assets/usd/agibot_x1/agibot_x1.usda",
+  "license": "Mulan PSL v2",
+  "removed_hand_joints": [],
+  "baked_mirrored_meshes": 0
+}
