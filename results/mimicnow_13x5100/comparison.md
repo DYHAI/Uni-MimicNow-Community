@@ -1,6 +1,6 @@
 # 26 台机器人独立权重性能比较
 
-> 本页由 `scripts/compare_13robots.py` 从真实训练与 129,514 段全库评测结果自动生成。当前快照：2026-12-31 17:58:41 CST，已完成 **23 / 26** 台。
+> 本页由 `scripts/compare_13robots.py` 从真实训练与 129,514 段全库评测结果自动生成。当前快照：2027-01-01 00:42:55 CST，已完成 **26 / 26** 台。
 
 所有机器人使用独立 policy、world model、critic 和 replay，按 `t1-mimicnow-community` 的 5,100 iter、55,356,480 环境步预算训练，并用同一 129,514 段动作库评测。默认使用 4,320 并行环境；TALOS 等高接触型号使用总步数完全相同的显存分块，精确配置见机器人目录。机器人图片来源、原始资产和官方文档见 [ROBOT_CATALOG.md](../../docs/ROBOT_CATALOG.md)。
 
@@ -22,9 +22,9 @@
 | **AgiBot X2 Ultra** | [资产与文档](https://github.com/AgibotTech/agibot_x2_urdf/blob/main/X2_URDF-v1.4.0/X2-Ultra.xml) | 已完成 | 0.002% | 0.876353 | 43.0 mm |
 | **AgiBot X2 EDU** | [资产与文档](https://github.com/AgibotTech/agibot_x2_urdf/blob/main/X2_URDF-v1.4.0/X2-EDU.xml) | 已完成 | 0.006% | 0.934444 | 39.0 mm |
 | **AgiBot X1** | [资产与文档](https://github.com/AgibotTech/agibot_x1_infer/blob/main/src/module/sim_module/model/mjcf/robot/xyber_x1/xyber_x1_serial.xml) | 已完成 | 0.413% | 0.883668 | 58.8 mm |
-| **EngineAI T800** | [资产与文档](https://github.com/engineai-robotics/engineai_robotics_native_sdk/blob/3f7565e18a4c3a93e48702c77e7664ff0b43883f/assets/resource/robot/t800/xml/serial_t800.xml) | 排队中 | — | — | — |
-| **EngineAI T800 Pro** | [资产与文档](https://github.com/engineai-robotics/engineai_robotics_native_sdk/blob/3f7565e18a4c3a93e48702c77e7664ff0b43883f/assets/resource/robot/t800pro/xml/serial_t800pro.xml) | 排队中 | — | — | — |
-| **EngineAI PM01** | [资产与文档](https://github.com/engineai-robotics/engineai_robotics_native_sdk/blob/3f7565e18a4c3a93e48702c77e7664ff0b43883f/assets/resource/robot/pm01_edu/xml/serial_pm01_edu.xml) | 全库评测中 | — | — | — |
+| **EngineAI T800** | [资产与文档](https://github.com/engineai-robotics/engineai_robotics_native_sdk/blob/3f7565e18a4c3a93e48702c77e7664ff0b43883f/assets/resource/robot/t800/xml/serial_t800.xml) | 已完成 | 0.205% | 0.866911 | 65.6 mm |
+| **EngineAI T800 Pro** | [资产与文档](https://github.com/engineai-robotics/engineai_robotics_native_sdk/blob/3f7565e18a4c3a93e48702c77e7664ff0b43883f/assets/resource/robot/t800pro/xml/serial_t800pro.xml) | 已完成 | 0.189% | 0.859455 | 66.8 mm |
+| **EngineAI PM01** | [资产与文档](https://github.com/engineai-robotics/engineai_robotics_native_sdk/blob/3f7565e18a4c3a93e48702c77e7664ff0b43883f/assets/resource/robot/pm01_edu/xml/serial_pm01_edu.xml) | 已完成 | 0.027% | 0.892858 | 56.1 mm |
 | **Robotis OP3** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_op3) | 已完成 | 3.266% | 0.693891 | 53.6 mm |
 | **PAL TALOS** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_talos) | 已完成 | 99.183% | -0.055297 | 227.6 mm |
 | **Booster T1** | [资产与文档](https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1) | 已完成 | 0.098% | 0.912191 | 41.2 mm |
@@ -44,11 +44,14 @@
 | Unitree G1 | 29 | 33.34 | 0.790 | 6 | 0.005% | 0.950845 | 28.9 | 90.5 | 14.5 |
 | AgiBot X2 EDU | 29 | 41.20 | 0.675 | 8 | 0.006% | 0.934444 | 39.0 | 125.5 | 34.3 |
 | Unitree R1 | 26 | 29.14 | 0.726 | 16 | 0.012% | 0.893649 | 41.0 | 117.1 | 28.3 |
+| EngineAI PM01 | 24 | 40.92 | 0.820 | 35 | 0.027% | 0.892858 | 56.1 | 137.7 | 49.9 |
 | Fourier N1 | 23 | 39.73 | 0.700 | 68 | 0.053% | 0.843038 | 55.2 | 73.4 | 14.5 |
 | PNDbotics Adam Lite | 25 | 58.19 | 0.930 | 123 | 0.095% | 0.886460 | 57.2 | 73.4 | 21.2 |
 | Booster T1 | 23 | 31.61 | 0.665 | 127 | 0.098% | 0.912191 | 41.2 | 72.5 | 21.5 |
 | Unitree H2 Plus | 31 | 77.24 | 1.010 | 188 | 0.145% | 0.761515 | 81.8 | 127.0 | 48.0 |
 | Unitree H2 | 31 | 75.59 | 1.010 | 194 | 0.150% | 0.784794 | 77.5 | 123.5 | 33.8 |
+| EngineAI T800 Pro | 29 | 85.23 | 1.030 | 245 | 0.189% | 0.859455 | 66.8 | 144.1 | 50.7 |
+| EngineAI T800 | 25 | 84.92 | 1.030 | 265 | 0.205% | 0.866911 | 65.6 | 135.8 | 47.0 |
 | AgiBot A3 Ultra | 31 | 60.01 | 1.077 | 380 | 0.293% | 0.906295 | 55.1 | 132.9 | 38.9 |
 | Unitree H1-2 | 27 | 66.98 | 1.004 | 440 | 0.340% | 0.756730 | 96.4 | 119.0 | 31.3 |
 | AgiBot A3 | 31 | 56.80 | 1.070 | 455 | 0.351% | 0.907090 | 52.3 | 127.0 | 35.5 |
@@ -63,9 +66,49 @@
 | ToddlerBot 2XC | 30 | 3.45 | 0.310 | 76424 | 59.008% | 0.532542 | 56.6 | 130.0 | 23.3 |
 | PAL TALOS | 30 | 94.00 | 1.025 | 128456 | 99.183% | -0.055297 | 227.6 | 113.6 | 3.2 |
 
-## 当前阶段说明
+## 型号差异结论
 
-当前只有 23 台完成全库评测，尚未完成的型号：EngineAI T800（排队中）、EngineAI T800 Pro（排队中）、EngineAI PM01（全库评测中）。因此本页先给出已完成的真实结果，不提前给出跨机体相关性结论。训练队列结束后，等待器会重新运行同一脚本，自动覆盖为 26 台完整比较。
+- 最低失败率：**Unitree G1+**，0.001%（1 / 129,514）。
+- 最高失败率：**PAL TALOS**，99.183%（128456 / 129,514）。
+- 最高归一化回报：**Unitree G1**，0.950845。
+- 最低归一化回报：**PAL TALOS**，-0.055297。
+- 最低位置 RMSE：**Unitree G1**，28.9 mm。
+
+### 机体属性与结果的相关性
+
+| 机体属性 | 与失败率 Pearson | 与失败率 Spearman | 与归一化回报 Pearson | 与归一化回报 Spearman |
+|---|---:|---:|---:|---:|
+| 执行器数量 | +0.230 | -0.086 | -0.152 | -0.006 |
+| 质量 | +0.044 | -0.109 | -0.200 | -0.050 |
+| 站立高度 | -0.155 | -0.112 | +0.028 | +0.123 |
+
+相关性只描述这 26 台样本的统计关系，不代表因果；执行器增益、质量分布、脚底几何和动作投影误差也会影响结果。
+
+### 分组平均表现
+
+#### 按执行器数量
+
+| 分组 | 台数 | 平均失败率 | 平均归一化回报 | 平均位置 RMSE mm |
+|---|---:|---:|---:|---:|
+| <=20 | 4 | 1.270% | 0.800874 | 63.2 |
+| 21-29 | 12 | 0.216% | 0.877720 | 53.3 |
+| >=30 | 10 | 20.352% | 0.700869 | 78.3 |
+
+#### 按质量
+
+| 分组 | 台数 | 平均失败率 | 平均归一化回报 | 平均位置 RMSE mm |
+|---|---:|---:|---:|---:|
+| <15 kg | 3 | 33.942% | 0.618540 | 53.7 |
+| 15-40 kg | 9 | 0.327% | 0.884201 | 45.7 |
+| >=40 kg | 14 | 7.602% | 0.780813 | 78.8 |
+
+#### 按站立高度
+
+| 分组 | 台数 | 平均失败率 | 平均归一化回报 | 平均位置 RMSE mm |
+|---|---:|---:|---:|---:|
+| <0.6 m | 5 | 20.757% | 0.714419 | 50.4 |
+| 0.6-1.0 m | 11 | 0.102% | 0.893768 | 46.9 |
+| >=1.0 m | 10 | 10.630% | 0.734127 | 90.8 |
 
 ## 图表
 

@@ -1,14 +1,10 @@
 {
   "format": "mimicnow_13x5100_comparison_v1",
-  "snapshot_at": "2026-12-31 17:58:41 CST",
-  "completed": 23,
+  "snapshot_at": "2027-01-01 00:42:55 CST",
+  "completed": 26,
   "expected": 26,
-  "complete": false,
-  "missing": [
-    "engineai_t800",
-    "engineai_t800_pro",
-    "engineai_pm01"
-  ],
+  "complete": true,
+  "missing": [],
   "status": [
     {
       "robot": "unitree_h1",
@@ -83,17 +79,17 @@
     {
       "robot": "engineai_t800",
       "display_name": "EngineAI T800",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "engineai_t800_pro",
       "display_name": "EngineAI T800 Pro",
-      "status": "queued"
+      "status": "completed"
     },
     {
       "robot": "engineai_pm01",
       "display_name": "EngineAI PM01",
-      "status": "evaluating"
+      "status": "completed"
     },
     {
       "robot": "robotis_op3",
@@ -265,6 +261,29 @@
       "checkpoint_sha256": "924d4c4c0b4620fae4165f553a90a038ef20b02aa8584495c3cac2c52716bd13"
     },
     {
+      "robot": "engineai_pm01",
+      "display_name": "EngineAI PM01",
+      "plot_name": "EngineAI PM01",
+      "active_actuators": 24,
+      "canonical_slots": 24,
+      "mass_kg": 40.92281135,
+      "root_height_m": 0.82,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 35,
+      "failure_rate": 0.0002702410550210788,
+      "norm_return": 0.8928582095567451,
+      "mean_body_position_rmse_m": 0.0560820568060268,
+      "n_margin_over_0p8": 59,
+      "n_margin_over_0p9": 40,
+      "training_wall_seconds": 8264.295179551002,
+      "evaluation_wall_seconds": 2996.1436345200054,
+      "peak_torch_allocated_bytes": 9834924544,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/25_engineai_pm01/final.pt",
+      "checkpoint_sha256": "a3b011466bc8ed08e6b885d2e697fd9f0a4f8b6e8b0e627b7c83985dfd21e4ff"
+    },
+    {
       "robot": "fourier_n1",
       "display_name": "Fourier N1",
       "plot_name": "Fourier N1",
@@ -378,6 +397,52 @@
       "peak_torch_allocated_bytes": 11480858112,
       "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/20_unitree_h2/final.pt",
       "checkpoint_sha256": "76ada90f01e45f14af337730d9f82d51f8457d10aa77ed8205ca7f72771aa938"
+    },
+    {
+      "robot": "engineai_t800_pro",
+      "display_name": "EngineAI T800 Pro",
+      "plot_name": "EngineAI T800 Pro",
+      "active_actuators": 29,
+      "canonical_slots": 29,
+      "mass_kg": 85.22702240000001,
+      "root_height_m": 1.03,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 245,
+      "failure_rate": 0.0018916873851475516,
+      "norm_return": 0.8594548062214233,
+      "mean_body_position_rmse_m": 0.06679086710968105,
+      "n_margin_over_0p8": 406,
+      "n_margin_over_0p9": 291,
+      "training_wall_seconds": 8645.467723893002,
+      "evaluation_wall_seconds": 3040.365612883994,
+      "peak_torch_allocated_bytes": 11007841280,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/24_engineai_t800_pro/final.pt",
+      "checkpoint_sha256": "9dcfacf581a41a75ecdaed33f981242c497ba42f73ef43bcb427616015ef871f"
+    },
+    {
+      "robot": "engineai_t800",
+      "display_name": "EngineAI T800",
+      "plot_name": "EngineAI T800",
+      "active_actuators": 25,
+      "canonical_slots": 25,
+      "mass_kg": 84.91746,
+      "root_height_m": 1.03,
+      "iterations": 5100,
+      "environment_steps": 55356480,
+      "evaluated_clips": 129514,
+      "n_failed": 265,
+      "failure_rate": 0.0020461108451595967,
+      "norm_return": 0.866911108453787,
+      "mean_body_position_rmse_m": 0.06564324813773502,
+      "n_margin_over_0p8": 396,
+      "n_margin_over_0p9": 302,
+      "training_wall_seconds": 8150.0680619679915,
+      "evaluation_wall_seconds": 2818.315088705014,
+      "peak_torch_allocated_bytes": 10077128192,
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/23_engineai_t800/final.pt",
+      "checkpoint_sha256": "9274568ba961f0f70b3ae8abedc4fb752f863c72f61a68122e853cd027b432d7"
     },
     {
       "robot": "agibot_a3_ultra",
@@ -679,7 +744,38 @@
       "checkpoint_sha256": "02a29bb1a9f7fcdbe99520ac76d99d0723850a8ebde63222f76dd79e27549333"
     }
   ],
-  "correlations": {},
+  "correlations": {
+    "active_actuators": {
+      "failure_rate": {
+        "pearson": 0.2302191937552904,
+        "spearman": -0.0864957264957265
+      },
+      "norm_return": {
+        "pearson": -0.15229104427771936,
+        "spearman": -0.006495726495726496
+      }
+    },
+    "mass_kg": {
+      "failure_rate": {
+        "pearson": 0.043843381587757684,
+        "spearman": -0.10905982905982906
+      },
+      "norm_return": {
+        "pearson": -0.20036055489081578,
+        "spearman": -0.05025641025641025
+      }
+    },
+    "root_height_m": {
+      "failure_rate": {
+        "pearson": -0.15516262667711708,
+        "spearman": -0.11247863247863246
+      },
+      "norm_return": {
+        "pearson": 0.028233975207097254,
+        "spearman": 0.1234188034188034
+      }
+    }
+  },
   "groups": {
     "actuators": [
       {
@@ -697,21 +793,24 @@
       },
       {
         "label": "21-29",
-        "n": 9,
+        "n": 12,
         "robots": [
           "unitree_g1",
           "agibot_x2_edu",
           "unitree_r1",
+          "engineai_pm01",
           "fourier_n1",
           "pndbotics_adam_lite",
           "booster_t1",
+          "engineai_t800_pro",
+          "engineai_t800",
           "unitree_h1_2",
           "agibot_x1",
           "qyro_q1"
         ],
-        "mean_failure_rate": 0.0024167271491885045,
-        "mean_norm_return": 0.8792679932563541,
-        "mean_rmse_m": 0.050170647499924004
+        "mean_failure_rate": 0.0021632153023353976,
+        "mean_norm_return": 0.8777196719615951,
+        "mean_rmse_m": 0.053337666629396575
       },
       {
         "label": ">=30",
@@ -766,13 +865,16 @@
       },
       {
         "label": ">=40 kg",
-        "n": 11,
+        "n": 14,
         "robots": [
           "agibot_x2_ultra",
           "agibot_x2_edu",
+          "engineai_pm01",
           "pndbotics_adam_lite",
           "unitree_h2_plus",
           "unitree_h2",
+          "engineai_t800_pro",
+          "engineai_t800",
           "agibot_a3_ultra",
           "unitree_h1_2",
           "agibot_a3",
@@ -780,9 +882,9 @@
           "apptronik_apollo",
           "pal_talos"
         ],
-        "mean_failure_rate": 0.0963679602205167,
-        "mean_norm_return": 0.7556513422328865,
-        "mean_rmse_m": 0.08319642146685359
+        "mean_failure_rate": 0.07601825726507229,
+        "mean_norm_return": 0.7808134920566934,
+        "mean_rmse_m": 0.07883405772777374
       }
     ],
     "height": [
@@ -802,29 +904,32 @@
       },
       {
         "label": "0.6-1.0 m",
-        "n": 10,
+        "n": 11,
         "robots": [
           "unitree_g1_plus",
           "agibot_x2_ultra",
           "unitree_g1",
           "agibot_x2_edu",
           "unitree_r1",
+          "engineai_pm01",
           "fourier_n1",
           "pndbotics_adam_lite",
           "booster_t1",
           "qyro_t1_pro",
           "agibot_x1"
         ],
-        "mean_failure_rate": 0.0010917738622851583,
-        "mean_norm_return": 0.8938593700685542,
-        "mean_rmse_m": 0.04596111580571659
+        "mean_failure_rate": 0.0010170890616247874,
+        "mean_norm_return": 0.8937683554765716,
+        "mean_rmse_m": 0.04688120135119934
       },
       {
         "label": ">=1.0 m",
-        "n": 8,
+        "n": 10,
         "robots": [
           "unitree_h2_plus",
           "unitree_h2",
+          "engineai_t800_pro",
+          "engineai_t800",
           "agibot_a3_ultra",
           "unitree_h1_2",
           "agibot_a3",
@@ -832,9 +937,9 @@
           "apptronik_apollo",
           "pal_talos"
         ],
-        "mean_failure_rate": 0.13237661565545036,
-        "mean_norm_return": 0.7018634068425057,
-        "mean_rmse_m": 0.09699727093508284
+        "mean_failure_rate": 0.10629507234739102,
+        "mean_norm_return": 0.7341273169415257,
+        "mean_rmse_m": 0.09084122827280787
       }
     ]
   }

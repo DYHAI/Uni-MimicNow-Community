@@ -1,0 +1,26 @@
+{
+  "checkpoint_path": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/24_engineai_t800_pro/final.pt",
+  "policy_source": "ema half-life 150",
+  "process_to_checkpoint_s": 8645.467723893002,
+  "checkpoint_s": 0.07622064201859757,
+  "deadline_s": 24000.0,
+  "deadline_met": true,
+  "seed": 0,
+  "iteration": 5100,
+  "sim_steps": 55356480,
+  "phase_timings": {
+    "initial_collection": 39.24031851399923,
+    "simulator_collection_reset_observation": 3145.273164642538,
+    "replay_windows": 98.12363109065336,
+    "world_model_forward_backward_optimizer": 656.6992917261377,
+    "replay_starts_history": 24.15622089986573,
+    "actor_graph_forward_backward_clip": 2194.4673040268826,
+    "actor_optimizer_finite_gate": 43.38486931932857,
+    "critic_features_targets_optimizer": 757.1036427471845,
+    "actor_and_critic": 3033.4986403823423
+  },
+  "t0_s": 238.23529411764707,
+  "t1_s": 344.11764705882354,
+  "peak_torch_allocated_bytes": 11007841280,
+  "phase_accounting": "CPU enqueue wall times; subphases overlap their parents."
+}

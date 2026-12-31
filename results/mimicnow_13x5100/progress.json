@@ -31,18 +31,79 @@
       }
     },
     "engineai_pm01": {
-      "status": "evaluating",
+      "status": "completed",
       "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
       "motion_source": "retargeted-from-q1",
       "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/25_engineai_pm01",
       "started_at": "2026-12-31T15:15:30+0800",
-      "training_wall_seconds": 8270.433
+      "training_wall_seconds": 8270.433,
+      "completed_at": "2026-12-31T18:23:17+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/25_engineai_pm01/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/engineai_pm01.json",
+      "norms": {
+        "robot": "engineai_pm01",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 35,
+        "norm_return": 0.8928582095567451,
+        "mean_body_position_rmse_m": 0.0560820568060268,
+        "n_margin_over_0p8": 59,
+        "n_margin_over_0p9": 40,
+        "evaluation_wall_seconds": 2996.1436345200054,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/25_engineai_pm01/final.pt",
+        "checkpoint_sha256": "a3b011466bc8ed08e6b885d2e697fd9f0a4f8b6e8b0e627b7c83985dfd21e4ff"
+      }
     },
     "engineai_t800": {
-      "status": "queued"
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/23_engineai_t800",
+      "started_at": "2026-12-31T18:23:54+0800",
+      "training_wall_seconds": 8160.981,
+      "completed_at": "2026-12-31T21:26:53+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/23_engineai_t800/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/engineai_t800.json",
+      "norms": {
+        "robot": "engineai_t800",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 265,
+        "norm_return": 0.866911108453787,
+        "mean_body_position_rmse_m": 0.06564324813773502,
+        "n_margin_over_0p8": 396,
+        "n_margin_over_0p9": 302,
+        "evaluation_wall_seconds": 2818.315088705014,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/23_engineai_t800/final.pt",
+        "checkpoint_sha256": "9274568ba961f0f70b3ae8abedc4fb752f863c72f61a68122e853cd027b432d7"
+      }
     },
     "engineai_t800_pro": {
-      "status": "queued"
+      "status": "completed",
+      "motion_dir": "/home/ding/main/Program/Uni-MimicNow-Community/data/bones_seed/retarget_work_50hz",
+      "motion_source": "retargeted-from-q1",
+      "run_dir": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/24_engineai_t800_pro",
+      "started_at": "2026-12-31T21:27:34+0800",
+      "training_wall_seconds": 8654.858,
+      "completed_at": "2027-01-01T00:42:29+0800",
+      "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/24_engineai_t800_pro/final.pt",
+      "summary": "/home/ding/main/Program/Uni-MimicNow-Community/results/mimicnow_13x5100/summaries/engineai_t800_pro.json",
+      "norms": {
+        "robot": "engineai_t800_pro",
+        "iterations": 5100,
+        "environment_steps": 55356480,
+        "evaluated_clips": 129514,
+        "n_failed": 245,
+        "norm_return": 0.8594548062214233,
+        "mean_body_position_rmse_m": 0.06679086710968105,
+        "n_margin_over_0p8": 406,
+        "n_margin_over_0p9": 291,
+        "evaluation_wall_seconds": 3040.365612883994,
+        "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/24_engineai_t800_pro/final.pt",
+        "checkpoint_sha256": "9dcfacf581a41a75ecdaed33f981242c497ba42f73ef43bcb427616015ef871f"
+      }
     },
     "unitree_r1": {
       "status": "completed",
@@ -549,5 +610,7 @@
     "qyro_t1_pro": {
       "status": "queued"
     }
-  }
+  },
+  "finished_at": "2027-01-01T00:42:29+0800",
+  "success": true
 }

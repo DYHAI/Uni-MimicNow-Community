@@ -1,0 +1,14 @@
+{
+  "robot": "engineai_pm01",
+  "iterations": 5100,
+  "environment_steps": 55356480,
+  "evaluated_clips": 129514,
+  "n_failed": 35,
+  "norm_return": 0.8928582095567451,
+  "mean_body_position_rmse_m": 0.0560820568060268,
+  "n_margin_over_0p8": 59,
+  "n_margin_over_0p9": 40,
+  "evaluation_wall_seconds": 2996.1436345200054,
+  "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/25_engineai_pm01/final.pt",
+  "checkpoint_sha256": "a3b011466bc8ed08e6b885d2e697fd9f0a4f8b6e8b0e627b7c83985dfd21e4ff"
+}

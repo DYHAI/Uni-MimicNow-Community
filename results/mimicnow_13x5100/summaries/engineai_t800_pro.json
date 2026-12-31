@@ -1,0 +1,14 @@
+{
+  "robot": "engineai_t800_pro",
+  "iterations": 5100,
+  "environment_steps": 55356480,
+  "evaluated_clips": 129514,
+  "n_failed": 245,
+  "norm_return": 0.8594548062214233,
+  "mean_body_position_rmse_m": 0.06679086710968105,
+  "n_margin_over_0p8": 406,
+  "n_margin_over_0p9": 291,
+  "evaluation_wall_seconds": 3040.365612883994,
+  "checkpoint": "/home/ding/main/Program/Uni-MimicNow-Community/runs/mimicnow_13x5100/24_engineai_t800_pro/final.pt",
+  "checkpoint_sha256": "9dcfacf581a41a75ecdaed33f981242c497ba42f73ef43bcb427616015ef871f"
+}
